@@ -42,4 +42,5 @@ The shared catalog.css grid supersedes the single-game split layout. Two columns
   (G:\laragon\www\zori-games-studio\zori-games-web).
 - Boss standing instruction 2026-12-17: push after every edit,
   because SSH to the home PC is unavailable; Boss pulls on the PC.
-- Leaderboard/guest avatars: discussed only, not implemented.
+- Guest avatar + name implemented 2026-12-17 (js/guest.js,
+  zori.games.guest.v1, header chip). Leaderboard: not yet.

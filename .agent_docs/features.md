@@ -78,3 +78,9 @@ The taller header launches 12 gold and violet shooting stars with staggered star
 
 ## Shared body background
 All portal pages use the Feedback lavender dotted grid with static pixel accents from css/base.css.
+
+## Guest identity (2026-12-17)
+First visit creates a guest {name, seed} in LocalStorage
+zori.games.guest.v1. Avatar is an inline SVG generated
+deterministically from the seed (no image files); avatar + name chip
+shows in the header on all pages (name hidden on small screens).

@@ -158,3 +158,10 @@ body.is-fullscreen .bottom-nav,body.is-fullscreen .site-header{display:none}
   .brand{gap:.35rem;font-size:1.05rem}
   .brand img{width:34px;height:34px}
 }
+
+/* Guest identity chip (js/guest.js injects into .header-actions) */
+.guest-chip{display:inline-flex;align-items:center;gap:.45rem;margin-right:.35rem;padding:.2rem .65rem .2rem .2rem;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-weight:800;font-size:.85rem;max-width:190px}
+.guest-avatar{display:inline-flex;width:34px;height:34px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 2px #ffda75}
+.guest-avatar svg{width:100%;height:100%;display:block}
+.guest-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:640px){.guest-name{display:none}.guest-chip{padding:.2rem;margin-right:.15rem}}

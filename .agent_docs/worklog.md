@@ -109,3 +109,19 @@ Expanded the effect to 12 stars on all 11 pages. Verified 4-5 active flights ove
 ## 2026-12-17 - Background options
 Added five static CSS treatments in base.css. Scoped the About gradient separately from other static pages. Compared Edge swatches using each page's styles and body attributes, including Privacy as a control. git diff --check passed.
 Applied the selected Feedback background to all 11 portal pages, removed preview overrides and verified shared stylesheet links.
+
+## 2026-12-17 - Guest avatar + name (function 1 of 4)
+
+Added js/guest.js: first visit creates a random guest {name, seed}
+(cute name like MangoCat42) stored in LocalStorage
+zori.games.guest.v1; avatar is a deterministic inline SVG generated
+from the seed (background/pattern, face colour, cat/bear/bunny ears,
+hair, bow/star/flower/cap, eyes, mouth, optional bell) — no image
+files, no account. Chip (avatar + name, name hidden under 640px)
+injected into .header-actions on every page via the bundles;
+window.ZoriGuest exposes getGuest/avatarSvg for later leaderboard
+use. Bundles rebuilt (guest added to build-bundles base list).
+Tests: node --check both bundles OK; ES module parse OK; stubbed
+DOM/LocalStorage harness OK (first-visit create, persistence,
+deterministic SVG, 200/200 distinct avatars and names, corrupt
+value replaced). Browser/device visual check not run. Not pushed.
