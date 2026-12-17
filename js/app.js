@@ -108,7 +108,6 @@ async function initMini() {
   const params = new URLSearchParams(location.search);
   const state = { q: params.get("q") || "", category: params.get("category") || "all",
     sort: params.get("sort") || "latest" };
-  const input = $("mini-search"); input.value = state.q;
   const sortSel = $("mini-sort"); sortSel.value = state.sort;
   const used = new Set(miniGames().map((g) => g.category));
   const cats = [{ id: "all", label: "All" }, ...data.categories.filter((c) => used.has(c.id))];
@@ -140,11 +139,6 @@ async function initMini() {
     grid.className = "game-grid";
     renderGrid(grid, list);
   };
-  input.addEventListener("input", () => { state.q = input.value; syncUrl(); render(); });
-  const clearBtn = $("mini-search-clear");
-  if (clearBtn) clearBtn.addEventListener("click", () => {
-    input.value = ""; state.q = ""; syncUrl(); render(); input.focus();
-  });
   chips.addEventListener("click", (e) => {
     const chip = e.target.closest("[data-category]");
     if (!chip) return;
