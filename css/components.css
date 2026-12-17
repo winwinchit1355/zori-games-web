@@ -119,3 +119,5 @@ dialog input[type="text"]{width:100%;font:inherit;padding:.7rem .9rem;border:2px
   .about-sprite .about-tortie{animation-duration:.76s;animation-delay:-.45s}
 }
 @keyframes about-stride{to{background-position-x:133.333333%}}
+.back-link{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.4rem;border-radius:999px;background:#fff;border:2px solid #dcd6ff;color:#5342b5;font-weight:800;font-size:1.05rem;text-decoration:none;box-shadow:0 6px 16px rgba(108,92,231,.18);transition:var(--transition)}
+.back-link:hover{background:#efedff;transform:translateY(-2px)}
