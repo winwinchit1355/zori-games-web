@@ -223,3 +223,5 @@ Updated the studio introduction and animation description. Verified the personal
 
 - Mobile play page fix: single-column stack under 860px (media query order bug squeezed columns on phones).
 - Fruit Catcher build: Game Over death reason.
+
+- 2026-12-17: About Us character intro — boy MC ကိုပု (Ko Pu), girl MC မမြင့် (Ma Myint) cards with existing images.
