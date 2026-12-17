@@ -86,10 +86,10 @@ function setPreference(key, value) {
 
 /* --- favorites.js --- */
 /* Zori Games — favorites (zori.games.favorites.v1, game IDs only). */
-const KEY = "zori.games.favorites.v1";
+const KEY_favorites = "zori.games.favorites.v1";
 const listeners = new Set();
 function getFavorites() {
-  const v = readJson(KEY, []);
+  const v = readJson(KEY_favorites, []);
   return Array.isArray(v) ? [...new Set(v.filter((x) => typeof x === "string"))] : [];
 }
 const isFavorite = (id) => getFavorites().includes(id);
@@ -97,19 +97,19 @@ function toggleFavorite(id) {
   const ids = getFavorites();
   const i = ids.indexOf(id);
   if (i === -1) ids.push(id); else ids.splice(i, 1);
-  writeJson(KEY, ids);
+  writeJson(KEY_favorites, ids);
   listeners.forEach((fn) => fn(id, i === -1));
   return i === -1;
 }
 function onFavoritesChange(fn) { listeners.add(fn); }
-window.addEventListener("storage", (e) => { if (e.key === KEY) listeners.forEach((fn) => fn(null, null)); });
+window.addEventListener("storage", (e) => { if (e.key === KEY_favorites) listeners.forEach((fn) => fn(null, null)); });
 
 /* --- history.js --- */
 /* Zori Games — recently played (zori.games.recent.v1, max 20, deduped). */
-const KEY = "zori.games.recent.v1";
+const KEY_history = "zori.games.recent.v1";
 const LIMIT = 20;
 function getRecent() {
-  const v = readJson(KEY, []);
+  const v = readJson(KEY_history, []);
   if (!Array.isArray(v)) return [];
   const seen = new Set(); const out = [];
   for (const item of v) {
@@ -123,9 +123,9 @@ function getRecent() {
 }
 function recordPlayed(id) {
   const next = [{ id, playedAt: Date.now() }, ...getRecent().filter((e) => e.id !== id)];
-  writeJson(KEY, next.slice(0, LIMIT));
+  writeJson(KEY_history, next.slice(0, LIMIT));
 }
-function clearRecent() { writeJson(KEY, []); }
+function clearRecent() { writeJson(KEY_history, []); }
 
 /* --- games.js --- */
 /* Zori Games — catalog/settings/categories loading + validation. */
