@@ -136,6 +136,7 @@ let shellReady = false;
 export function initShell(data) {
   updateFavCount();
   if (shellReady) return; shellReady = true;
+
   const menuBtn = document.getElementById("menu-btn");
   const menu = document.getElementById("mobile-menu");
   if (menuBtn && menu) {
@@ -196,4 +197,116 @@ export function initShell(data) {
     }
   });
   if (new URLSearchParams(location.search).get("focus") === "search") openSearch();
+}
+
+document.addEventListener('DOMContentLoaded', initFooterScene, { once: true });
+
+// A low-resolution twilight landscape shared by the portal and player.
+function initFooterScene() {
+  const footer = document.querySelector(".site-footer");
+  if (!footer) return;
+  const scene = document.createElement("div");
+  scene.className = "footer-scene";
+  scene.innerHTML = '<canvas aria-hidden="true"></canvas><button type="button"></button>';
+  const canvas = scene.firstChild, button = scene.lastChild;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  footer.prepend(scene);
+  const sky = document.createElement("canvas");
+  const bg = sky.getContext("2d");
+  const sprites = [
+    ["....o.o","...ooooo","..oyyyyyo","..oyyykyo","ooyyyyyyrr","oyyyyyyyo",".oywwyyo","..ooooo"],
+    [".....oo.oo",".....owoowo",".....opopwo",".....owwwwo","....owwwwkwo","..ooowwwwppo","oowwwwwwwwo","owwwwwwwwo",".owwwwwwo","..oooooo"],
+    [".........o...o","........oro.oro","........orrrrro","wwrr....orrrkro","wwwrr..orrrrrwwk",".wrrrroorrrwwwo","..orrrrrrrwwwo","...orrrrrrwwo","....oorrrroo"]
+  ];
+  const colors = {o:"#24173f",w:"#fff6e4",p:"#ff99ad",r:"#ff853b",y:"#ffda48",k:"#211432"};
+  let width, time = 0, last = 0, frame, visible = false;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  let paused = reduce.matches;
+  function resize() {
+    width = canvas.width = sky.width = Math.ceil(scene.clientWidth / 3);
+    canvas.height = sky.height = 56;
+    const gradient = bg.createLinearGradient(0,0,0,46);
+    ["#342264","#6946ab","#bc72ce","#ffb194"].forEach((color,i)=>gradient.addColorStop(i/3,color));
+    bg.fillStyle = gradient;
+    bg.fillRect(0,0,width,56);
+    let seed = 79;
+    const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    for (let i=0;i<width/4;i++) {
+      const x=Math.floor(random()*width), y=Math.floor(random()*29);
+      bg.fillStyle = i%3 ? "#dec9ff" : "#ffe19a";
+      bg.fillRect(x,y,1,1);
+      if (!(i%9)) { bg.fillRect(x-1,y,3,1); bg.fillRect(x,y-1,1,3); }
+    }
+    const moon = Math.round(width*.72);
+    for(let y=-7;y<=7;y++) {
+      const radius=Math.round(Math.sqrt(55-y*y));
+      bg.fillStyle = "#ffe6a5";
+      bg.fillRect(moon-radius,17+y,2*radius,1);
+    }
+    ["#9861bb","#67469d","#49317b"].forEach((color,i)=>{
+      bg.fillStyle=color;
+      for(let x=0;x<width;x+=2) {
+        const y=Math.round(32+i*6+5*Math.sin(x*.051+i*3)+3*Math.sin(x*.115+i));
+        bg.fillRect(x,y,2,56-y);
+      }
+    });
+    bg.fillStyle="#30205c";
+    for(let x=0;x<width;x+=Math.floor(4+random()*13)) {
+      const h=Math.floor(6+random()*15);
+      bg.fillRect(x,49-h,2,h);
+      for(let j=0;j<h-3;j+=2) {
+        const r=Math.floor(j*.32)+1;
+        bg.fillRect(x-r,49-h+j,2*r+2,2);
+      }
+    }
+    bg.fillStyle="#20163f"; bg.fillRect(0,49,width,7);
+    bg.fillStyle="#ac89fb"; bg.fillRect(0,49,width,1);
+    for(let x=0;x<width;x+=3) {
+      bg.fillStyle=random()>.5?"#7352aa":"#483374";
+      bg.fillRect(x,50,3,Math.ceil(random()*3));
+    }
+    draw();
+  }
+  function draw() {
+    ctx.drawImage(sky,0,0);
+    const lead=Math.floor((width/2+24+time*.029)%(width+80))-1;
+    sprites.forEach((rows,i)=>{
+      const x=lead-i*22, phase=time/85+i*1.7;
+      const hop=Math.round(Math.max(0,Math.sin(phase))*(i===1?5:3));
+      const y=48-rows.length-hop;
+      rows.forEach((row,j)=>{
+        for(let n=0;n<row.length;n++) if(row[n]!==".") {
+          ctx.fillStyle=colors[row[n]];
+          ctx.fillRect(x+n,y+j,1,1);
+        }
+      });
+      ctx.fillStyle=i===0?colors.r:colors.w;
+      const stride=Math.round(Math.cos(phase)*2);
+      ctx.fillRect(x+rows.at(-1).indexOf("o")+1-stride,y+rows.length,2,1);
+      ctx.fillRect(x+rows.at(-1).length-2+stride,y+rows.length,2,1);
+    });
+  }
+  function tick(now) {
+    if (!last || now-last>=40) {
+      if (last) time+=Math.min(now-last,100);
+      last=now;
+      draw();
+    }
+    frame=requestAnimationFrame(tick);
+  }
+  function sync() {
+    cancelAnimationFrame(frame);
+    last=0;
+    button.textContent=paused?"▶":"Ⅱ";
+    button.setAttribute("aria-label",(paused?"Play":"Pause")+" footer animation");
+    if (visible && !paused && !document.hidden) frame=requestAnimationFrame(tick);
+  }
+  button.onclick=()=>{paused=!paused;sync();};
+  reduce.addEventListener("change",()=>{paused=reduce.matches;sync();});
+  document.addEventListener("visibilitychange",sync);
+  resize();
+  sync();
+  new ResizeObserver(resize).observe(scene);
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();}).observe(scene);
 }

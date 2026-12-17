@@ -67,3 +67,7 @@ Both catalog pages end with a non-interactive Coming Soon card. Mini Games exclu
 ## About Us portrait
 
 About Us uses about-chase.webp with independent four-frame CSS animations for the runner and two trailing cats. Reduced motion shows a still frame. The navigation logo remains separate.
+
+## Twilight footer
+
+The shared footer in js/components.js draws a pixel sunset with a chick, rabbit and fox. It starts independently of catalog loading, respects reduced motion and pauses outside the viewport. Styles live in css/layout.css.

@@ -95,3 +95,8 @@ og:url + canonical per page, stale meta fixes) as d0540f3 and merged
 Boss's local About Us commit e7b09c2 in c7d0b2c. A later check found
 git conflict markers committed in this worklog; removed them, keeping
 both the PostgreSQL and About Us entries. No UI/game change.
+>>>>>>> Stashed changes
+
+## 2026-12-17 - Rebuild the twilight footer
+
+Recreated the earlier design from its description because the other workspace patch was unavailable. Aligned the brand and four navigation groups, retained credits and links, and rebuilt both bundles. Checked Edge footer previews at 1050px and 360px with pause/play label checks, JS parsing, JSON and git diff --check. No deployment or physical device test.
