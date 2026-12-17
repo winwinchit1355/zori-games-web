@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Mango Catcher artwork">
+  <rect width="640" height="360" fill="#BFE8F5"/>
+  <circle cx="556" cy="58" r="34" fill="#FFD166"/>
+  <ellipse cx="320" cy="356" rx="360" ry="70" fill="#8FD694"/>
+  <ellipse cx="320" cy="366" rx="360" ry="64" fill="#52B788"/>
+  <!-- tree -->
+  <path d="M306 330 C312 260 310 210 296 160 L344 160 C330 214 330 266 336 330 Z" fill="#8A5A3B"/>
+  <circle cx="320" cy="118" r="96" fill="#2E8B57"/>
+  <circle cx="238" cy="146" r="62" fill="#3AA76D"/>
+  <circle cx="402" cy="146" r="62" fill="#3AA76D"/>
+  <circle cx="320" cy="92" r="70" fill="#46B978"/>
+  <!-- hanging mangoes -->
+  <g fill="#FFB703">
+    <ellipse cx="262" cy="128" rx="15" ry="19"/>
+    <ellipse cx="330" cy="96" rx="15" ry="19"/>
+    <ellipse cx="386" cy="140" rx="15" ry="19"/>
+    <ellipse cx="300" cy="168" rx="14" ry="18"/>
+  </g>
+  <g fill="#FF8C42">
+    <ellipse cx="352" cy="176" rx="14" ry="18"/>
+    <ellipse cx="228" cy="176" rx="13" ry="17"/>
+  </g>
+  <!-- falling mango -->
+  <ellipse cx="320" cy="238" rx="17" ry="22" fill="#FFB703"/>
+  <path d="M320 216 q6 -12 16 -12 q-2 12 -16 12" fill="#2E8B57"/>
+  <!-- basket -->
+  <path d="M262 292 L378 292 L360 338 L280 338 Z" fill="#C68B4E"/>
+  <path d="M262 292 L378 292 L372 308 L268 308 Z" fill="#A96F35"/>
+  <path d="M282 292 L292 338 M320 292 L320 338 M358 292 L348 338" stroke="#A96F35" stroke-width="5"/>
+  <ellipse cx="320" cy="292" rx="58" ry="9" fill="#E0AA6E"/>
+</svg>

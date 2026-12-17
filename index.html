@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Zori Games — Free Mini Games by Zori Studio</title>
+  <meta name="description" content="Play original, cute mini games by Zori Studio right in your browser. သရက်သီးဖမ်းမယ် Mango Catcher coming soon!">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/branding/zori-logo.svg" alt="Zori Games logo" width="40" height="40">
+        <span>Zori Games<small>by Zori Studio</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="#all-section">Games</a>
+        <a href="#favorites-section">Favorites</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Play cute mini games, <span class="accent">right in your browser</span> 🎮</h1>
+      <p>Original games from Zori Studio, made in Myanmar. No download, no sign-up — just tap and play. ဂိမ်းလေးတွေ အခမဲ့ ကစားလို့ရပါတယ်။</p>
+    </section>
+
+    <div class="toolbar">
+      <label class="search-box">
+        <span aria-hidden="true">🔍</span>
+        <span class="visually-hidden">Search games</span>
+        <input id="search-input" type="search" placeholder="Search games… ဂိမ်းရှာမယ်" autocomplete="off">
+      </label>
+      <div class="chip-row" id="category-chips" role="group" aria-label="Filter by category"></div>
+    </div>
+
+    <section class="section" id="featured-section">
+      <div class="section-head"><h2>⭐ Featured Game</h2></div>
+      <div id="featured"></div>
+    </section>
+
+    <section class="section" id="new-section" hidden>
+      <div class="section-head"><h2>✨ New Games</h2></div>
+      <div class="game-grid" id="new-games"></div>
+    </section>
+
+    <section class="section" id="all-section">
+      <div class="section-head"><h2 id="all-heading">All Games</h2></div>
+      <div class="game-grid" id="all-games"></div>
+    </section>
+
+    <section class="section" id="favorites-section" hidden>
+      <div class="section-head"><h2>♥ Your Favorites</h2></div>
+      <div class="game-grid" id="favorite-games"></div>
+    </section>
+
+    <section class="section" id="recent-section" hidden>
+      <div class="section-head"><h2>🕘 Recently Played</h2></div>
+      <div class="game-grid" id="recent-games"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Zori Games</strong> by Zori Studio · Owner: Win Win Chit</p>
+      <p>Made with 🥭 in Myanmar</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

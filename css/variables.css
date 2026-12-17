@@ -1,0 +1,21 @@
+:root {
+  --color-primary: #ffb703;
+  --color-primary-dark: #d99a00;
+  --color-secondary: #52b788;
+  --color-secondary-dark: #2e8b57;
+  --color-accent: #ff6b6b;
+  --color-bg: #fffbf2;
+  --color-surface: #ffffff;
+  --color-text: #253238;
+  --color-muted: #65747a;
+  --color-border: #f0e3c8;
+  --radius-card: 20px;
+  --radius-pill: 999px;
+  --shadow-card: 0 6px 20px rgba(37, 50, 56, 0.08);
+  --shadow-lift: 0 12px 28px rgba(37, 50, 56, 0.14);
+  --font-body: "Noto Sans Myanmar", "Myanmar Text", "Pyidaungsu", system-ui,
+    -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-heading: "Baloo 2", "Noto Sans Myanmar", "Myanmar Text", "Pyidaungsu",
+    system-ui, sans-serif;
+  --max-width: 1120px;
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Play — Zori Games</title>
+  <meta name="description" content="Play original mini games by Zori Studio in your browser.">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/play.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/branding/zori-logo.svg" alt="Zori Games logo" width="40" height="40">
+        <span>Zori Games<small>by Zori Studio</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="index.html#all-section">Games</a>
+        <a href="index.html#favorites-section">Favorites</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="play-root">
+    <div class="state-box">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Loading game…</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Zori Games</strong> by Zori Studio · Owner: Win Win Chit</p>
+      <p>Made with 🥭 in Myanmar</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/player.js"></script>
+</body>
+</html>
