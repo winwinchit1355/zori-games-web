@@ -132,5 +132,3 @@ dialog input[type="text"]{width:100%;font:inherit;padding:.7rem .9rem;border:2px
   .about-sprite .about-tortie{animation-duration:.6s;animation-delay:-.45s}
 }
 @keyframes about-stride{to{background-position-x:133.333333%}}
-
-.about-side{width:min(100%,500px);aspect-ratio:572/1088;max-height:460px;background:url("../assets/images/about-chase-side.png") 0 0/400% 100% no-repeat;animation:about-stride 1.2s steps(4) infinite}
