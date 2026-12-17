@@ -43,4 +43,6 @@ The shared catalog.css grid supersedes the single-game split layout. Two columns
 - Boss standing instruction 2026-12-17: push after every edit,
   because SSH to the home PC is unavailable; Boss pulls on the PC.
 - Guest avatar + name implemented 2026-12-17 (js/guest.js,
-  zori.games.guest.v1, header chip). Leaderboard: not yet.
+  zori.games.guest.v1, header chip). Score rank API api/scores.js
+  added 2026-12-17 (top 30 per game, table auto-created, no UI,
+  not DB-tested yet). Leaderboard UI: not yet.

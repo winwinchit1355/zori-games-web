@@ -158,3 +158,20 @@ Tests: node --check bundles OK, module parse OK, stubbed
 LocalStorage/message harness OK (best/last/plays/levels, invalid
 input rejected, same-origin score accepted, cross-origin ignored,
 persistence, clear). Browser/device check not run. Not pushed.
+
+## 2026-12-17 - Neon score rank API, no UI (function 4 of 4)
+
+Added api/scores.js (Vercel function, existing api/_db.js pool):
+GET ?game=<id> returns top 30 {rank,name,avatarSeed,score,createdAt};
+POST {gameId,name,avatarSeed,score} validates input (game id and
+avatar seed patterns, name 1-32 chars no control/angle brackets,
+integer score 0-100,000,000), creates scores table if not exists
+(id serial, game_id/name/avatar_seed text, score int, created_at
+timestamptz default now, plus rank index), inserts, prunes to top
+30 per game (ties: earlier wins), returns 201 {ok,rank,inTop30,
+scores}. Other methods 405; DB errors return a generic 500. No UI,
+nothing calls it yet. Tests: node --check OK; validation harness OK
+(valid + Myanmar name accepted, 9 invalid bodies rejected, handler
+400/405 paths) — all before any DB access. NOT tested against Neon
+or local PostgreSQL (no credentials used here); first real request
+creates the table. Not pushed.

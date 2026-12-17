@@ -35,8 +35,9 @@ Implemented (portal upgrade 2026-12-17):
   retry, invalid-id and missing-URL states. Lazy images with
   dimensions; original SVG assets incl. empty states.
 
-Not implemented (by design): accounts, backend, leaderboards, fake
-ratings/player counts, dark mode, language switching, PWA.
+Not implemented (by design): accounts, fake ratings/player counts,
+dark mode, language switching, PWA. (Score API added 2026-12-17,
+see below; leaderboard UI still not implemented.)
 
 ## Restructure (2026-12-17)
 - Nav: Home / Mini Games / Zori Originals / About Us / Feedback +
@@ -97,3 +98,9 @@ zori.games.progress.v1 (js/progress.js, window.ZoriProgress).
 Embedded games may postMessage {type:"zori:score", gameId, score,
 level} same-origin; the player counts launches as plays and records
 GAME_OVER scores. No UI yet.
+
+## Score rank API (2026-12-17, no UI)
+api/scores.js: GET ?game=<id> top 30; POST {gameId,name,avatarSeed,
+score} validated insert + prune to top 30 per game in Neon/local
+PostgreSQL via api/_db.js. Table auto-created on first request.
+Nothing in the UI calls it yet.
