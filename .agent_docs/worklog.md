@@ -20,3 +20,5 @@
   of 41 paths all HTTP 200, no absolute paths/fake stats/frameworks,
   initial home weight 61 KB excl. Google Fonts. Browser viewport/
   device tests NOT run (no browser tool in this environment).
+
+- 2026-12-17: Brand icon beside Zori Games replaced with Zori Muse avatar (assets/branding/zori-avatar.png, favicon.png).
