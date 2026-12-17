@@ -222,3 +222,4 @@ Updated the studio introduction and animation description. Verified the personal
 - Boss confirmed PostgreSQL installation on Home PC and decided to connect local dev to Vercel Neon via `.env.local` (`ZORI_GAMES_DB_DATABASE_URL`). `npm install`, `.env.local` pull/setup, and `npm run db:test` remain pending.
 
 - Mobile play page fix: single-column stack under 860px (media query order bug squeezed columns on phones).
+- Fruit Catcher build: Game Over death reason.
