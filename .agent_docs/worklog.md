@@ -24,3 +24,5 @@
 - 2026-12-17: Brand icon beside Zori Games replaced with Zori Muse avatar (assets/branding/zori-avatar.png, favicon.png).
 
 - Brand icon cropped to upper-body so avatar is readable at small size (Boss feedback).
+
+- Brand icon recropped head-and-shoulders circular, matching Boss screenshot reference.
