@@ -28,3 +28,5 @@
 - Brand icon recropped head-and-shoulders circular, matching Boss screenshot reference.
 
 - Brand icon replaced with Zori working-at-laptop avatar variant (Boss request).
+
+- Brand icon: upper-body Zori, head tilt, wink, peace sign (Boss design choice, replaces laptop variant).
