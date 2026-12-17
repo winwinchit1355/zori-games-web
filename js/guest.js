@@ -161,8 +161,8 @@ export function getGuest() {
   return guest;
 }
 
-/* Show avatar + name at the start of the header actions (every page
-   shares the same static header, so inject instead of editing HTML). */
+/* Header order: search lens, heart, avatar (menu button stays last on
+   mobile). Every page shares the static header, so inject the chip. */
 export function initGuestHeader() {
   const actions = document.querySelector(".header-actions");
   if (!actions || actions.querySelector(".guest-chip")) return;
@@ -173,7 +173,9 @@ export function initGuestHeader() {
   chip.setAttribute("aria-label", `Guest profile: ${guest.name}`);
   chip.innerHTML = `<span class="guest-avatar">${avatarSvg(guest.seed)}</span>` +
     `<span class="guest-name">${esc(guest.name)}</span>`;
-  actions.prepend(chip);
+  const menuBtn = actions.querySelector(".menu-btn");
+  if (menuBtn) actions.insertBefore(chip, menuBtn);
+  else actions.append(chip);
 }
 
 window.ZoriGuest = { getGuest, avatarSvg, guestNameFromSeed };
