@@ -224,13 +224,13 @@ const FALLBACK_GAMES = [
     "orientation": "portrait",
     "aspectRatio": "9:16",
     "featured": true,
-    "status": "coming-soon",
-    "launchMode": "external",
-    "gameUrl": null,
+    "status": "published",
+    "launchMode": "self-hosted",
+    "gameUrl": "games/mango-catcher/index.html",
     "version": "0.1.0",
-    "releaseDate": null,
-    "updatedAt": null,
-    "engine": "Unity",
+    "releaseDate": "2026-12-17",
+    "updatedAt": "2026-12-17",
+    "engine": "Phaser",
     "platforms": [
       "web"
     ],
@@ -239,11 +239,10 @@ const FALLBACK_GAMES = [
       "mobile": "Drag your finger left and right."
     },
     "instructions": [
-      "Catch ripe and green mangoes.",
-      "Avoid rotten mangoes.",
-      "Collect golden mangoes for bonus points.",
-      "Collect hearts to restore lives.",
-      "Collect clocks to slow falling items."
+      "Catch ripe (+10), green (+5) and golden (+50) mangoes.",
+      "Avoid rotten mangoes — they cost a life.",
+      "Never catch the durian — instant game over!",
+      "ESC or the pause button for Resume / End."
     ],
     "collection": "mini"
   },
