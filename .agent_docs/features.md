@@ -110,3 +110,9 @@ Game details, missing games and 404 use a shared pixel arrow key with the destin
 
 - Boss rule (2026-12-17): per account/guest only the highest score is
   stored in the rank DB (upsert by game+name+avatarSeed, MAX score).
+
+## Rank UI + header (2026-12-17 night)
+Play page right-column Top 30 (sticky desktop), gradient-border card,
+gold/silver/bronze crowns+medals top 3, own-row highlight.
+Header order search -> heart -> guest avatar. Favorites = Mini Games
+card size. Originals empty = Coming Soon card only.

@@ -46,3 +46,8 @@ The shared catalog.css grid supersedes the single-game split layout. Two columns
   zori.games.guest.v1, header chip). Score rank API api/scores.js
   added 2026-12-17 (top 30 per game, table auto-created, no UI,
   not DB-tested yet). Leaderboard UI: not yet.
+- 2026-12-17 night: guest SVG avatar+name live, Thaton hidden,
+  Fruit Catcher live with target-fruit gameplay, Neon rank live
+  (best-score-only per account), rank UI on Play page right column.
+  Local PostgreSQL still not connected on Boss PC (PG up to 19
+  available; db:test pending).
