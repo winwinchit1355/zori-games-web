@@ -115,12 +115,20 @@ export const FALLBACK_GAMES = [
       "mobile": "Drag your finger left and right."
     },
     "instructions": [
-      "Catch ripe (+10), green (+5) and golden (+50) mangoes.",
-      "Avoid rotten mangoes — they cost a life.",
-      "Never catch the durian — instant game over!",
-      "ESC or the pause button for Resume / End."
+      "Each round shows a target fruit: mango, apple, orange or grape.",
+      "Catch only the target fruit for +10 points.",
+      "Catching a wrong fruit loses 1 life. Catching a stone ends the game.",
+      "Fruits fall faster and more often the longer you play.",
+      "ESC or the pause button pauses the game."
     ],
-    "collection": "mini"
+    "collection": "mini",
+    "instructionsMy": [
+      "တစ်ပွဲချင်း target အသီး (သရက်/ပန်းသီး/လိမ္မော်/စပျစ်) ပြမယ်။",
+      "Target အသီးကိုပဲ ဖမ်းရင် +10 မှတ်။",
+      "အသီးမှားဖမ်းရင် အသက် ၁ လျော့၊ ကျောက်ခဲထိရင် game over။",
+      "ကြာလာလေ အသီးကျ မြန်လေ များလေ။",
+      "ESC သို့မဟုတ် pause ခလုတ်နဲ့ ရပ်နိုင်တယ်။"
+    ]
   },
   {
     "id": "thaton-valley",
