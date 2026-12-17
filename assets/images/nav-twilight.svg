@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="84" viewBox="0 0 240 42" shape-rendering="crispEdges">
+  <path fill="#e6d6ff" opacity=".65" d="M6 8h1v1H6zM28 23h1v1h-1zM55 4h1v1h-1zM86 14h1v1h-1zM101 28h1v1h-1zM123 6h1v1h-1zM145 18h1v1h-1zM172 3h1v1h-1zM192 27h1v1h-1zM214 13h1v1h-1zM232 31h1v1h-1z"/>
+  <path stroke="#ffdf91" d="M38 9.5h3m-1.5-1.5v3M156 29.5h3m-1.5-1.5v3M224 5.5h3m-1.5-1.5v3"/>
+  <path fill="#67469d" d="M0 38h10v-2h8v-1h7v1h8v2h16v1h24v-2h8v-2h8v-1h6v2h9v1h12v2h24v-1h14v-2h12v-1h8v-1h7v2h10v2h16v1h21v-1h12v4H0z"/>
+  <path fill="#20163f" d="M0 40h14v-1h12v-1h10v1h13v1h38v-1h25v-1h12v1h9v1h44v-1h24v-1h9v1h13v1h17v2H0z"/>
+  <path id="pine" fill="#20163f" d="M60 42v-3h-2v-2h1v-2h1v-2h1v2h1v2h1v2h-2v3z"/>
+  <use href="#pine" x="6" y="2"/><use href="#pine" x="78" y="1"/><use href="#pine" x="82" y="-1"/><use href="#pine" x="155"/><use href="#pine" x="161" y="2"/>
+</svg>

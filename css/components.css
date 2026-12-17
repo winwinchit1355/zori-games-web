@@ -106,7 +106,7 @@ dialog input[type="text"]{width:100%;font:inherit;padding:.7rem .9rem;border:2px
   .about-sky-stars .s2{animation-delay:-1.2s}
   .about-sky-stars .s3{animation-delay:-2.4s}
   .about-sky-stars .s4{animation-delay:-.7s}
-  .about-sprite{animation:about-approach 11s linear infinite}
+  .about-sprite{animation:about-approach 12s linear infinite}
 }
 @keyframes about-emblem-float{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-3px)}}
 @keyframes about-star-twinkle{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:.95;transform:scale(1.15)}}

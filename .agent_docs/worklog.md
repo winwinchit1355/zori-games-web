@@ -100,3 +100,8 @@ both the PostgreSQL and About Us entries. No UI/game change.
 ## 2026-12-17 - Rebuild the twilight footer
 
 Recreated the earlier design from its description because the other workspace patch was unavailable. Aligned the brand and four navigation groups, retained credits and links, and rebuilt both bundles. Checked Edge footer previews at 1050px and 360px with pause/play label checks, JS parsing, JSON and git diff --check. No deployment or physical device test.
+
+## 2026-12-17 - Recreate footer-inspired navbar
+Rebuilt the twilight header from the footer palette and description. Preserved links, controls and footer. Checked Edge screenshots at 320, 375, 390, 861, 975, 1180 and 1240px and ran git diff --check. Menu interactions were not tested.
+Raised navbar padding and extended non-interactive stars to 82vh. Verified mid-flight frames over body content in Edge at 1000px and 320px. git diff --check passed.
+Expanded the effect to 12 stars on all 11 pages. Verified 4-5 active flights over the 9s cycle and inspected 1000px and 320px Edge frames.

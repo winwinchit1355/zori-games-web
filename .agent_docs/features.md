@@ -71,3 +71,7 @@ About Us uses about-chase.webp with independent four-frame CSS animations for th
 ## Twilight footer
 
 The shared footer in js/components.js draws a pixel sunset with a chick, rabbit and fox. It starts independently of catalog loading, respects reduced motion and pauses outside the viewport. Styles live in css/layout.css.
+
+## 2026-12-17 - Twilight navigation
+The shared sticky header uses nav-twilight.svg with a pixel skyline, stars and a gold current-page indicator. The mobile dropdown matches the header.
+The taller header launches 12 gold and violet shooting stars with staggered starts, sizes and speeds across the viewport. Reduced motion disables them.
