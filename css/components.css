@@ -91,7 +91,7 @@ dialog input[type="text"]{width:100%;font:inherit;padding:.7rem .9rem;border:2px
 @media (prefers-reduced-motion:reduce){.about-run{animation:none}}
 
 /* Night-sky arched stage for About Us chase animation (matches .site-footer #20163f) */
-.about-stage{position:relative;width:min(100%,580px);margin:1.75rem auto 1.5rem;background:#20163f;border:2px solid #483767;border-radius:50% 50% 28px 28px / 74% 74% 28px 28px;box-shadow:var(--shadow-card)}
+.about-stage{position:relative;width:min(100%,580px);margin:1.75rem auto 1.5rem;background:url("../assets/images/about-night-arch.png") center/100% 100% no-repeat;border:2px solid #483767;border-radius:50% 50% 28px 28px / 74% 74% 28px 28px;box-shadow:var(--shadow-card)}
 .about-scene{position:relative;overflow:hidden;border-radius:inherit;padding:clamp(2.4rem,6.5vw,3.3rem) clamp(1.2rem,5vw,2.6rem) 1rem}
 .about-night-emblem{position:absolute;top:-22px;left:50%;transform:translateX(-50%);z-index:2;width:84px;height:46px;pointer-events:none;filter:drop-shadow(0 2px 8px rgba(255,218,117,.35))}
 .about-sky-stars{position:absolute;inset:0;pointer-events:none}
@@ -111,12 +111,12 @@ dialog input[type="text"]{width:100%;font:inherit;padding:.7rem .9rem;border:2px
 @keyframes about-emblem-float{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-3px)}}
 @keyframes about-star-twinkle{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:.95;transform:scale(1.15)}}
 @keyframes about-approach{
-  0%{transform:translate3d(36%,-28%,0) scale(.28);opacity:0}
+  0%{transform:translate3d(36%,-28%,0) scale(.28);opacity:1}
   12%{transform:translate3d(42%,-18%,0) scale(.38);opacity:1}
   35%{transform:translate3d(34%,-6%,0) scale(.55);opacity:1}
   65%{transform:translate3d(0,4%,0) scale(.84);opacity:1}
   88%{transform:translate3d(-26%,10%,0) scale(1.06);opacity:1}
-  100%{transform:translate3d(-42%,14%,0) scale(1.14);opacity:0}
+  100%{transform:translate3d(-42%,14%,0) scale(1.14);opacity:1}
 }
 
 /* Four 384px columns. Rows start at 0, 500 and 744 in the 1024px sheet. */
