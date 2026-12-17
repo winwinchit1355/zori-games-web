@@ -218,6 +218,6 @@ async function loadRank(game){
     if(!scores.length){box.innerHTML="<p>No scores yet — be the first on the board! 🏆</p>";return;}
     const me=getGuest();
     box.innerHTML="<ol class=\"rank-rows\">"+scores.map(s=>
-      `<li class="${me&&s.name===me.name?"is-me":""}"><span class="rank-no">${s.rank}</span><span class="rank-avatar">${avatarSvg(s.avatarSeed)}</span><span class="rank-name">${esc(s.name)}</span><strong>${Number(s.score).toLocaleString()}</strong></li>`).join("")+"</ol>";
+      `<li class="${me&&s.name===me.name?"is-me":""}"><span class="rank-no">${s.rank===1?"👑":s.rank===2?"🥈👑":s.rank===3?"🥉👑":s.rank}</span><span class="rank-avatar">${avatarSvg(s.avatarSeed)}</span><span class="rank-name">${esc(s.name)}</span><strong>${Number(s.score).toLocaleString()}</strong></li>`).join("")+"</ol>";
   }catch{box.innerHTML="<p>Rank is unavailable right now.</p>";}
 }
