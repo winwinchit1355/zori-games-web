@@ -24,3 +24,11 @@
 .play-layout .rank{overflow-x:hidden;overflow-y:auto}
 .rank-rows li{min-width:0}
 .rank-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:860px){
+  .play-layout{grid-template-columns:minmax(0,1fr);gap:1.4rem;padding-top:1rem}
+  .stage{width:min(440px,100%)}
+  .stage-actions{width:100%}
+  .stage-actions .btn{flex:1 1 auto}
+  .play-layout .rank{grid-column:auto;position:static;max-height:none;width:100%}
+  .play-info{min-width:0;overflow-wrap:break-word}
+}
