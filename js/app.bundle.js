@@ -243,8 +243,8 @@ const FALLBACK_GAMES = [
       "thaton",
       "adventure"
     ],
-    "thumbnail": "assets/thumbnails/mango-catcher.png",
-    "banner": "assets/banners/mango-catcher.png",
+    "thumbnail": "assets/thumbnails/thaton-valley.jpg",
+    "banner": "assets/banners/thaton-valley.jpg",
     "orientation": "portrait",
     "aspectRatio": "9:16",
     "featured": false,
@@ -552,7 +552,7 @@ function syncUrl() {
 function renderAll() {
   const filtered = filterGames(data.games.filter((g) => state.collection === "all" || (g.collection || "mini") === state.collection), state.query, state.category);
   const filtering = state.query.trim() !== "" || state.category !== "all";
-  $("all-heading").textContent = filtering ? "Search Results" : (state.collection === "originals" ? "Zori Originals" : state.collection === "mini" ? "Mini Games" : "All Games");
+  $("all-heading").textContent = filtering ? "Search Results" : "Coming Soon";
   const grid = $("all-games");
   if (!filtered.length) {
     grid.className = "";

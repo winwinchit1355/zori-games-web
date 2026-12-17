@@ -44,3 +44,5 @@
 - Tabs simplified to All Games / Mini Games / Zori Originals only; category chips removed (Boss feedback).
 
 - Fix: removed category-chips JS listener left after chips removal (null crash emptied Featured/All).
+
+- All Games section heading renamed Coming Soon; Thaton Valley thumbnail/banner use thaton_valley_2d_map_v7.jpg.

@@ -243,8 +243,8 @@ const FALLBACK_GAMES = [
       "thaton",
       "adventure"
     ],
-    "thumbnail": "assets/thumbnails/mango-catcher.png",
-    "banner": "assets/banners/mango-catcher.png",
+    "thumbnail": "assets/thumbnails/thaton-valley.jpg",
+    "banner": "assets/banners/thaton-valley.jpg",
     "orientation": "portrait",
     "aspectRatio": "9:16",
     "featured": false,
