@@ -1023,7 +1023,7 @@ let gameFrame = null;
 function showError(title, message) {
   $("play-root").innerHTML =
     stateBox("assets/images/game-unavailable.svg", title, message) +
-    `<p style="text-align:center"><a class="back-link" href="mini-games.html">← Back to Mini Games</a></p>`;
+    `<p style="text-align:center"><a class="back-link" href="mini-games.html" aria-label="Back to Mini Games">Mini Games</a></p>`;
 }
 
 /* Origin allow-list for embedded games: same origin, plus any origins the
@@ -1142,7 +1142,7 @@ function render(game, catalog, settings) {
     (g.category === game.category || g.tags.some((t) => game.tags.includes(t)))).slice(0, 5);
 
   $("play-root").innerHTML = `
-    <a class="back-link" href="mini-games.html">← Back to Mini Games</a>
+    <a class="back-link" href="mini-games.html" aria-label="Back to Mini Games">Mini Games</a>
     <div class="play-layout${wide ? " is-wide" : ""}">
       <div class="stage-wrap">
         <div class="stage" id="stage" style="aspect-ratio:${rw} / ${rh}">

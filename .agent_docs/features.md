@@ -104,3 +104,6 @@ api/scores.js: GET ?game=<id> top 30; POST {gameId,name,avatarSeed,
 score} validated insert + prune to top 30 per game in Neon/local
 PostgreSQL via api/_db.js. Table auto-created on first request.
 Nothing in the UI calls it yet.
+
+## Return navigation
+Game details, missing games and 404 use a shared pixel arrow key with the destination name and a descriptive accessible label.

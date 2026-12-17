@@ -15,6 +15,5 @@
 .meta-row{display:flex;gap:.45rem;flex-wrap:wrap;margin:.8rem 0}
 .play-info section{margin-top:1.6rem}
 .play-info ol{padding-left:1.3rem}.play-info li{margin-bottom:.35rem}
-.back-link{display:inline-flex;align-items:center;min-height:44px;font-weight:800;text-decoration:none}
 .related{margin-top:2.6rem}
 @media (max-width:860px){.play-layout{grid-template-columns:1fr;gap:1.4rem}.stage{max-height:calc(100dvh - 240px)}}

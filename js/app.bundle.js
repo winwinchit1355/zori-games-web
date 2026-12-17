@@ -1214,7 +1214,7 @@ async function initOriginalDetail() {
   if (!game || game.collection !== "original") {
     root.innerHTML = stateBox("assets/images/game-unavailable.svg", "Game not found",
       "This Zori Original could not be found.",
-      `<p><a class="btn" href="originals.html">← Zori Originals</a></p>`);
+      `<p><a class="back-link" href="originals.html" aria-label="Back to Zori Originals">Zori Originals</a></p>`);
     return;
   }
   document.title = `${game.title} — Zori Originals`;
@@ -1222,7 +1222,7 @@ async function initOriginalDetail() {
   const paras = (v) => Array.isArray(v) ? v.map((s) => `<p>${esc(s)}</p>`).join("")
     : (v ? `<p>${esc(v)}</p>` : "");
   root.innerHTML = `
-    <a class="back-link" href="originals.html">← Zori Originals</a>
+    <a class="back-link" href="originals.html" aria-label="Back to Zori Originals">Zori Originals</a>
     <article class="original-hero">
       <img src="${esc(game.banner)}" alt="${esc(game.title)} artwork" width="1600" height="700" data-fallback>
       <div class="original-body">

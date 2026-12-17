@@ -176,3 +176,6 @@ nothing calls it yet. Tests: node --check OK; validation harness OK
 or local PostgreSQL (no credentials used here); first real request
 creates the table. Not pushed.
 - Renamed Mango Catcher -> Fruit Catcher (အသီးဖမ်းမယ်), new banner/thumbnail with falling fruits, slug unchanged.
+
+## Shared return links
+Updated five return links, retained their destinations and rebuilt both bundles. Checked all five views at 375px in Edge, both bundles with node --check and whitespace with git diff --check.
