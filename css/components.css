@@ -90,6 +90,16 @@ dialog input[type="text"]{width:100%;font:inherit;padding:.7rem .9rem;border:2px
 @keyframes about-run{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-14px) rotate(1.2deg)}}
 @media (prefers-reduced-motion:reduce){.about-run{animation:none}}
 
-.about-sprite{width:min(440px,90vw);aspect-ratio:572/1088;max-height:520px;margin:0 auto;border-radius:24px;background:url("../assets/images/about-running-sprite.png") 0 0/400% 100% no-repeat;animation:about-sprite 1.6s steps(4) infinite}
-@keyframes about-sprite{to{background-position-x:133.333%}}
-@media (prefers-reduced-motion:reduce){.about-sprite{animation:none}}
+/* Four 384px columns. Rows start at 0, 500 and 744 in the 1024px sheet. */
+.about-sprite{width:min(100%,500px);aspect-ratio:2/1;margin:0 auto;display:flex;align-items:flex-end}
+.about-sprite span{flex:none;background:url("../assets/images/about-chase.webp") 0 0/400% auto no-repeat}
+.about-runner{width:38%;aspect-ratio:384/500}
+.about-ginger,.about-tortie{width:31%}
+.about-sprite .about-ginger{aspect-ratio:384/244;background-position-y:64.102564%}
+.about-sprite .about-tortie{aspect-ratio:384/280;background-position-y:100%}
+@media (prefers-reduced-motion:no-preference){
+  .about-sprite span{animation:about-stride .64s steps(4) infinite}
+  .about-sprite .about-ginger{animation-duration:.56s;animation-delay:-.14s}
+  .about-sprite .about-tortie{animation-duration:.6s;animation-delay:-.45s}
+}
+@keyframes about-stride{to{background-position-x:133.333333%}}
