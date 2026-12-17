@@ -187,3 +187,6 @@ reads it and its Game Over panel shows "🏆 Rank #N" (or
 New game build copied into games/mango-catcher/. Game tests 12/12,
 build OK; portal api/scores.js node --check OK. Live rank display
 needs a real game-over on the deployed site to verify end to end.
+
+## About Zori Studio copy
+Updated the studio introduction and animation description. Verified the personal name no longer appears in about.html.
