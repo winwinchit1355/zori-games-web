@@ -15,3 +15,7 @@
   collection=original status=in-development spotlight=true (no fabricated
   platforms/dates/story). Mango Catcher featured mini, coming-soon.
   Feedback unconfigured (all destinations null). Not pushed.
+
+## 2026-12-17 - Mini Games layout
+
+Mango Catcher is the sole published mini game. Mini Games now has a responsive single-result layout and an adaptive grid for larger catalogs.

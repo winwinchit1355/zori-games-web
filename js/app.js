@@ -109,7 +109,9 @@ async function initMini() {
   const state = { q: params.get("q") || "", category: params.get("category") || "all",
     sort: params.get("sort") || "latest" };
   const sortSel = $("mini-sort"); sortSel.value = state.sort;
-  const used = new Set(miniGames().map((g) => g.category));
+  const catalog = miniGames();
+  $("mini-toolbar").hidden = catalog.length < 2;
+  const used = new Set(catalog.map((g) => g.category));
   const cats = [{ id: "all", label: "All" }, ...data.categories.filter((c) => used.has(c.id))];
   if (!cats.some((c) => c.id === state.category)) state.category = "all";
   const chips = $("category-chips");
@@ -124,7 +126,7 @@ async function initMini() {
     chips.innerHTML = cats.map((c) =>
       `<button type="button" class="chip" data-category="${esc(c.id)}"
         aria-pressed="${c.id === state.category}">${esc(c.label)}</button>`).join("");
-    let list = filterGames(miniGames(), state.q, state.category);
+    let list = filterGames(catalog, state.q, state.category);
     const date = (g) => Date.parse(g.releaseDate || g.updatedAt || "") || 0;
     if (state.sort === "latest") list.sort((a, b) => date(b) - date(a));
     else if (state.sort === "oldest") list.sort((a, b) => date(a) - date(b));
@@ -133,7 +135,8 @@ async function initMini() {
     if (!list.length) {
       grid.className = "";
       grid.innerHTML = stateBox("assets/images/no-results.svg", "No mini games found",
-        "Try a different search or category. ရှာမတွေ့ပါ။");
+        "Try a different search or category. ရှာမတွေ့ပါ။",
+        '<a class="btn" href="mini-games.html">Show all mini games</a>');
       return;
     }
     grid.className = "game-grid";

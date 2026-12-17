@@ -59,3 +59,7 @@
   Tests: bundle node --check OK, JSON OK, curl 19 paths 200, simulated
   file:// render (fetch blocked) home/mini/originals/detail/feedback OK.
   Browser viewport/device tests NOT run.
+
+## 2026-12-17 - Mini Games layout
+
+Updated mini-games.html, page styles and initMini. Added an empty-result reset link and rebuilt the fallback and bundles. Passed JS module and JSON parsing, local HTML path checks and git diff --check. Inspected Edge file previews at 1140px and at 390px and 320px in frames. Local HTTP timed out. No live deployment, device or multi-game interaction tests.

@@ -54,3 +54,7 @@ ratings/player counts, dark mode, language switching, PWA.
 - Mobile: header logo+search+hamburger (About/Feedback/Recent/Privacy),
   bottom nav Home/Mini Games/Originals/Favorites. Footer groups
   Explore/Studio/Personal/Legal + socials hidden when unconfigured.
+
+## 2026-12-17 - Mini Games layout
+
+A single Mini Games result uses a wide split card, stacked below 680px. The toolbar appears for two or more catalog entries, including when filtering to one result. Search remains in the global dialog.
