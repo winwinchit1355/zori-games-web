@@ -1,6 +1,6 @@
 // Score rank API (top 30 per game) backed by Neon PostgreSQL in
-// production / local PostgreSQL in dev, via api/_db.js. API only —
-// no leaderboard UI yet. Guest identity is name + avatar seed
+// production / local PostgreSQL in dev, via api/_db.js. Guest
+// identity is name + avatar seed
 // (js/guest.js regenerates the avatar SVG from the seed client-side).
 //
 //   GET  /api/scores?game=mango-catcher

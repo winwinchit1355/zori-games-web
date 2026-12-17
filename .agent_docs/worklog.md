@@ -179,3 +179,11 @@ creates the table. Not pushed.
 
 ## Shared return links
 Updated five return links, retained their destinations and rebuilt both bundles. Checked all five views at 375px in Edge, both bundles with node --check and whitespace with git diff --check.
+
+## 2026-12-17 - Game-over rank (Boss)
+POST /api/scores already returned {rank, inTop30}; Fruit Catcher now
+reads it and its Game Over panel shows "🏆 Rank #N" (or
+"🏆 Top 30 မဝင်သေးဘူး" when pruned out, nothing on API failure).
+New game build copied into games/mango-catcher/. Game tests 12/12,
+build OK; portal api/scores.js node --check OK. Live rank display
+needs a real game-over on the deployed site to verify end to end.
