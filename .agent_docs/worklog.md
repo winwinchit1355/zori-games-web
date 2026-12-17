@@ -26,3 +26,5 @@
 - Brand icon cropped to upper-body so avatar is readable at small size (Boss feedback).
 
 - Brand icon recropped head-and-shoulders circular, matching Boss screenshot reference.
+
+- Brand icon replaced with Zori working-at-laptop avatar variant (Boss request).
