@@ -21,11 +21,11 @@ function errorState(container, retry) {
 }
 
 /* ---------- Home ---------- */
-const state = { query: "", category: "all", collection: "mini" };
+const state = { query: "", category: "all", collection: "all" };
 
 function renderFeatured() {
   const section = $("featured-section");
-  const game = data.games.find((g) => g.featured && (g.collection || "mini") === state.collection);
+  const game = data.games.find((g) => g.featured && state.collection === "all" || (g.collection || "mini") === state.collection);
   if (!game) { section.hidden = true; return; }
   section.hidden = false;
   const avail = availability(game);
@@ -65,9 +65,9 @@ function syncUrl() {
 }
 
 function renderAll() {
-  const filtered = filterGames(data.games.filter((g) => (g.collection || "mini") === state.collection), state.query, state.category);
+  const filtered = filterGames(data.games.filter((g) => state.collection === "all" || (g.collection || "mini") === state.collection), state.query, state.category);
   const filtering = state.query.trim() !== "" || state.category !== "all";
-  $("all-heading").textContent = filtering ? "Search Results" : (state.collection === "originals" ? "Zori Originals" : "Mini Games");
+  $("all-heading").textContent = filtering ? "Search Results" : (state.collection === "originals" ? "Zori Originals" : state.collection === "mini" ? "Mini Games" : "All Games");
   const grid = $("all-games");
   if (!filtered.length) {
     grid.className = "";

@@ -40,3 +40,5 @@
 - Classic JS bundles (app.bundle.js/player.bundle.js via tools/build-bundles.py) so portal renders when opened as file://; ES modules were blocked by browser CORS, leaving Featured/All empty in Boss screenshot.
 
 - Collection tabs: Mini Games / Zori Originals (Boss naming). Thaton Valley added as coming-soon Zori Originals entry.
+
+- Tabs simplified to All Games / Mini Games / Zori Originals only; category chips removed (Boss feedback).
