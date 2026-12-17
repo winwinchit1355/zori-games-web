@@ -42,3 +42,5 @@
 - Collection tabs: Mini Games / Zori Originals (Boss naming). Thaton Valley added as coming-soon Zori Originals entry.
 
 - Tabs simplified to All Games / Mini Games / Zori Originals only; category chips removed (Boss feedback).
+
+- Fix: removed category-chips JS listener left after chips removal (null crash emptied Featured/All).

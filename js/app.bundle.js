@@ -599,13 +599,6 @@ async function initHome() {
     });
     renderFeatured(); renderAll();
   }));
-  $("category-chips").addEventListener("click", (e) => {
-    const chip = e.target.closest("[data-category]");
-    if (!chip) return;
-    state.category = chip.getAttribute("data-category");
-    setPreference("category", state.category);
-    renderChips(); syncUrl(); renderAll();
-  });
   $("all-games").innerHTML = loadingBox();
   $("featured").innerHTML = loadingBox();
   try {
@@ -617,7 +610,6 @@ async function initHome() {
     return;
   }
   applySettings(data.settings);
-  if (data.settings.features.categories === false) $("category-chips").hidden = true;
   const validCats = ["all", ...data.categories.map((c) => c.id)];
   if (!validCats.includes(state.category)) state.category = "all";
   renderChips(); renderFeatured(); renderNew(); renderAll(); renderRecentPreview();
