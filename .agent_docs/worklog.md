@@ -63,3 +63,7 @@
 ## 2026-12-17 - Mini Games layout
 
 Updated mini-games.html, page styles and initMini. Added an empty-result reset link and rebuilt the fallback and bundles. Passed JS module and JSON parsing, local HTML path checks and git diff --check. Inspected Edge file previews at 1140px and at 390px and 320px in frames. Local HTTP timed out. No live deployment, device or multi-game interaction tests.
+
+## 2026-12-17 - Catalog placeholders and navigation
+
+Added the shared mystery-box Coming Soon card, aligned both catalog actions and fixed mobile navigation specificity in layout.css. Rebuilt the static bundle and synced fallback. Checked local Edge desktop and mobile frame previews for both pages. No deployment or real-device test.

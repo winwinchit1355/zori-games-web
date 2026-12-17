@@ -19,3 +19,7 @@
 ## 2026-12-17 - Mini Games layout
 
 Mango Catcher is the sole published mini game. Mini Games now has a responsive single-result layout and an adaptive grid for larger catalogs.
+
+## 2026-12-17 - Catalog placeholders and navigation
+
+The shared catalog.css grid supersedes the single-game split layout. Two columns at 680px and up, stacked below. The placeholder is not a catalog entry.

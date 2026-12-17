@@ -58,3 +58,7 @@ ratings/player counts, dark mode, language switching, PWA.
 ## 2026-12-17 - Mini Games layout
 
 A single Mini Games result uses a wide split card, stacked below 680px. The toolbar appears for two or more catalog entries, including when filtering to one result. Search remains in the global dialog.
+
+## 2026-12-17 - Catalog placeholders and navigation
+
+Both catalog pages end with a non-interactive Coming Soon card. Mini Games excludes it from search and category results. The mobile menu appears only at 860px and below.

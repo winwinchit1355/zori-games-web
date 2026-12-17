@@ -678,6 +678,20 @@ async function initHome() {
 }
 
 /* ---------- Mini Games catalog ---------- */
+function comingSoonCard() {
+  return `<aside class="coming-card">
+    <svg class="mystery-box" viewBox="0 0 128 100" aria-hidden="true">
+      <path fill="#ffbe0b" d="M14 17h5v6h6v5h-6v6h-5v-6H8v-5h6zm96 42h4v5h5v4h-5v5h-4v-5h-5v-4h5z"/>
+      <path fill="#9989ff" d="M105 10h7v7h-7zM12 72h6v6h-6z"/>
+      <rect x="30" y="16" width="68" height="72" rx="14" fill="#4836ad"/>
+      <rect x="30" y="11" width="68" height="70" rx="14" fill="#7967ed" stroke="#4836ad" stroke-width="4"/>
+      <path d="M38 34v-8q0-7 7-7h9" fill="none" stroke="#b8afff" stroke-width="4" stroke-linecap="round"/>
+      <path fill="white" d="M50 32h6v-5h17v5h6v13h-6v5h-5v6h-9V45h6v-5h5v-5H59v5h-9zm9 29h9v9h-9z"/>
+    </svg>
+    <h2>Coming Soon</h2>
+  </aside>`;
+}
+
 async function initMini() {
   const grid = $("mini-games");
   grid.innerHTML = loadingBox();
@@ -717,7 +731,10 @@ async function initMini() {
       return;
     }
     grid.className = "game-grid";
-    renderGrid(grid, list);
+    grid.innerHTML = list.map(game => cardHtml({ ...game, thumbnail: game.banner })).join("");
+    if (!state.q && state.category === "all") {
+      grid.insertAdjacentHTML("beforeend", comingSoonCard());
+    }
   };
   chips.addEventListener("click", (e) => {
     const chip = e.target.closest("[data-category]");
@@ -755,7 +772,7 @@ async function initOriginals() {
   wrap.innerHTML = loadingBox();
   if (!await loadOrError(wrap, initOriginals)) return;
   const list = originalGames();
-  wrap.innerHTML = list.length ? list.map(originalCard).join("")
+  wrap.innerHTML = list.length ? list.map(originalCard).join("") + comingSoonCard()
     : stateBox("assets/images/game-unavailable.svg", "No originals yet", "New Zori Originals are on the way.");
   initDelegation(null);
 }
