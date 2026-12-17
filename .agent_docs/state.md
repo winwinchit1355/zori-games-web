@@ -23,3 +23,23 @@ Mango Catcher is the sole published mini game. Mini Games now has a responsive s
 ## 2026-12-17 - Catalog placeholders and navigation
 
 The shared catalog.css grid supersedes the single-game split layout. Two columns at 680px and up, stacked below. The placeholder is not a catalog entry.
+
+## 2026-12-17 evening - Live + database setup
+
+- LIVE on Vercel: https://zori-game-studio.vercel.app (repo root, no
+  build command; push to main auto-deploys). Mango Catcher published
+  and playable self-hosted from games/mango-catcher/ (Phaser web
+  build). Thaton Valley in-development spotlight. Feedback
+  destination still unconfigured.
+- OG share-preview live in code: absolute 1200x630 PNG + og:url +
+  canonical per page (d0540f3, merged c7d0b2c).
+- Production database: Neon PostgreSQL connected in Vercel via env
+  var ZORI_GAMES_DB_DATABASE_URL (value never in git/chat). Local dev
+  setup documented in database-local-dev.md (cf74057): pg pool in
+  api/_db.js, dev-only /api/db-test (404 in production), local DB
+  zori_games_dev / role zori_games_app. Windows PostgreSQL install
+  and db:test still to be done/verified on Boss's home PC
+  (G:\laragon\www\zori-games-studio\zori-games-web).
+- Boss standing instruction 2026-12-17: push after every edit,
+  because SSH to the home PC is unavailable; Boss pulls on the PC.
+- Leaderboard/guest avatars: discussed only, not implemented.

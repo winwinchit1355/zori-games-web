@@ -72,7 +72,6 @@ Added the shared mystery-box Coming Soon card, aligned both catalog actions and 
 
 Replaced the in-page mascot with a chibi portrait and two cats. Tightened static page headers below 361px to avoid clipped controls. Verified XML, Edge desktop and 320/375px frame previews, and all eight animation instances in an isolated SVG timing test. No real-device test or deployment.
 
-<<<<<<< Updated upstream
 ## 2026-12-17 - Local PostgreSQL dev setup (repo-side)
 
 Added package.json (pg driver, dev/db:test scripts), api/_db.js pool
@@ -81,10 +80,18 @@ scripts/db-test.js CLI test, .env.example, .gitignore env/vercel
 rules, .agent_docs/database-local-dev.md with Windows native
 install steps. Home PC unreachable via Tailscale relay, so Windows
 PostgreSQL installation NOT done/verified from Zori; Boss-side steps
-documented. Tests: node --check on api/scripts OK. No commit/push/
-deploy, no production DB connection, no leaderboard/auth/UI change.
-=======
+documented. Tests: node --check on api/scripts OK. No production DB
+connection, no leaderboard/auth/UI change. Later pushed as cf74057 on Boss instruction to push after every edit
+(SSH to home PC unavailable).
+
 ## 2026-12-17 - About Us running animation
 
 Used the supplied three-row artwork from Downloads, encoded as WebP. The runner leads the ginger and tortoiseshell cats with staggered CSS cycles. Checked local Edge frames at 1000, 375 and 320px, JS and JSON parsing, and git diff --check. No physical device test or deployment.
->>>>>>> Stashed changes
+
+## 2026-12-17 - OG share-preview restore + conflict-marker cleanup
+
+Restored the stashed OG share-preview work (absolute 1200x630 PNG,
+og:url + canonical per page, stale meta fixes) as d0540f3 and merged
+Boss's local About Us commit e7b09c2 in c7d0b2c. A later check found
+git conflict markers committed in this worklog; removed them, keeping
+both the PostgreSQL and About Us entries. No UI/game change.
