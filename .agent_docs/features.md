@@ -28,7 +28,8 @@ Implemented (portal upgrade 2026-12-17):
 - Optional Unity postMessage layer with origin/source/gameId/type/
   score validation (game-integration.md).
 - settings.json drives site/studio/tagline/socials (hidden when null)/
-  feature flags. SEO/OG/Twitter meta, favicon, robots.txt.
+  feature flags. SEO/OG/Twitter meta (absolute 1200x630 PNG share
+  image + canonical on zori-game-studio.vercel.app), favicon, robots.txt.
 - Accessibility: semantic HTML, skip link, focus-visible, aria labels,
   reduced motion, contrast-checked palette. Offline banner, catalog
   retry, invalid-id and missing-URL states. Lazy images with
