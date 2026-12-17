@@ -3,7 +3,7 @@
 - 2026-12-17: Repository created, first commit `45e1685`.
 - 2026-12-17: Implemented full static site v0.1.0 — home/player/404 pages,
   CSS system, JS modules (storage/games/search/favorites/app/player),
-  games.json with Mango Catcher coming-soon, original SVG branding and
+  games.json with Fruit Catcher coming-soon, original SVG branding and
   thumbnail, README, AGENTS.md, agent docs. Static checks passed;
   browser verification pending.
 - 2026-12-17: Portal upgrade v0.2.0 per Boss spec — purple palette,
@@ -33,9 +33,9 @@
 
 - Saved full pose source: assets/branding/zori-two-finger-pose.png ("Zori two finger pose": upper body, head tilt, wink, peace sign).
 
-- Removed duplicate lower search box (header search only, Boss feedback). Mango Catcher thumbnail/banner now use character basket sprite.
+- Removed duplicate lower search box (header search only, Boss feedback). Fruit Catcher thumbnail/banner now use character basket sprite.
 
-- Embedded catalog fallback: Featured/All Games were empty when opened via file:// (fetch blocked). Now falls back to embedded Mango Catcher data.
+- Embedded catalog fallback: Featured/All Games were empty when opened via file:// (fetch blocked). Now falls back to embedded Fruit Catcher data.
 
 - Classic JS bundles (app.bundle.js/player.bundle.js via tools/build-bundles.py) so portal renders when opened as file://; ES modules were blocked by browser CORS, leaving Featured/All empty in Boss screenshot.
 
@@ -175,3 +175,4 @@ nothing calls it yet. Tests: node --check OK; validation harness OK
 400/405 paths) — all before any DB access. NOT tested against Neon
 or local PostgreSQL (no credentials used here); first real request
 creates the table. Not pushed.
+- Renamed Mango Catcher -> Fruit Catcher (အသီးဖမ်းမယ်), new banner/thumbnail with falling fruits, slug unchanged.

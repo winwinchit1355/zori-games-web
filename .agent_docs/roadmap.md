@@ -2,7 +2,7 @@
 
 Next:
 - Boss review, push, deploy GitHub Pages / Cloudflare Pages.
-- Link Mango Catcher Unity Play build (testing -> published),
+- Link Fruit Catcher Unity Play build (testing -> published),
   set real releaseDate then.
 - Final artwork replacing SVG placeholders (asset-prompts.md).
 - Self-hosted WebGL embedding once compression/headers verified.

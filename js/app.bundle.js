@@ -513,18 +513,17 @@ function availability(game) {
 const FALLBACK_GAMES = [
   {
     "id": "mango-catcher",
-    "title": "Mango Catcher",
-    "titleMm": "သရက်သီးဖမ်းမယ်",
-    "description": "Catch falling mangoes, avoid rotten fruit and beat your best score.",
-    "descriptionMm": "ကျလာတဲ့ သရက်သီးတွေကို ခြင်းနဲ့ဖမ်းပါ။ ပုပ်နေတဲ့အသီးကိုတော့ ရှောင်ပါ။",
+    "title": "Fruit Catcher",
+    "titleMm": "အသီးဖမ်းမယ်",
+    "description": "Catch only the target fruit each round — mango, apple, orange or grape. Wrong fruit costs a life, a stone ends the game!",
+    "descriptionMm": "တစ်ပွဲချင်း target အသီးကိုပဲ ဖမ်းပါ။ အသီးမှားဖမ်းရင် အသက်လျော့၊ ကျောက်ခဲထိရင် game over!",
     "category": "casual",
     "tags": [
-      "mango",
-      "catch",
       "fruit",
+      "catch",
       "arcade",
       "myanmar",
-      "သရက်သီး"
+      "အသီး"
     ],
     "thumbnail": "assets/thumbnails/mango-catcher.png",
     "banner": "assets/banners/mango-catcher.png",

@@ -21,7 +21,7 @@ python -m http.server 8000
 
 1. Add a 600×600 thumbnail to `assets/thumbnails/` and a 1600×700
    banner to `assets/banners/`.
-2. Add one entry to `data/games.json` (see Mango Catcher for the schema:
+2. Add one entry to `data/games.json` (see Fruit Catcher for the schema:
    tags, category id, orientation, aspectRatio, status, launchMode,
    gameUrl, releaseDate, controls, instructions).
 3. Set `status`/`gameUrl` when playable. Unity Play links use

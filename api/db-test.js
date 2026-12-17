@@ -17,7 +17,7 @@ module.exports = async (req, res) => {
     await client.query(
       "CREATE TEMP TABLE zori_unicode_test (value text)"
     );
-    const sample = "သရက်သီးဖမ်းမယ်";
+    const sample = "အသီးဖမ်းမယ်";
     await client.query("INSERT INTO zori_unicode_test (value) VALUES ($1)", [sample]);
     const back = await client.query("SELECT value FROM zori_unicode_test LIMIT 1");
     res.status(200).json({
