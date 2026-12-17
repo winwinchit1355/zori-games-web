@@ -71,3 +71,14 @@ Added the shared mystery-box Coming Soon card, aligned both catalog actions and 
 ## 2026-12-17 - About Us illustration
 
 Replaced the in-page mascot with a chibi portrait and two cats. Tightened static page headers below 361px to avoid clipped controls. Verified XML, Edge desktop and 320/375px frame previews, and all eight animation instances in an isolated SVG timing test. No real-device test or deployment.
+
+## 2026-12-17 - Local PostgreSQL dev setup (repo-side)
+
+Added package.json (pg driver, dev/db:test scripts), api/_db.js pool
+module, api/db-test.js dev-only diagnostic (404 in production),
+scripts/db-test.js CLI test, .env.example, .gitignore env/vercel
+rules, .agent_docs/database-local-dev.md with Windows native
+install steps. Home PC unreachable via Tailscale relay, so Windows
+PostgreSQL installation NOT done/verified from Zori; Boss-side steps
+documented. Tests: node --check on api/scripts OK. No commit/push/
+deploy, no production DB connection, no leaderboard/auth/UI change.

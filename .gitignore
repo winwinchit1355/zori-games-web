@@ -7,3 +7,9 @@ Thumbs.db
 
 # Local tooling (site itself needs no build step)
 node_modules/
+
+# Environment / Vercel (never commit credentials)
+.env
+.env.*
+!.env.example
+.vercel/

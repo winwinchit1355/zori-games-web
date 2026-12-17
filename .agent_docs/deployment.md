@@ -22,3 +22,10 @@ SEO note: OG image is a relative SVG; some crawlers need absolute
 PNG/JPG. When the production domain is known, add canonical URLs and
 an absolute 1200x630 share image; per-game static pages would be
 needed for unique social previews (dynamic meta is not crawled).
+
+Local PostgreSQL dev (Neon-compatible): see
+`.agent_docs/database-local-dev.md`. Env var
+`ZORI_GAMES_DB_DATABASE_URL` locally in `.env.local`, production in
+Vercel (Neon), same name. `npm run dev` = vercel dev :3000,
+`npm run db:test` verifies local DB. Diagnostic `/api/db-test` is
+development-only.
