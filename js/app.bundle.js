@@ -226,6 +226,46 @@ const FALLBACK_GAMES = [
       "Collect golden mangoes for bonus points.",
       "Collect hearts to restore lives.",
       "Collect clocks to slow falling items."
+    ],
+    "collection": "mini"
+  },
+  {
+    "id": "thaton-valley",
+    "title": "Thaton Valley",
+    "titleMm": "သထုံချိုင့်ဝှမ်း",
+    "description": "A cozy farming and life-sim adventure set in Thaton, Mon State. Grow crops, cook Myanmar dishes and rebuild your family farm.",
+    "category": "simulation",
+    "collection": "originals",
+    "tags": [
+      "farming",
+      "life-sim",
+      "myanmar",
+      "thaton",
+      "adventure"
+    ],
+    "thumbnail": "assets/thumbnails/mango-catcher.png",
+    "banner": "assets/banners/mango-catcher.png",
+    "orientation": "portrait",
+    "aspectRatio": "9:16",
+    "featured": false,
+    "status": "coming-soon",
+    "launchMode": "external",
+    "gameUrl": null,
+    "version": "0.1.0",
+    "releaseDate": null,
+    "updatedAt": null,
+    "engine": "Unity",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "controls": {
+      "desktop": "Touch or mouse.",
+      "mobile": "Touch controls."
+    },
+    "instructions": [
+      "Inherit your family farm in Paw Daw Mu village.",
+      "Grow crops, cook, fish and repay your debt."
     ]
   }
 ];
@@ -466,11 +506,11 @@ function errorState(container, retry) {
 }
 
 /* ---------- Home ---------- */
-const state = { query: "", category: "all" };
+const state = { query: "", category: "all", collection: "mini" };
 
 function renderFeatured() {
   const section = $("featured-section");
-  const game = data.games.find((g) => g.featured);
+  const game = data.games.find((g) => g.featured && (g.collection || "mini") === state.collection);
   if (!game) { section.hidden = true; return; }
   section.hidden = false;
   const avail = availability(game);
@@ -510,9 +550,9 @@ function syncUrl() {
 }
 
 function renderAll() {
-  const filtered = filterGames(data.games, state.query, state.category);
+  const filtered = filterGames(data.games.filter((g) => (g.collection || "mini") === state.collection), state.query, state.category);
   const filtering = state.query.trim() !== "" || state.category !== "all";
-  $("all-heading").textContent = filtering ? "Search Results" : "All Games";
+  $("all-heading").textContent = filtering ? "Search Results" : (state.collection === "originals" ? "Zori Originals" : "Mini Games");
   const grid = $("all-games");
   if (!filtered.length) {
     grid.className = "";
@@ -551,6 +591,14 @@ async function initHome() {
   input.value = state.query;
   input.addEventListener("input", () => { state.query = input.value; syncUrl(); renderAll(); });
   if (params.get("focus") === "search") input.focus();
+  document.querySelectorAll(".collection-tab").forEach((tab) => tab.addEventListener("click", () => {
+    state.collection = tab.dataset.collection;
+    document.querySelectorAll(".collection-tab").forEach((t) => {
+      t.classList.toggle("is-active", t === tab);
+      t.setAttribute("aria-selected", t === tab ? "true" : "false");
+    });
+    renderFeatured(); renderAll();
+  }));
   $("category-chips").addEventListener("click", (e) => {
     const chip = e.target.closest("[data-category]");
     if (!chip) return;

@@ -53,3 +53,7 @@ dialog input[type="text"]{width:100%;font:inherit;padding:.7rem .9rem;border:2px
 .page-head p{color:var(--color-muted);max-width:640px}
 .prose{max-width:760px;padding-bottom:1rem}
 .prose h2{margin-top:1.8rem}
+
+.collection-tabs{display:flex;gap:.5rem;margin:1rem 0 .25rem;flex-wrap:wrap}
+.collection-tab{border:2px solid var(--border,#E9E7F3);background:var(--surface,#fff);color:var(--text,#24233A);padding:.55rem 1.1rem;border-radius:999px;font:inherit;font-weight:700;cursor:pointer}
+.collection-tab.is-active{background:var(--primary,#6C5CE7);border-color:var(--primary,#6C5CE7);color:#fff}

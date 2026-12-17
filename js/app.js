@@ -21,11 +21,11 @@ function errorState(container, retry) {
 }
 
 /* ---------- Home ---------- */
-const state = { query: "", category: "all" };
+const state = { query: "", category: "all", collection: "mini" };
 
 function renderFeatured() {
   const section = $("featured-section");
-  const game = data.games.find((g) => g.featured);
+  const game = data.games.find((g) => g.featured && (g.collection || "mini") === state.collection);
   if (!game) { section.hidden = true; return; }
   section.hidden = false;
   const avail = availability(game);
@@ -65,9 +65,9 @@ function syncUrl() {
 }
 
 function renderAll() {
-  const filtered = filterGames(data.games, state.query, state.category);
+  const filtered = filterGames(data.games.filter((g) => (g.collection || "mini") === state.collection), state.query, state.category);
   const filtering = state.query.trim() !== "" || state.category !== "all";
-  $("all-heading").textContent = filtering ? "Search Results" : "All Games";
+  $("all-heading").textContent = filtering ? "Search Results" : (state.collection === "originals" ? "Zori Originals" : "Mini Games");
   const grid = $("all-games");
   if (!filtered.length) {
     grid.className = "";
@@ -106,6 +106,14 @@ async function initHome() {
   input.value = state.query;
   input.addEventListener("input", () => { state.query = input.value; syncUrl(); renderAll(); });
   if (params.get("focus") === "search") input.focus();
+  document.querySelectorAll(".collection-tab").forEach((tab) => tab.addEventListener("click", () => {
+    state.collection = tab.dataset.collection;
+    document.querySelectorAll(".collection-tab").forEach((t) => {
+      t.classList.toggle("is-active", t === tab);
+      t.setAttribute("aria-selected", t === tab ? "true" : "false");
+    });
+    renderFeatured(); renderAll();
+  }));
   $("category-chips").addEventListener("click", (e) => {
     const chip = e.target.closest("[data-category]");
     if (!chip) return;

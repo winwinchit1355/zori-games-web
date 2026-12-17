@@ -226,6 +226,46 @@ const FALLBACK_GAMES = [
       "Collect golden mangoes for bonus points.",
       "Collect hearts to restore lives.",
       "Collect clocks to slow falling items."
+    ],
+    "collection": "mini"
+  },
+  {
+    "id": "thaton-valley",
+    "title": "Thaton Valley",
+    "titleMm": "သထုံချိုင့်ဝှမ်း",
+    "description": "A cozy farming and life-sim adventure set in Thaton, Mon State. Grow crops, cook Myanmar dishes and rebuild your family farm.",
+    "category": "simulation",
+    "collection": "originals",
+    "tags": [
+      "farming",
+      "life-sim",
+      "myanmar",
+      "thaton",
+      "adventure"
+    ],
+    "thumbnail": "assets/thumbnails/mango-catcher.png",
+    "banner": "assets/banners/mango-catcher.png",
+    "orientation": "portrait",
+    "aspectRatio": "9:16",
+    "featured": false,
+    "status": "coming-soon",
+    "launchMode": "external",
+    "gameUrl": null,
+    "version": "0.1.0",
+    "releaseDate": null,
+    "updatedAt": null,
+    "engine": "Unity",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "controls": {
+      "desktop": "Touch or mouse.",
+      "mobile": "Touch controls."
+    },
+    "instructions": [
+      "Inherit your family farm in Paw Daw Mu village.",
+      "Grow crops, cook, fish and repay your debt."
     ]
   }
 ];

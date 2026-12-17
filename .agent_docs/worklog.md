@@ -38,3 +38,5 @@
 - Embedded catalog fallback: Featured/All Games were empty when opened via file:// (fetch blocked). Now falls back to embedded Mango Catcher data.
 
 - Classic JS bundles (app.bundle.js/player.bundle.js via tools/build-bundles.py) so portal renders when opened as file://; ES modules were blocked by browser CORS, leaving Featured/All empty in Boss screenshot.
+
+- Collection tabs: Mini Games / Zori Originals (Boss naming). Thaton Valley added as coming-soon Zori Originals entry.
