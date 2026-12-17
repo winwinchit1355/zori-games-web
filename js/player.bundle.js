@@ -1165,9 +1165,9 @@ function render(game, catalog, settings) {
         ${game.descriptionMm ? `<p>${esc(game.descriptionMm)}</p>` : ""}
         ${instructions}${controls}
       </div>
-    </div>
     <section class="rank"><div class="section-head"><h2>🏆 Top 30</h2></div>
       <div id="rank-list"><p>Loading ranks…</p></div></section>
+    </div>
     ${related.length ? `<section class="related"><div class="section-head"><h2>Related Games</h2></div>
       <div class="game-grid" id="related-games"></div></section>` : ""}`;
 
