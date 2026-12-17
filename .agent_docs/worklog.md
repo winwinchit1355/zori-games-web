@@ -105,3 +105,7 @@ Recreated the earlier design from its description because the other workspace pa
 Rebuilt the twilight header from the footer palette and description. Preserved links, controls and footer. Checked Edge screenshots at 320, 375, 390, 861, 975, 1180 and 1240px and ran git diff --check. Menu interactions were not tested.
 Raised navbar padding and extended non-interactive stars to 82vh. Verified mid-flight frames over body content in Edge at 1000px and 320px. git diff --check passed.
 Expanded the effect to 12 stars on all 11 pages. Verified 4-5 active flights over the 9s cycle and inspected 1000px and 320px Edge frames.
+
+## 2026-12-17 - Background options
+Added five static CSS treatments in base.css. Scoped the About gradient separately from other static pages. Compared Edge swatches using each page's styles and body attributes, including Privacy as a control. git diff --check passed.
+Applied the selected Feedback background to all 11 portal pages, removed preview overrides and verified shared stylesheet links.

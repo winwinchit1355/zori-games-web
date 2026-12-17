@@ -75,3 +75,6 @@ The shared footer in js/components.js draws a pixel sunset with a chick, rabbit 
 ## 2026-12-17 - Twilight navigation
 The shared sticky header uses nav-twilight.svg with a pixel skyline, stars and a gold current-page indicator. The mobile dropdown matches the header.
 The taller header launches 12 gold and violet shooting stars with staggered starts, sizes and speeds across the viewport. Reduced motion disables them.
+
+## Shared body background
+All portal pages use the Feedback lavender dotted grid with static pixel accents from css/base.css.

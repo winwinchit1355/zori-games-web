@@ -10,3 +10,17 @@ p{margin:0 0 .8em}a{color:var(--color-primary-hover)}img{max-width:100%;display:
 .skip-link:focus{top:1rem;color:#fff}
 .offline-banner{background:#24233A;color:#fff;text-align:center;padding:.5rem 1rem;font-size:.92rem}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation-duration:.01ms!important;animation-iteration-count:1!important}html{scroll-behavior:auto}}
+
+/* Static lavender dots and pixel accents beneath the shooting stars. */
+body{
+  --dots:radial-gradient(circle,#ddd6fe 1.5px,transparent 1.8px) 0 0/24px 24px;
+  /* Each quarter turn paints a single rectangle in the repeating tile. */
+  --pixels:
+    conic-gradient(from 270deg at 12px 4px,#d9cefa 90deg,transparent 0) 30px 58px/240px 192px,
+    conic-gradient(from 270deg at 4px 12px,#d9cefa 90deg,transparent 0) 34px 54px/240px 192px,
+    conic-gradient(from 270deg at 6px 6px,#e6d6f9 90deg,transparent 0) 153px 33px/240px 192px,
+    conic-gradient(from 270deg at 4px 4px,#cfdafa 90deg,transparent 0) 74px 146px/240px 192px,
+    radial-gradient(ellipse 2px 8px,#cbbef6 30%,transparent 100%) 60px 36px/240px 192px,
+    radial-gradient(ellipse 8px 2px,#cbbef6 30%,transparent 100%) 60px 36px/240px 192px;
+  background:var(--pixels),var(--dots) #f5f3ff;
+}
