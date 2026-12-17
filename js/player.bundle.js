@@ -536,7 +536,6 @@ const FALLBACK_GAMES = [
     "version": "0.1.0",
     "releaseDate": "2026-12-17",
     "updatedAt": "2026-12-17",
-    "engine": "Phaser",
     "platforms": [
       "web"
     ],
@@ -585,7 +584,6 @@ const FALLBACK_GAMES = [
     "version": "0.1.0",
     "releaseDate": null,
     "updatedAt": null,
-    "engine": "Unity",
     "platforms": [],
     "spotlight": true,
     "hidden": true,
@@ -1162,17 +1160,19 @@ function render(game, catalog, settings) {
         ${game.titleMm ? `<p class="title-mm">${esc(game.titleMm)}</p>` : ""}
         <div class="meta-row">${badgesHtml(game)}
           ${game.version ? `<span class="badge badge-category">v${esc(game.version)}</span>` : ""}
-          ${game.engine ? `<span class="badge badge-category">${esc(game.engine)}</span>` : ""}
         </div>
         <p>${esc(game.description)}</p>
         ${game.descriptionMm ? `<p>${esc(game.descriptionMm)}</p>` : ""}
         ${instructions}${controls}
       </div>
     </div>
+    <section class="rank"><div class="section-head"><h2>🏆 Top 30</h2></div>
+      <div id="rank-list"><p>Loading ranks…</p></div></section>
     ${related.length ? `<section class="related"><div class="section-head"><h2>Related Games</h2></div>
       <div class="game-grid" id="related-games"></div></section>` : ""}`;
 
   if (related.length) renderGrid($("related-games"), related);
+  loadRank(game);
   const stage = $("stage");
   const playBtn = $("play-btn");
   if (playBtn) playBtn.addEventListener("click", () => launch(game, stage));
@@ -1211,5 +1211,18 @@ async function init() {
 }
 
 document.addEventListener("DOMContentLoaded", init);
+
+async function loadRank(game){
+  const box=$("rank-list"); if(!box) return;
+  try{
+    const r=await fetch(`/api/scores?game=${encodeURIComponent(game.id)}`);
+    if(!r.ok) throw 0;
+    const d=await r.json(); const scores=d.scores||[];
+    if(!scores.length){box.innerHTML="<p>No scores yet — be the first on the board! 🏆</p>";return;}
+    const me=getGuest();
+    box.innerHTML="<ol class=\"rank-rows\">"+scores.map(s=>
+      `<li class="${me&&s.name===me.name?"is-me":""}"><span class="rank-no">${s.rank}</span><span class="rank-avatar">${avatarSvg(s.avatarSeed)}</span><span class="rank-name">${esc(s.name)}</span><strong>${Number(s.score).toLocaleString()}</strong></li>`).join("")+"</ol>";
+  }catch{box.innerHTML="<p>Rank is unavailable right now.</p>";}
+}
 
 })();

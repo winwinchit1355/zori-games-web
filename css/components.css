@@ -136,3 +136,10 @@ dialog input[type="text"]{width:100%;font:inherit;padding:.7rem .9rem;border:2px
 .back-link:is(:hover,:focus-visible){color:#35237f;text-decoration:underline;text-underline-offset:4px}
 .back-link:hover::before{transform:translateX(-2px)}
 .back-link:active::before{transform:translateY(2px);box-shadow:0 1px #49379c}
+
+.rank{margin:2rem 0}.rank-rows{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.rank-rows li{display:flex;align-items:center;gap:.8rem;background:#fff;border:1px solid #e6e1ff;border-radius:14px;padding:.45rem .9rem}
+.rank-rows li.is-me{border-color:#ffbe0b;background:#fff8e1}
+.rank-no{font-weight:800;color:#5342b5;min-width:2rem;text-align:center}
+.rank-avatar svg{width:36px;height:36px;display:block}
+.rank-name{flex:1;font-weight:700}

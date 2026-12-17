@@ -536,7 +536,6 @@ const FALLBACK_GAMES = [
     "version": "0.1.0",
     "releaseDate": "2026-12-17",
     "updatedAt": "2026-12-17",
-    "engine": "Phaser",
     "platforms": [
       "web"
     ],
@@ -585,7 +584,6 @@ const FALLBACK_GAMES = [
     "version": "0.1.0",
     "releaseDate": null,
     "updatedAt": null,
-    "engine": "Unity",
     "platforms": [],
     "spotlight": true,
     "hidden": true,
