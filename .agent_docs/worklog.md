@@ -95,7 +95,6 @@ og:url + canonical per page, stale meta fixes) as d0540f3 and merged
 Boss's local About Us commit e7b09c2 in c7d0b2c. A later check found
 git conflict markers committed in this worklog; removed them, keeping
 both the PostgreSQL and About Us entries. No UI/game change.
->>>>>>> Stashed changes
 
 ## 2026-12-17 - Rebuild the twilight footer
 
@@ -191,6 +190,30 @@ needs a real game-over on the deployed site to verify end to end.
 ## About Zori Studio copy
 Updated the studio introduction and animation description. Verified the personal name no longer appears in about.html.
 
+## 2026-12-17 night — Guest, rank UI, Fruit Catcher (Boss)
+- Guest identity: random SVG-code avatar (no image files, size) + random
+  name on first visit, pinned in LocalStorage zori.games.guest.v1
+  (js/guest.js), header chip. Header order: search lens -> heart ->
+  avatar (881d074).
+- Thaton Valley hidden via hidden:true (code/data kept); Originals page
+  shows only the Coming Soon icon card when empty (no "No originals yet").
+- Local progress: scores/levels/plays in LocalStorage
+  zori.games.progress.v1; Neon DB stores score rank only.
+- Score rank: api/scores.js top 30 per game in Neon (live verified,
+  scores table works); best-score-only per account/guest (upsert
+  game+name+avatarSeed, MAX, duplicates pruned, 96b306d).
+- Rank UI: Play page right column (desktop sticky, mobile below game),
+  whole-card gradient border, Top1 gold medal+crown / Top2 silver /
+  Top3 bronze, own name highlighted.
+- Fruit Catcher rename (အသီးဖမ်းမယ်) everywhere incl. play page;
+  "Phaser" label removed from play page/catalog; banner = boy with
+  falling fruits (moderate count, +2 right). Slug mango-catcher kept.
+- Favorites cards sized like Mini Games cards (catalog.css), no Coming
+  Soon card there. Back links larger pill buttons on every page.
+- Removed pending items per Boss: night-landscape fold, C&H Step 3
+  Myanmar, Mango poses — do not re-offer.
+
+- 2026-12-17: Fix nested play page in game iframe (Home now navigates top window) and rank card horizontal scrollbar.
 
 ## 2026-12-17 - About Us night valley chase banner + Vercel Neon local decision
 - Updated `about.html` and `css/components.css` to wrap `.about-sprite` inside `.about-stage` / `.about-scene` over `assets/images/about-night-stage.webp` (`1024x446`, borderless `var(--radius-card)`, content width matching `.prose`).
