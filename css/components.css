@@ -91,7 +91,7 @@ dialog input[type="text"]{width:100%;font:inherit;padding:.7rem .9rem;border:2px
 @media (prefers-reduced-motion:reduce){.about-run{animation:none}}
 
 /* Night-sky arched stage for About Us chase animation (matches .site-footer #20163f) */
-.about-stage{background-image:url("../assets/images/about-night-bg.jpg");background-size:cover;background-position:center top;position:relative;width:min(100%,580px);margin:1.75rem auto 1.5rem;background:#20163f;border:2px solid #483767;border-radius:50% 50% 28px 28px / 74% 74% 28px 28px;box-shadow:var(--shadow-card)}
+.about-stage{position:relative;width:min(100%,580px);margin:1.75rem auto 1.5rem;background:#20163f;border:2px solid #483767;border-radius:50% 50% 28px 28px / 74% 74% 28px 28px;box-shadow:var(--shadow-card)}
 .about-scene{position:relative;overflow:hidden;border-radius:inherit;padding:clamp(2.4rem,6.5vw,3.3rem) clamp(1.2rem,5vw,2.6rem) 1rem}
 .about-night-emblem{position:absolute;top:-22px;left:50%;transform:translateX(-50%);z-index:2;width:84px;height:46px;pointer-events:none;filter:drop-shadow(0 2px 8px rgba(255,218,117,.35))}
 .about-sky-stars{position:absolute;inset:0;pointer-events:none}
@@ -132,5 +132,3 @@ dialog input[type="text"]{width:100%;font:inherit;padding:.7rem .9rem;border:2px
   .about-sprite .about-tortie{animation-duration:.76s;animation-delay:-.45s}
 }
 @keyframes about-stride{to{background-position-x:133.333333%}}
-
-.about-sky-stars i{animation:about-star-twinkle 1.6s ease-in-out infinite}
