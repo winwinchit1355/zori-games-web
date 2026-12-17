@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340" width="440" height="340">
+  <title>Win Win Chit cuddling her two cats</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      #portrait {transform-origin:220px 207px;animation:tilt 7s ease-in-out infinite}
+      .eyes {transform-origin:220px 140px;animation:blink 5.6s linear infinite}
+      #ginger {transform-origin:134px 294px;animation:snuggle 5s ease-in-out infinite}
+      #tortie {transform-origin:306px 294px;animation:snuggle 5s ease-in-out infinite reverse;animation-delay:-.35s}
+      #tortie .ear {transform-origin:57px -29px;animation:flick 4.1s ease-in-out infinite}
+      .heart {animation:float 3.4s ease-in-out infinite}
+      .spark {animation:shine 2.7s ease-in-out infinite}
+      .late {animation-delay:-1.5s}
+    }
+    @keyframes tilt {0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg) translateY(3px)}}
+    @keyframes blink {0%,38%,42%,88%,92%,100%{transform:scaleY(1)}40%,90%{transform:scaleY(.05)}}
+    @keyframes snuggle {0%,55%,100%{transform:translateY(0)}24%{transform:translateY(-5px)}}
+    @keyframes flick {0%,67%,79%,100%{transform:rotate(0)}72%{transform:rotate(12deg)}}
+    @keyframes float {50%{transform:translateY(-9px)}}
+    @keyframes shine {50%{opacity:.25}}
+  </style>
+  <defs>
+    <linearGradient id="hair" x2="0" y2="1">
+      <stop stop-color="#4c3341"/><stop offset="1" stop-color="#241c30"/>
+    </linearGradient>
+    <radialGradient id="skin" cy=".65" r=".66">
+      <stop stop-color="#ffebd6"/><stop offset=".72" stop-color="#ffd7bb"/><stop offset="1" stop-color="#f39d88"/>
+    </radialGradient>
+    <linearGradient id="iris" x2="0" y2="1">
+      <stop stop-color="#281927"/><stop offset=".55" stop-color="#52303c"/><stop offset="1" stop-color="#b86846"/>
+    </linearGradient>
+    <linearGradient id="orange" x2=".2" y2="1">
+      <stop stop-color="#ffca7e"/><stop offset="1" stop-color="#ed8a46"/>
+    </linearGradient>
+    <linearGradient id="dark" x2=".2" y2="1">
+      <stop stop-color="#67515a"/><stop offset="1" stop-color="#372d3b"/>
+    </linearGradient>
+    <path id="flower" fill="#f5fbff" d="M0-3C-6-14 7-14 3-3C14-8 14 5 4 2C11 11-2 14 0 4C-7 14-14 3-4 1C-15-2-8-11 0-3"/>
+    <pattern id="shirt" width="44" height="38" patternUnits="userSpaceOnUse" patternTransform="rotate(-15)">
+      <rect width="44" height="38" fill="#2963a1"/>
+      <use href="#flower" x="12" y="13"/><circle cx="12" cy="13" r="2" fill="#ffcf72"/>
+      <use href="#flower" transform="translate(33 30) scale(.63)"/>
+      <path d="M24 16q0-8 9-7-1 7-9 7" fill="#8dd2ea"/>
+    </pattern>
+    <g id="eye">
+      <ellipse rx="15" ry="20" fill="#fffaf2"/>
+      <ellipse cx="2" rx="12" ry="19" fill="url(#iris)"/>
+      <ellipse cx="2" cy="-3" rx="8" ry="13" fill="#251929"/>
+      <path d="M-16 0Q-15-26 8-18Q14-16 16-9Q1-21-11-8Z" fill="#321e2e"/>
+      <path d="M-11-12l-9-4 5 10" fill="#321e2e"/>
+      <circle cx="-3" cy="-8" r="5" fill="white"/><circle cx="7" cy="5" r="2.6" fill="white"/>
+      <path d="M-4 13q6 5 12-1" stroke="#ffd38d" stroke-width="2.5" fill="none"/>
+    </g>
+    <path id="heart" d="M0 8C-26-7-7-21 0-10C10-23 25-7 0 8Z"/>
+    <path id="star" d="M0-13Q1-1 11 0Q1 2 0 13Q-2 2-11 0Q-2-1 0-13" fill="#ffb629"/>
+    <path id="head" d="M-69-13Q-62-56 0-58Q61-58 69-13Q90 24 61 42Q40 59 0 58Q-47 59-65 39Q-88 21-69-13Z"/>
+    <clipPath id="mask"><use href="#head"/></clipPath>
+    <g id="ear">
+      <path d="M24-45Q58-78 68-75Q77-72 68-8" stroke="#402739" stroke-width="4"/>
+      <path d="M39-45Q53-59 62-62L60-27Z" fill="#f69c94" stroke="none"/>
+    </g>
+    <g id="muzzle" fill="none" stroke="currentColor" stroke-width="3.7">
+      <path d="M-47 6q10 13 23 0M24 6q12 13 23 0"/>
+      <path d="M-12 26q6 8 12-2 6 10 12 2" stroke-width="2.7"/>
+      <path d="M-6 18Q0 15 6 18L0 24Z" fill="#f48b90" stroke="#bc686c" stroke-width="1.4"/>
+      <path d="M-45 25l-7 3m13 0-5 3m89-6 7 3m-13 0 5 3" stroke="#f69a98"/>
+      <path d="M-57 18l-29-5m29 14-26 5m140-14 29-5M57 27l26 5" stroke-width="2.4"/>
+    </g>
+    <g id="paw" stroke="#503240" stroke-width="3.5">
+      <path d="M-21 0C-21-25 19-25 21-1C24 23-23 23-21 0Z"/>
+      <path d="M-8 13l1-7m13 7 1-7" stroke-width="2.3" stroke="#b77b6d"/>
+    </g>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="220" cy="317" rx="162" ry="12" fill="#ded9f6"/>
+    <circle cx="220" cy="170" r="150" fill="#e7e1ff"/>
+    <g class="heart" fill="#ff7892"><use href="#heart" transform="translate(82 94) rotate(-19)"/><use href="#heart" transform="translate(351 64) rotate(16) scale(.8)"/></g>
+    <g class="spark"><use href="#star" x="117" y="43"/><use href="#star" x="388" y="137"/></g>
+    <g class="spark late"><use href="#star" x="53" y="146"/><use href="#star" x="365" y="104"/></g>
+    <path d="M104 125Q99 206 73 250Q220 305 367 250Q339 196 336 125" fill="url(#hair)" stroke="#302033" stroke-width="4"/>
+    <path d="M40 276Q42 208 184 186H256Q398 208 400 276L345 308H95Z" fill="url(#shirt)" stroke="#302039" stroke-width="4"/>
+    <g transform="translate(0 -10)"><g id="portrait">
+      <path d="M109 186C72 59 153-1 221 20C298 3 369 88 329 190L296 205H142Z" fill="url(#hair)" stroke="#2a1b2a" stroke-width="5"/>
+      <path d="M132 119Q135 50 219 46Q307 51 309 126L308 161C302 229 142 229 132 161Z" fill="url(#skin)" stroke="#472934" stroke-width="4"/>
+      <path d="M158 107q15-11 30-2m64 0q16-9 30 2" fill="none" stroke="#744449" stroke-width="4"/>
+      <g class="eyes"><use href="#eye" transform="translate(176 139)"/><use href="#eye" transform="translate(264 139) scale(-1 1)"/></g>
+      <g fill="#fb9192" opacity=".62"><ellipse cx="158" cy="166" rx="17" ry="8"/><ellipse cx="282" cy="166" rx="17" ry="8"/></g>
+      <path d="M205 174Q220 183 235 174Q222 201 205 174" fill="#f37e83" stroke="#773744" stroke-width="3"/>
+      <path d="M217 155q3 3 6 0" fill="none" stroke="#df937f" stroke-width="2.7"/>
+      <path d="M220 31C188 88 122 80 143 207C90 154 113 29 220 31M220 31C247 89 306 74 297 194C350 132 323 33 220 31" fill="url(#hair)"/>
+      <path d="M210 36Q199 60 161 86M229 40Q249 76 284 92M137 100Q114 142 136 189M307 103Q321 152 306 179" fill="none" stroke="#281c29" stroke-width="3"/>
+      <path d="M133 83q14-31 47-40m-30 36 9-10m114-21q21 8 32 29" fill="none" stroke="#89606a" opacity=".6" stroke-width="7"/>
+    </g></g>
+    <path d="M43 275Q39 316 112 318H329Q401 316 397 275" fill="url(#skin)" stroke="#503240" stroke-width="4"/>
+    <g id="ginger">
+      <g transform="translate(151 253) rotate(8) scale(.91)">
+        <g fill="url(#orange)"><use href="#ear"/><use href="#ear" transform="scale(-1 1)"/><use href="#head" stroke="#402739" stroke-width="4"/></g>
+        <g clip-path="url(#mask)">
+          <path d="M-80 31Q-24 28-12-16Q0-43 12-16Q27 28 80 31V70H-80Z" fill="#fff6e5"/>
+          <path d="M-36-55q18 43 16-4m10-1q11 45 20 0m9 0q-1 45 17 4M-74-9l22 8-24 4M74-9 52-1l24 4" fill="#cf6d37"/>
+        </g>
+        <use href="#muzzle" color="#563037"/>
+      </g>
+    </g>
+    <g id="tortie">
+      <g transform="translate(289 253) rotate(-8) scale(.91)">
+        <g fill="#51404c"><g class="ear"><use href="#ear"/></g><use href="#ear" transform="scale(-1 1)"/></g>
+        <use href="#head" fill="url(#dark)" stroke="#362331" stroke-width="4"/>
+        <g clip-path="url(#mask)">
+          <path d="M-59-57Q-13-26-26-12T-1-5L9-31 5-67M21-49Q49-47 41-19T77-17L60-56" fill="#c0835b"/>
+          <path d="M-75-2Q-19-24-19 11L-33 37-79 32M13 16Q9-25 60-15L73 31 35 41Z" fill="#dfa377"/>
+          <path d="M-72 48Q-18 33-10 12Q0 1 10 12Q19 34 71 49L45 68H-46Z" fill="#fff0d8"/>
+          <path d="M-75 6l22 1-19 9M72-4 52 3l20 3M-18-60-9-28-5-60M11-60l9 27 6-25" fill="#382c39"/>
+        </g>
+        <use href="#muzzle" color="#30202d"/>
+      </g>
+    </g>
+    <g fill="#fff4df">
+      <use href="#paw" x="118" y="305"/><use href="#paw" x="174" y="307"/>
+      <use href="#paw" x="266" y="307"/><use href="#paw" x="322" y="305" fill="#cf926f"/>
+    </g>
+  </g>
+</svg>

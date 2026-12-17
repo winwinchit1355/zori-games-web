@@ -62,3 +62,7 @@ A single Mini Games result uses a wide split card, stacked below 680px. The tool
 ## 2026-12-17 - Catalog placeholders and navigation
 
 Both catalog pages end with a non-interactive Coming Soon card. Mini Games excludes it from search and category results. The mobile menu appears only at 860px and below.
+
+## About Us portrait
+
+The responsive studio-trio.svg illustration uses internal CSS animation and stays still with reduced motion enabled. The navigation logo remains separate.

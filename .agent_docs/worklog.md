@@ -67,3 +67,7 @@ Updated mini-games.html, page styles and initMini. Added an empty-result reset l
 ## 2026-12-17 - Catalog placeholders and navigation
 
 Added the shared mystery-box Coming Soon card, aligned both catalog actions and fixed mobile navigation specificity in layout.css. Rebuilt the static bundle and synced fallback. Checked local Edge desktop and mobile frame previews for both pages. No deployment or real-device test.
+
+## 2026-12-17 - About Us illustration
+
+Replaced the in-page mascot with a chibi portrait and two cats. Tightened static page headers below 361px to avoid clipped controls. Verified XML, Edge desktop and 320/375px frame previews, and all eight animation instances in an isolated SVG timing test. No real-device test or deployment.
