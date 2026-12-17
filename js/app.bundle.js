@@ -1202,7 +1202,7 @@ async function initOriginals() {
   if (!await loadOrError(wrap, initOriginals)) return;
   const list = originalGames();
   wrap.innerHTML = list.length ? list.map(originalCard).join("") + comingSoonCard()
-    : stateBox("assets/images/game-unavailable.svg", "No originals yet", "New Zori Originals are on the way.") + comingSoonCard();
+    : stateBox("assets/images/game-unavailable.svg", "Coming Soon", "New Zori Originals are on the way.") + comingSoonCard();
   initDelegation(null);
 }
 
