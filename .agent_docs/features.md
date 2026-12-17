@@ -107,3 +107,6 @@ Nothing in the UI calls it yet.
 
 ## Return navigation
 Game details, missing games and 404 use a shared pixel arrow key with the destination name and a descriptive accessible label.
+
+- Boss rule (2026-12-17): per account/guest only the highest score is
+  stored in the rank DB (upsert by game+name+avatarSeed, MAX score).

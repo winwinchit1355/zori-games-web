@@ -56,6 +56,16 @@ function ensureTable() {
            created_at timestamptz NOT NULL DEFAULT now()
          )`
       );
+      // Boss rule: per account/guest only the highest score is stored.
+      await query(
+        `DELETE FROM scores a USING scores b
+          WHERE a.game_id=b.game_id AND a.name=b.name AND a.avatar_seed=b.avatar_seed
+            AND (a.score<b.score OR (a.score=b.score AND a.id>b.id))`
+      );
+      await query(
+        `CREATE UNIQUE INDEX IF NOT EXISTS scores_guest_unique_idx
+           ON scores (game_id, name, avatar_seed)`
+      );
       await query(
         `CREATE INDEX IF NOT EXISTS scores_game_rank_idx
            ON scores (game_id, score DESC, created_at ASC, id ASC)`
@@ -112,7 +122,11 @@ async function handlePost(req, res) {
   await ensureTable();
   const inserted = await query(
     `INSERT INTO scores (game_id, name, avatar_seed, score)
-     VALUES ($1, $2, $3, $4) RETURNING id`,
+     VALUES ($1, $2, $3, $4)
+     ON CONFLICT (game_id, name, avatar_seed)
+     DO UPDATE SET score=GREATEST(scores.score, EXCLUDED.score),
+                   created_at=CASE WHEN EXCLUDED.score>scores.score THEN now() ELSE scores.created_at END
+     RETURNING id`,
     [value.gameId, value.name, value.avatarSeed, value.score]
   );
   const insertedId = inserted.rows[0].id;
