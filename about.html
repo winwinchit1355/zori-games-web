@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>About — Zori Games</title>
+  <title>About Us — Zori Games</title>
   <meta name="description" content="About Zori Games and Zori Studio.">
   <meta name="theme-color" content="#6C5CE7">
   <meta property="og:type" content="website">
@@ -29,54 +29,73 @@
         <img src="assets/branding/zori-avatar.png" alt="" width="42" height="42">
         <span><span data-site-name>Zori Games</span><small>by <span data-studio-name>Zori Studio</span></small></span>
       </a>
-      <a class="icon-btn mobile-search-btn" href="index.html?focus=search" aria-label="Search games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></a>
-      <nav class="main-nav" aria-label="Main">
-        <a href="index.html">Home</a>
-        <a href="index.html#all-section">All Games</a>
-                <a href="favorites.html" data-feature="favorites">Favorites</a>
-        <a href="recent.html" data-feature="recentlyPlayed">Recently Played</a>
-        <form class="header-search" action="index.html" method="get" role="search" data-feature="search">
-          <label class="visually-hidden" for="header-search-input">Search games</label>
-          <input id="header-search-input" name="q" type="search" placeholder="Search…" autocomplete="off">
-          <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
-        </form>
-      </nav>
+      <nav class="main-nav" aria-label="Main"><a href="index.html">Home</a><a href="mini-games.html">Mini Games</a><a href="originals.html">Zori Originals</a><a href="about.html" aria-current="page">About Us</a><a href="feedback.html">Feedback</a></nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-open-search aria-label="Search games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
+        <a class="icon-btn fav-link" href="favorites.html" aria-label="Favorites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21C5 15.5 2.5 11.8 2.5 8.3 2.5 5.4 4.7 3.5 7.3 3.5c1.9 0 3.6 1 4.7 2.7 1.1-1.7 2.8-2.7 4.7-2.7 2.6 0 4.8 1.9 4.8 4.8 0 3.5-2.5 7.2-9.5 12.7Z"/></svg><span class="fav-count" data-fav-count hidden></span></a>
+        <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
     </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="More" hidden>
+      <a href="about.html">About Us</a>
+      <a href="feedback.html">Feedback</a>
+      <a href="recent.html">Recently Played</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </nav>
   </header>
   <main class="container prose" id="main">
-    <div class="page-head"><h1>About Zori Games</h1>
+    <div class="page-head"><h1>About Us</h1>
     <p><span data-tagline>Small Games. Big Fun.</span></p></div>
-    <p>Zori Games is the mini game portal of <strong>Zori Studio</strong> (owner: Win Win Chit),
-    making small, original, browser-playable games with a Myanmar heart. No downloads and
-    no sign-up — open a game and play.</p>
-    <h2>Our games</h2>
-    <p>Our first game, <a href="play.html?game=mango-catcher">Mango Catcher (သရက်သီးဖမ်းမယ်)</a>,
-    is a cute arcade game about catching falling mangoes under a village mango tree.
-    More mini games are on the way.</p>
-    <h2>Play anywhere</h2>
-    <p>Games run in your mobile or desktop browser. Favorites and recently played games are
-    saved on your own device.</p>
-    <p><a class="btn" href="index.html">Browse Games</a></p>
+    <img class="about-avatar" src="assets/branding/zori-two-finger-pose.png" alt="Zori, the Zori Studio mascot" width="220" height="220" loading="lazy">
+    <h2>About Zori Studio</h2>
+    <p>Zori Studio is a small independent game studio by Win Win Chit, making
+    original games with a Myanmar heart — cute, cozy, and easy to pick up.</p>
+    <h2>Our Story</h2>
+    <p>We started with small browser mini games so anyone can play instantly,
+    without downloads or sign-up. Our first mini game is
+    <a href="play.html?game=mango-catcher">Mango Catcher (သရက်သီးဖမ်းမယ်)</a>,
+    and our first larger original project is
+    <a href="original.html?game=thaton-valley">Thaton Valley</a>.</p>
+    <h2>Our Vision</h2>
+    <p>To share Myanmar stories, places, and everyday joy through games that
+    feel warm and welcoming — for players at home and around the world.</p>
+    <h2>What We Create</h2>
+    <p><strong>Mini Games</strong> — small casual games you play right in your browser.
+    <strong>Zori Originals</strong> — bigger original worlds, like the farming
+    life-sim Thaton Valley, built with more time and love.</p>
+    <h2>Follow Us</h2>
+    <p>Social links will appear in the footer when they are ready.</p>
+    <h2>Contact</h2>
+    <p>The best way to reach us right now is the <a href="feedback.html">Feedback</a> page —
+    game suggestions, bug reports, and kind words are all welcome. 💜</p>
+    <p><a class="btn" href="mini-games.html">Browse Mini Games</a></p>
   </main>
   <footer class="site-footer">
-    <div class="container">
-      <p><strong data-site-name>Zori Games</strong> — <span data-tagline>Small Games. Big Fun.</span></p>
-      <nav aria-label="Footer">
-        <a href="about.html">About</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="favorites.html" data-feature="favorites">Favorites</a>
-        <a href="recent.html" data-feature="recentlyPlayed">Recently Played</a>
-      </nav>
-      <div class="social-links" id="social-links" hidden></div>
-      <p>© <span data-year>2026</span> <span data-studio-name>Zori Studio</span>. Developed by Zori Studio · Made in Myanmar 🥭</p>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p><strong data-site-name>Zori Games</strong> — <span data-tagline>Small Games. Big Fun.</span></p>
+        <div class="social-links" id="social-links" hidden></div>
+      </div>
+      <nav aria-label="Explore"><h3>Explore</h3>
+        <a href="index.html">Home</a><a href="mini-games.html">Mini Games</a><a href="originals.html">Zori Originals</a></nav>
+      <nav aria-label="Studio"><h3>Studio</h3>
+        <a href="about.html">About Us</a><a href="feedback.html">Feedback</a></nav>
+      <nav aria-label="Personal"><h3>Personal</h3>
+        <a href="favorites.html">Favorites</a><a href="recent.html">Recently Played</a></nav>
+      <nav aria-label="Legal"><h3>Legal</h3>
+        <a href="privacy.html">Privacy Policy</a></nav>
     </div>
+    <p class="footer-credit">© <span data-year>2026</span> <span data-studio-name>Zori Studio</span>. Developed by Zori Studio · Made in Myanmar 🥭</p>
   </footer>
-  <nav class="bottom-nav" aria-label="Mobile">
-    <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg>Home</a>
-    <a href="index.html?focus=search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Search</a>
-    <a href="favorites.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21C5 15.5 2.5 11.8 2.5 8.3 2.5 5.4 4.7 3.5 7.3 3.5c1.9 0 3.6 1 4.7 2.7 1.1-1.7 2.8-2.7 4.7-2.7 2.6 0 4.8 1.9 4.8 4.8 0 3.5-2.5 7.2-9.5 12.7Z"/></svg>Favorites</a>
-    <a href="recent.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Recent</a>
-  </nav>
+  <nav class="bottom-nav" aria-label="Mobile"><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg>Home</a><a href="mini-games.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v4M5 13h4"/><circle cx="16" cy="11.5" r=".6" fill="currentColor"/><circle cx="18.5" cy="14" r=".6" fill="currentColor"/></svg>Mini Games</a><a href="originals.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg>Originals</a><a href="favorites.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21C5 15.5 2.5 11.8 2.5 8.3 2.5 5.4 4.7 3.5 7.3 3.5c1.9 0 3.6 1 4.7 2.7 1.1-1.7 2.8-2.7 4.7-2.7 2.6 0 4.8 1.9 4.8 4.8 0 3.5-2.5 7.2-9.5 12.7Z"/></svg>Favorites</a></nav>
+  <dialog id="search-dialog" class="search-dialog" aria-label="Search games">
+    <div class="search-dialog-head">
+      <label class="visually-hidden" for="global-search-input">Search games</label>
+      <input id="global-search-input" type="search" placeholder="Search games… ဂိမ်းရှာမယ်" autocomplete="off">
+      <button type="button" class="icon-btn" id="search-close" aria-label="Close search">✕</button>
+    </div>
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results"></div>
+  </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script defer src="js/app.bundle.js"></script>
 </body>

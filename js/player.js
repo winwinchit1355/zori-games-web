@@ -3,10 +3,10 @@
    Optional Unity postMessage integration is validated in handleGameMessage;
    see .agent_docs/game-integration.md for the contract. */
 import { $, esc } from "./utils.js";
-import { loadSiteData, availability } from "./games.js";
+import { loadSiteData, availability, gameHref } from "./games.js";
 import { recordPlayed } from "./history.js";
 import { shareGame } from "./share.js";
-import { stateBox, loadingBox, favButton, badgesHtml, renderGrid, initDelegation, applySettings, toast } from "./components.js";
+import { stateBox, loadingBox, favButton, badgesHtml, renderGrid, initDelegation, applySettings, toast, initShell } from "./components.js";
 
 const GAME_EVENTS = ["GAME_READY", "GAME_STARTED", "GAME_PAUSED", "GAME_RESUMED",
   "GAME_OVER", "SCORE_UPDATED", "HIGH_SCORE_UPDATED", "GAME_EXITED"];
@@ -16,7 +16,7 @@ let gameFrame = null;
 function showError(title, message) {
   $("play-root").innerHTML =
     stateBox("assets/images/game-unavailable.svg", title, message) +
-    `<p style="text-align:center"><a class="back-link" href="index.html">← Back to games</a></p>`;
+    `<p style="text-align:center"><a class="back-link" href="mini-games.html">← Back to Mini Games</a></p>`;
 }
 
 /* Origin allow-list for embedded games: same origin, plus any origins the
@@ -129,7 +129,7 @@ function render(game, catalog, settings) {
     (g.category === game.category || g.tags.some((t) => game.tags.includes(t)))).slice(0, 5);
 
   $("play-root").innerHTML = `
-    <a class="back-link" href="index.html">← Back to games</a>
+    <a class="back-link" href="mini-games.html">← Back to Mini Games</a>
     <div class="play-layout${wide ? " is-wide" : ""}">
       <div class="stage-wrap">
         <div class="stage" id="stage" style="aspect-ratio:${rw} / ${rh}">
@@ -184,10 +184,11 @@ async function init() {
   }
   $("play-root").innerHTML = loadingBox("Loading game…");
   try {
-    const { games, settings } = await loadSiteData();
-    applySettings(settings);
+    const site = await loadSiteData(); const { games, settings } = site;
+    applySettings(settings); initShell(site);
     const game = games.find((g) => g.id === id);
     if (!game) { showError("Game not found", "We could not find that game. It may have moved."); return; }
+    if (game.collection === "original") { location.replace(gameHref(game)); return; }
     render(game, games, settings);
   } catch {
     $("play-root").innerHTML = stateBox("assets/images/game-unavailable.svg",

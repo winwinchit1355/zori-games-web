@@ -1,19 +1,26 @@
 /* Zori Games — catalog/settings/categories loading + validation. */
 import { isSafeUrl, FALLBACK_IMG } from "./utils.js";
 
-export const STATUSES = ["coming-soon", "testing", "published", "maintenance"];
+export const STATUSES = ["coming-soon", "testing", "published", "maintenance", "in-development", "early-access", "released"];
+export const COLLECTIONS = ["mini", "original"];
 export const LAUNCH_MODES = ["external", "embedded", "self-hosted"];
 export const ORIENTATIONS = ["portrait", "landscape", "responsive"];
 export const ASPECT_RATIOS = ["9:16", "16:9", "4:3", "1:1"];
 export const STATUS_LABELS = {
   "coming-soon": "Coming Soon", "testing": "Testing",
-  "published": "Play Now", "maintenance": "Maintenance"
+  "published": "Play Now", "maintenance": "Maintenance",
+  "in-development": "In Development", "early-access": "Early Access",
+  "released": "Released"
 };
+export const gameHref = (game) => game.collection === "original"
+  ? `original.html?game=${encodeURIComponent(game.id)}`
+  : `play.html?game=${encodeURIComponent(game.id)}`;
 export const DEFAULT_SETTINGS = {
   siteName: "Zori Games", studioName: "Zori Studio", tagline: "Small Games. Big Fun.",
   defaultLanguage: "en",
   socialLinks: { facebook: null, tiktok: null, youtube: null },
-  features: { favorites: true, recentlyPlayed: true, search: true, categories: true, sharing: true, darkMode: false }
+  features: { favorites: true, recentlyPlayed: true, search: true, categories: true, sharing: true, darkMode: false },
+  feedback: { googleFormUrl: null, email: null, endpoint: null }
 };
 
 export function normalizeGame(game, categories) {
@@ -25,8 +32,18 @@ export function normalizeGame(game, categories) {
   const controls = game.controls && typeof game.controls === "object"
     ? { desktop: String(game.controls.desktop || ""), mobile: String(game.controls.mobile || "") }
     : { desktop: typeof game.controls === "string" ? game.controls : "", mobile: "" };
+  const collection = game.collection === "originals" ? "original"
+    : (COLLECTIONS.includes(game.collection) ? game.collection : "mini");
   return {
     ...game,
+    collection,
+    spotlight: game.spotlight === true,
+    screenshots: Array.isArray(game.screenshots) ? game.screenshots.filter((x) => isSafeUrl(x)) : [],
+    characters: Array.isArray(game.characters) ? game.characters : [],
+    features: Array.isArray(game.features) ? game.features : [],
+    updates: Array.isArray(game.updates) ? game.updates : [],
+    downloadLinks: Array.isArray(game.downloadLinks) ? game.downloadLinks.filter((d) => d && isSafeUrl(d.url)) : [],
+    trailer: isSafeUrl(game.trailer) ? game.trailer : null,
     category,
     categoryLabel: cat ? cat.label : category.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()),
     description: typeof game.description === "string" ? game.description : "",
@@ -45,11 +62,12 @@ export function normalizeGame(game, categories) {
 }
 
 export const isPlayable = (game) =>
-  (game.status === "published" || game.status === "testing") && !!game.gameUrl && isSafeUrl(game.gameUrl);
+  (["published", "testing", "early-access", "released"].includes(game.status)) && !!game.gameUrl && isSafeUrl(game.gameUrl);
 
 export function availability(game) {
   if (game.status === "maintenance") return { label: "Temporarily Unavailable", playable: false };
-  if (game.status === "coming-soon") return { label: "Coming Soon", playable: false };
+  if (game.status === "in-development") return { label: "Learn More", playable: false };
+  if (game.status === "coming-soon") return { label: "View Details", playable: false };
   if (!game.gameUrl) return { label: "Not available yet", playable: false };
   return { label: game.status === "testing" ? "Play Test Version" : "Play Now", playable: true };
 }
@@ -106,7 +124,7 @@ export const FALLBACK_GAMES = [
     "titleMm": "သထုံချိုင့်ဝှမ်း",
     "description": "A cozy farming and life-sim adventure set in Thaton, Mon State. Grow crops, cook Myanmar dishes and rebuild your family farm.",
     "category": "simulation",
-    "collection": "originals",
+    "collection": "original",
     "tags": [
       "farming",
       "life-sim",
@@ -119,25 +137,24 @@ export const FALLBACK_GAMES = [
     "orientation": "portrait",
     "aspectRatio": "9:16",
     "featured": false,
-    "status": "coming-soon",
+    "status": "in-development",
     "launchMode": "external",
     "gameUrl": null,
     "version": "0.1.0",
     "releaseDate": null,
     "updatedAt": null,
     "engine": "Unity",
-    "platforms": [
-      "android",
-      "ios"
-    ],
-    "controls": {
-      "desktop": "Touch or mouse.",
-      "mobile": "Touch controls."
-    },
-    "instructions": [
-      "Inherit your family farm in Paw Daw Mu village.",
-      "Grow crops, cook, fish and repay your debt."
-    ]
+    "platforms": [],
+    "spotlight": true,
+    "genre": "Farming / Life Simulation",
+    "trailer": null,
+    "screenshots": [],
+    "characters": [],
+    "downloadLinks": [],
+    "story": null,
+    "features": [],
+    "updates": [],
+    "releaseInfo": null
   }
 ];
 export const FALLBACK_CATEGORIES = [
@@ -167,7 +184,8 @@ export async function loadSiteData() {
   const settings = {
     ...DEFAULT_SETTINGS, ...(settingsRaw || {}),
     socialLinks: { ...DEFAULT_SETTINGS.socialLinks, ...((settingsRaw || {}).socialLinks || {}) },
-    features: { ...DEFAULT_SETTINGS.features, ...((settingsRaw || {}).features || {}) }
+    features: { ...DEFAULT_SETTINGS.features, ...((settingsRaw || {}).features || {}) },
+    feedback: { ...DEFAULT_SETTINGS.feedback, ...((settingsRaw || {}).feedback || {}) }
   };
   const categories = (Array.isArray(categoriesRaw) ? categoriesRaw : [])
     .filter((c) => c && typeof c.id === "string" && typeof c.label === "string");

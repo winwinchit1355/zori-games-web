@@ -11,3 +11,7 @@ Future (document only, do not implement yet): dark mode, Myanmar/
 English language switching, PWA install, offline games, achievements,
 global leaderboards, user accounts, cloud save, multiplayer, ads,
 combined mobile app, automated Unity build deployment.
+
+- Configure feedback destination in data/settings.json when Boss chooses
+  (Google Form / email / endpoint). Add Thaton Valley story/characters/
+  screenshots to games.json when approved artwork/content exists.

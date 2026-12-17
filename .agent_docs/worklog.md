@@ -46,3 +46,16 @@
 - Fix: removed category-chips JS listener left after chips removal (null crash emptied Featured/All).
 
 - All Games section heading renamed Coming Soon; Thaton Valley thumbnail/banner use thaton_valley_2d_map_v7.jpg.
+- 2026-12-17: Navigation/page restructure per Boss spec — nav Home/Mini
+  Games/Zori Originals/About Us/Feedback + search modal + favorites heart
+  with count; homepage showcase (Featured/Continue/New/Coming Soon/
+  Originals Spotlight, no catalog); new mini-games.html (search/chips/
+  sort), originals.html, original.html detail, feedback.html (settings
+  config, unavailable state, no fake success); mobile hamburger + bottom
+  nav Home/Mini/Originals/Favorites; footer groups; collection mini|original
+  (migrated from originals), in-development status, Thaton spotlight.
+  Classic bundles regenerated (multiline-import bundler fix); embedded
+  fallback synced via tools/sync-fallback.py. Committed locally, NOT pushed.
+  Tests: bundle node --check OK, JSON OK, curl 19 paths 200, simulated
+  file:// render (fetch blocked) home/mini/originals/detail/feedback OK.
+  Browser viewport/device tests NOT run.

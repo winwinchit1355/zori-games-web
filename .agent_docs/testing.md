@@ -20,3 +20,10 @@ Manual checks still needed (browser/device, not run here):
   popup-blocked external launch, invalid id, offline banner.
 
 Record results honestly: passed / failed / not run.
+
+Restructure checks 2026-12-17: node --check both bundles OK; JSON parse
+OK; curl sweep 19 paths HTTP 200; simulated file:// (fetch rejected,
+embedded fallback) render: home featured+spotlight, mini mango-only +
+Casual chip only, originals Thaton-only, original detail + invalid id,
+feedback unavailable note — all passed. Responsive viewport/browser
+tests (320-1920, modal keyboard, hamburger, share) NOT run here.

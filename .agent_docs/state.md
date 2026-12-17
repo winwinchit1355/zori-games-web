@@ -10,3 +10,8 @@
 - Not pushed (awaiting Boss authorization) and not deployed.
   Next: Boss review -> push -> GitHub Pages; set Mango Catcher
   gameUrl + status when the Unity Play build exists.
+
+- Restructure implemented locally 2026-12-17: 11 pages, Thaton Valley
+  collection=original status=in-development spotlight=true (no fabricated
+  platforms/dates/story). Mango Catcher featured mini, coming-soon.
+  Feedback unconfigured (all destinations null). Not pushed.

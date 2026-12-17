@@ -3,7 +3,11 @@
   "studioName": "Zori Studio",
   "tagline": "Small Games. Big Fun.",
   "defaultLanguage": "en",
-  "socialLinks": { "facebook": null, "tiktok": null, "youtube": null },
+  "socialLinks": {
+    "facebook": null,
+    "tiktok": null,
+    "youtube": null
+  },
   "features": {
     "favorites": true,
     "recentlyPlayed": true,
@@ -11,5 +15,10 @@
     "categories": true,
     "sharing": true,
     "darkMode": false
+  },
+  "feedback": {
+    "googleFormUrl": null,
+    "email": null,
+    "endpoint": null
   }
 }

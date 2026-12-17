@@ -36,3 +36,21 @@ Implemented (portal upgrade 2026-12-17):
 
 Not implemented (by design): accounts, backend, leaderboards, fake
 ratings/player counts, dark mode, language switching, PWA.
+
+## Restructure (2026-12-17)
+- Nav: Home / Mini Games / Zori Originals / About Us / Feedback +
+  global search modal (grouped Mini/Originals, EN/MM, Esc/arrows/Enter)
+  + favorites heart icon with count. No All Games / Recently Played text nav.
+- Home showcase only: Featured, Continue Playing (recent, hidden empty),
+  New Releases (real releaseDate, hidden none), Coming Soon (excludes
+  featured + spotlight), Zori Originals Spotlight. No catalog/chips/search box.
+- mini-games.html: mini only, search, category chips (empty hidden),
+  sort Latest/Oldest/A-Z/Z-A, URL state. Old index catalog links redirect here.
+- originals.html cinematic landscape cards (original only);
+  original.html?game=<id> dynamic detail, empty sections hidden.
+- feedback.html: validation, 2000-char counter, duplicate-submit guard,
+  settings.json feedback {googleFormUrl,email,endpoint}; unconfigured =
+  clear unavailable message, never fake success.
+- Mobile: header logo+search+hamburger (About/Feedback/Recent/Privacy),
+  bottom nav Home/Mini Games/Originals/Favorites. Footer groups
+  Explore/Studio/Personal/Legal + socials hidden when unconfigured.

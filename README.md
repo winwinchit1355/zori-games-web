@@ -49,3 +49,16 @@ games/  future self-hosted WebGL builds (README inside)
 Favorites/recently-played are stored on the visitor's device
 (`zori.games.favorites.v1`, `zori.games.recent.v1`). No accounts,
 no fake ratings or player counts.
+
+## Pages
+- `index.html` showcase · `mini-games.html` catalog · `originals.html`
+  Zori Originals · `original.html?game=<id>` original detail ·
+  `play.html?game=<id>` mini game player · `feedback.html`
+- Add a Mini Game: artwork + games.json entry with `"collection":"mini"`.
+- Add a Zori Original: banner + entry with `"collection":"original"`,
+  status `in-development`/`coming-soon`/`early-access`/`released`,
+  optional `spotlight:true`, story/characters/screenshots/downloadLinks.
+- Featured = `"featured":true`; Spotlight = `"spotlight":true` (original).
+- Feedback: set `feedback.googleFormUrl` / `feedback.email` /
+  `feedback.endpoint` in data/settings.json.
+- After JS/data edits: `python tools/sync-fallback.py && python tools/build-bundles.py`

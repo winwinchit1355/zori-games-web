@@ -48,7 +48,7 @@
     "titleMm": "သထုံချိုင့်ဝှမ်း",
     "description": "A cozy farming and life-sim adventure set in Thaton, Mon State. Grow crops, cook Myanmar dishes and rebuild your family farm.",
     "category": "simulation",
-    "collection": "originals",
+    "collection": "original",
     "tags": [
       "farming",
       "life-sim",
@@ -61,24 +61,23 @@
     "orientation": "portrait",
     "aspectRatio": "9:16",
     "featured": false,
-    "status": "coming-soon",
+    "status": "in-development",
     "launchMode": "external",
     "gameUrl": null,
     "version": "0.1.0",
     "releaseDate": null,
     "updatedAt": null,
     "engine": "Unity",
-    "platforms": [
-      "android",
-      "ios"
-    ],
-    "controls": {
-      "desktop": "Touch or mouse.",
-      "mobile": "Touch controls."
-    },
-    "instructions": [
-      "Inherit your family farm in Paw Daw Mu village.",
-      "Grow crops, cook, fish and repay your debt."
-    ]
+    "platforms": [],
+    "spotlight": true,
+    "genre": "Farming / Life Simulation",
+    "trailer": null,
+    "screenshots": [],
+    "characters": [],
+    "downloadLinks": [],
+    "story": null,
+    "features": [],
+    "updates": [],
+    "releaseInfo": null
   }
 ]

@@ -1,7 +1,8 @@
 /* Zori Games — shared UI: shell (header/footer/bottom nav), cards, states, toast. */
 import { esc, FALLBACK_IMG, daysSince } from "./utils.js";
-import { isFavorite, toggleFavorite, onFavoritesChange } from "./favorites.js";
-import { availability, STATUS_LABELS } from "./games.js";
+import { isFavorite, toggleFavorite, onFavoritesChange, getFavorites } from "./favorites.js";
+import { availability, STATUS_LABELS, gameHref } from "./games.js";
+import { matchesQuery } from "./search.js";
 import { isSafeUrl } from "./utils.js";
 
 let toastTimer = null;
@@ -33,7 +34,7 @@ export function badgesHtml(game) {
 
 export function cardHtml(game) {
   const avail = availability(game);
-  const href = `play.html?game=${encodeURIComponent(game.id)}`;
+  const href = gameHref(game);
   return `<article class="game-card">
     <a href="${href}" aria-label="${esc(game.title)} details">
       <img class="game-card-thumb" src="${esc(game.thumbnail)}" alt="${esc(game.title)} artwork"
@@ -61,6 +62,12 @@ export const loadingBox = (message = "Loading games…") =>
   `<div class="state-box" role="status"><div class="spinner" aria-hidden="true"></div><p>${esc(message)}</p></div>`;
 
 /* Image fallback + favorite toggling (delegated, works on every page). */
+export function updateFavCount() {
+  const n = getFavorites().length;
+  document.querySelectorAll("[data-fav-count]").forEach((el) => {
+    el.textContent = n ? String(n) : ""; el.hidden = n === 0;
+  });
+}
 let delegated = false;
 export function initDelegation(onFavChange) {
   if (!delegated) {
@@ -78,6 +85,7 @@ export function initDelegation(onFavChange) {
       toast(nowFav ? "Added to favorites ♥" : "Removed from favorites");
     });
     onFavoritesChange(() => {
+      updateFavCount();
       document.querySelectorAll("[data-fav]").forEach((btn) => {
         const fav = isFavorite(btn.getAttribute("data-fav"));
         btn.classList.toggle("is-fav", fav);
@@ -99,6 +107,7 @@ export function initDelegation(onFavChange) {
     document.addEventListener("fullscreenchange", () =>
       document.body.classList.toggle("is-fullscreen", !!document.fullscreenElement));
   }
+  updateFavCount();
   if (typeof onFavChange === "function") onFavoritesChange(onFavChange);
 }
 
@@ -120,4 +129,71 @@ export function applySettings(settings) {
   document.querySelectorAll("[data-feature]").forEach((el) => {
     if (f[el.getAttribute("data-feature")] === false) el.hidden = true;
   });
+}
+
+/* ---------- Global shell: search modal + hamburger ---------- */
+let shellReady = false;
+export function initShell(data) {
+  updateFavCount();
+  if (shellReady) return; shellReady = true;
+  const menuBtn = document.getElementById("menu-btn");
+  const menu = document.getElementById("mobile-menu");
+  if (menuBtn && menu) {
+    menuBtn.addEventListener("click", () => {
+      const open = menu.hidden;
+      menu.hidden = !open;
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+    menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
+      menu.hidden = true; menuBtn.setAttribute("aria-expanded", "false");
+    }));
+  }
+  const dialog = document.getElementById("search-dialog");
+  const input = document.getElementById("global-search-input");
+  const results = document.getElementById("search-results");
+  if (!dialog || !input || !results) return;
+  let activeIdx = -1;
+  const renderResults = () => {
+    const q = input.value.trim();
+    activeIdx = -1;
+    if (!q) { results.innerHTML = `<p class="search-hint">Search Mini Games and Zori Originals… ဂိမ်းရှာမယ်</p>`; return; }
+    const hits = (data ? data.games : []).filter((g) => matchesQuery(g, q));
+    if (!hits.length) {
+      results.innerHTML = `<p class="search-hint">No games found for “${esc(q)}”. ရှာမတွေ့ပါ။</p>`; return;
+    }
+    const group = (label, list) => list.length ? `<h3 class="search-group">${label}</h3>` +
+      list.map((g) => `<a class="search-result" href="${gameHref(g)}">
+        <img src="${esc(g.thumbnail)}" alt="" width="56" height="56" loading="lazy" data-fallback>
+        <span><strong>${esc(g.title)}</strong>${g.titleMm ? ` <small>${esc(g.titleMm)}</small>` : ""}
+        <small class="search-result-meta">${esc(g.categoryLabel)} · ${esc(STATUS_LABELS[g.status] || g.status)}</small></span></a>`).join("") : "";
+    results.innerHTML = group("🎮 Mini Games", hits.filter((g) => g.collection === "mini")) +
+      group("⭐ Zori Originals", hits.filter((g) => g.collection === "original"));
+  };
+  const openSearch = () => {
+    if (typeof dialog.showModal === "function") { if (!dialog.open) dialog.showModal(); }
+    else dialog.setAttribute("open", "");
+    renderResults(); input.focus(); input.select();
+  };
+  document.querySelectorAll("[data-open-search]").forEach((b) =>
+    b.addEventListener("click", (e) => { e.preventDefault(); openSearch(); }));
+  const closeBtn = document.getElementById("search-close");
+  if (closeBtn) closeBtn.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+  input.addEventListener("input", renderResults);
+  input.addEventListener("keydown", (e) => {
+    const links = [...results.querySelectorAll(".search-result")];
+    if (e.key === "Escape") { dialog.close(); return; }
+    if (!links.length) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      activeIdx = e.key === "ArrowDown"
+        ? Math.min(activeIdx + 1, links.length - 1) : Math.max(activeIdx - 1, 0);
+      links.forEach((l, i) => l.classList.toggle("is-active", i === activeIdx));
+      links[activeIdx].scrollIntoView({ block: "nearest" });
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      (links[activeIdx] || links[0]).click();
+    }
+  });
+  if (new URLSearchParams(location.search).get("focus") === "search") openSearch();
 }

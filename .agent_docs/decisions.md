@@ -19,3 +19,8 @@
   never trusted for competitive data. See game-integration.md.
 - Original SVG placeholder artwork; final art prompts in
   asset-prompts.md.
+
+- 2026-12-17 restructure: homepage is a curated showcase, full catalog
+  lives on mini-games.html; Zori Originals get editorial landscape
+  presentation, not the small grid. Feedback stays static/configurable
+  via settings.json; no destination = honest unavailable state.

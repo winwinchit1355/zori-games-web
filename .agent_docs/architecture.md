@@ -17,3 +17,14 @@
   Fonts (Fredoka/Nunito Sans/Noto Sans Myanmar) with system fallbacks.
 - Launch modes: external new tab; embedded origin-validated iframe;
   self-hosted iframe under games/<id>/ (documented, no build yet).
+
+- Collections: `collection: "mini" | "original"` separate from category.
+  Routing: mini -> play.html?game=<id>, original -> original.html?game=<id>
+  via gameHref() in js/games.js (cards/search/favorites/recent/featured).
+  Legacy "originals" value is normalized to "original".
+- js/app.js dispatches by body[data-page]: home/mini/originals/original/
+  feedback/favorites/recent/static. js/components.js initShell() wires
+  search modal, hamburger, favorites count on every page.
+- Classic bundles: after editing js/*.js run
+  `python tools/sync-fallback.py && python tools/build-bundles.py`
+  so file:// rendering and embedded catalog stay consistent.

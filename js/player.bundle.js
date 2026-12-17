@@ -130,19 +130,26 @@ function clearRecent() { writeJson(KEY_history, []); }
 /* --- games.js --- */
 /* Zori Games — catalog/settings/categories loading + validation. */
 
-const STATUSES = ["coming-soon", "testing", "published", "maintenance"];
+const STATUSES = ["coming-soon", "testing", "published", "maintenance", "in-development", "early-access", "released"];
+const COLLECTIONS = ["mini", "original"];
 const LAUNCH_MODES = ["external", "embedded", "self-hosted"];
 const ORIENTATIONS = ["portrait", "landscape", "responsive"];
 const ASPECT_RATIOS = ["9:16", "16:9", "4:3", "1:1"];
 const STATUS_LABELS = {
   "coming-soon": "Coming Soon", "testing": "Testing",
-  "published": "Play Now", "maintenance": "Maintenance"
+  "published": "Play Now", "maintenance": "Maintenance",
+  "in-development": "In Development", "early-access": "Early Access",
+  "released": "Released"
 };
+const gameHref = (game) => game.collection === "original"
+  ? `original.html?game=${encodeURIComponent(game.id)}`
+  : `play.html?game=${encodeURIComponent(game.id)}`;
 const DEFAULT_SETTINGS = {
   siteName: "Zori Games", studioName: "Zori Studio", tagline: "Small Games. Big Fun.",
   defaultLanguage: "en",
   socialLinks: { facebook: null, tiktok: null, youtube: null },
-  features: { favorites: true, recentlyPlayed: true, search: true, categories: true, sharing: true, darkMode: false }
+  features: { favorites: true, recentlyPlayed: true, search: true, categories: true, sharing: true, darkMode: false },
+  feedback: { googleFormUrl: null, email: null, endpoint: null }
 };
 
 function normalizeGame(game, categories) {
@@ -154,8 +161,18 @@ function normalizeGame(game, categories) {
   const controls = game.controls && typeof game.controls === "object"
     ? { desktop: String(game.controls.desktop || ""), mobile: String(game.controls.mobile || "") }
     : { desktop: typeof game.controls === "string" ? game.controls : "", mobile: "" };
+  const collection = game.collection === "originals" ? "original"
+    : (COLLECTIONS.includes(game.collection) ? game.collection : "mini");
   return {
     ...game,
+    collection,
+    spotlight: game.spotlight === true,
+    screenshots: Array.isArray(game.screenshots) ? game.screenshots.filter((x) => isSafeUrl(x)) : [],
+    characters: Array.isArray(game.characters) ? game.characters : [],
+    features: Array.isArray(game.features) ? game.features : [],
+    updates: Array.isArray(game.updates) ? game.updates : [],
+    downloadLinks: Array.isArray(game.downloadLinks) ? game.downloadLinks.filter((d) => d && isSafeUrl(d.url)) : [],
+    trailer: isSafeUrl(game.trailer) ? game.trailer : null,
     category,
     categoryLabel: cat ? cat.label : category.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()),
     description: typeof game.description === "string" ? game.description : "",
@@ -174,11 +191,12 @@ function normalizeGame(game, categories) {
 }
 
 const isPlayable = (game) =>
-  (game.status === "published" || game.status === "testing") && !!game.gameUrl && isSafeUrl(game.gameUrl);
+  (["published", "testing", "early-access", "released"].includes(game.status)) && !!game.gameUrl && isSafeUrl(game.gameUrl);
 
 function availability(game) {
   if (game.status === "maintenance") return { label: "Temporarily Unavailable", playable: false };
-  if (game.status === "coming-soon") return { label: "Coming Soon", playable: false };
+  if (game.status === "in-development") return { label: "Learn More", playable: false };
+  if (game.status === "coming-soon") return { label: "View Details", playable: false };
   if (!game.gameUrl) return { label: "Not available yet", playable: false };
   return { label: game.status === "testing" ? "Play Test Version" : "Play Now", playable: true };
 }
@@ -235,7 +253,7 @@ const FALLBACK_GAMES = [
     "titleMm": "သထုံချိုင့်ဝှမ်း",
     "description": "A cozy farming and life-sim adventure set in Thaton, Mon State. Grow crops, cook Myanmar dishes and rebuild your family farm.",
     "category": "simulation",
-    "collection": "originals",
+    "collection": "original",
     "tags": [
       "farming",
       "life-sim",
@@ -248,25 +266,24 @@ const FALLBACK_GAMES = [
     "orientation": "portrait",
     "aspectRatio": "9:16",
     "featured": false,
-    "status": "coming-soon",
+    "status": "in-development",
     "launchMode": "external",
     "gameUrl": null,
     "version": "0.1.0",
     "releaseDate": null,
     "updatedAt": null,
     "engine": "Unity",
-    "platforms": [
-      "android",
-      "ios"
-    ],
-    "controls": {
-      "desktop": "Touch or mouse.",
-      "mobile": "Touch controls."
-    },
-    "instructions": [
-      "Inherit your family farm in Paw Daw Mu village.",
-      "Grow crops, cook, fish and repay your debt."
-    ]
+    "platforms": [],
+    "spotlight": true,
+    "genre": "Farming / Life Simulation",
+    "trailer": null,
+    "screenshots": [],
+    "characters": [],
+    "downloadLinks": [],
+    "story": null,
+    "features": [],
+    "updates": [],
+    "releaseInfo": null
   }
 ];
 const FALLBACK_CATEGORIES = [
@@ -296,7 +313,8 @@ async function loadSiteData() {
   const settings = {
     ...DEFAULT_SETTINGS, ...(settingsRaw || {}),
     socialLinks: { ...DEFAULT_SETTINGS.socialLinks, ...((settingsRaw || {}).socialLinks || {}) },
-    features: { ...DEFAULT_SETTINGS.features, ...((settingsRaw || {}).features || {}) }
+    features: { ...DEFAULT_SETTINGS.features, ...((settingsRaw || {}).features || {}) },
+    feedback: { ...DEFAULT_SETTINGS.feedback, ...((settingsRaw || {}).feedback || {}) }
   };
   const categories = (Array.isArray(categoriesRaw) ? categoriesRaw : [])
     .filter((c) => c && typeof c.id === "string" && typeof c.label === "string");
@@ -400,7 +418,7 @@ function badgesHtml(game) {
 
 function cardHtml(game) {
   const avail = availability(game);
-  const href = `play.html?game=${encodeURIComponent(game.id)}`;
+  const href = gameHref(game);
   return `<article class="game-card">
     <a href="${href}" aria-label="${esc(game.title)} details">
       <img class="game-card-thumb" src="${esc(game.thumbnail)}" alt="${esc(game.title)} artwork"
@@ -428,6 +446,12 @@ const loadingBox = (message = "Loading games…") =>
   `<div class="state-box" role="status"><div class="spinner" aria-hidden="true"></div><p>${esc(message)}</p></div>`;
 
 /* Image fallback + favorite toggling (delegated, works on every page). */
+function updateFavCount() {
+  const n = getFavorites().length;
+  document.querySelectorAll("[data-fav-count]").forEach((el) => {
+    el.textContent = n ? String(n) : ""; el.hidden = n === 0;
+  });
+}
 let delegated = false;
 function initDelegation(onFavChange) {
   if (!delegated) {
@@ -445,6 +469,7 @@ function initDelegation(onFavChange) {
       toast(nowFav ? "Added to favorites ♥" : "Removed from favorites");
     });
     onFavoritesChange(() => {
+      updateFavCount();
       document.querySelectorAll("[data-fav]").forEach((btn) => {
         const fav = isFavorite(btn.getAttribute("data-fav"));
         btn.classList.toggle("is-fav", fav);
@@ -466,6 +491,7 @@ function initDelegation(onFavChange) {
     document.addEventListener("fullscreenchange", () =>
       document.body.classList.toggle("is-fullscreen", !!document.fullscreenElement));
   }
+  updateFavCount();
   if (typeof onFavChange === "function") onFavoritesChange(onFavChange);
 }
 
@@ -489,6 +515,73 @@ function applySettings(settings) {
   });
 }
 
+/* ---------- Global shell: search modal + hamburger ---------- */
+let shellReady = false;
+function initShell(data) {
+  updateFavCount();
+  if (shellReady) return; shellReady = true;
+  const menuBtn = document.getElementById("menu-btn");
+  const menu = document.getElementById("mobile-menu");
+  if (menuBtn && menu) {
+    menuBtn.addEventListener("click", () => {
+      const open = menu.hidden;
+      menu.hidden = !open;
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+    menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
+      menu.hidden = true; menuBtn.setAttribute("aria-expanded", "false");
+    }));
+  }
+  const dialog = document.getElementById("search-dialog");
+  const input = document.getElementById("global-search-input");
+  const results = document.getElementById("search-results");
+  if (!dialog || !input || !results) return;
+  let activeIdx = -1;
+  const renderResults = () => {
+    const q = input.value.trim();
+    activeIdx = -1;
+    if (!q) { results.innerHTML = `<p class="search-hint">Search Mini Games and Zori Originals… ဂိမ်းရှာမယ်</p>`; return; }
+    const hits = (data ? data.games : []).filter((g) => matchesQuery(g, q));
+    if (!hits.length) {
+      results.innerHTML = `<p class="search-hint">No games found for “${esc(q)}”. ရှာမတွေ့ပါ။</p>`; return;
+    }
+    const group = (label, list) => list.length ? `<h3 class="search-group">${label}</h3>` +
+      list.map((g) => `<a class="search-result" href="${gameHref(g)}">
+        <img src="${esc(g.thumbnail)}" alt="" width="56" height="56" loading="lazy" data-fallback>
+        <span><strong>${esc(g.title)}</strong>${g.titleMm ? ` <small>${esc(g.titleMm)}</small>` : ""}
+        <small class="search-result-meta">${esc(g.categoryLabel)} · ${esc(STATUS_LABELS[g.status] || g.status)}</small></span></a>`).join("") : "";
+    results.innerHTML = group("🎮 Mini Games", hits.filter((g) => g.collection === "mini")) +
+      group("⭐ Zori Originals", hits.filter((g) => g.collection === "original"));
+  };
+  const openSearch = () => {
+    if (typeof dialog.showModal === "function") { if (!dialog.open) dialog.showModal(); }
+    else dialog.setAttribute("open", "");
+    renderResults(); input.focus(); input.select();
+  };
+  document.querySelectorAll("[data-open-search]").forEach((b) =>
+    b.addEventListener("click", (e) => { e.preventDefault(); openSearch(); }));
+  const closeBtn = document.getElementById("search-close");
+  if (closeBtn) closeBtn.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+  input.addEventListener("input", renderResults);
+  input.addEventListener("keydown", (e) => {
+    const links = [...results.querySelectorAll(".search-result")];
+    if (e.key === "Escape") { dialog.close(); return; }
+    if (!links.length) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      activeIdx = e.key === "ArrowDown"
+        ? Math.min(activeIdx + 1, links.length - 1) : Math.max(activeIdx - 1, 0);
+      links.forEach((l, i) => l.classList.toggle("is-active", i === activeIdx));
+      links[activeIdx].scrollIntoView({ block: "nearest" });
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      (links[activeIdx] || links[0]).click();
+    }
+  });
+  if (new URLSearchParams(location.search).get("focus") === "search") openSearch();
+}
+
 /* --- player.js --- */
 /* Zori Games — game details / player page (play.html?game=<id>).
    The game never auto-loads: it starts only after an explicit Play tap.
@@ -503,7 +596,7 @@ let gameFrame = null;
 function showError(title, message) {
   $("play-root").innerHTML =
     stateBox("assets/images/game-unavailable.svg", title, message) +
-    `<p style="text-align:center"><a class="back-link" href="index.html">← Back to games</a></p>`;
+    `<p style="text-align:center"><a class="back-link" href="mini-games.html">← Back to Mini Games</a></p>`;
 }
 
 /* Origin allow-list for embedded games: same origin, plus any origins the
@@ -616,7 +709,7 @@ function render(game, catalog, settings) {
     (g.category === game.category || g.tags.some((t) => game.tags.includes(t)))).slice(0, 5);
 
   $("play-root").innerHTML = `
-    <a class="back-link" href="index.html">← Back to games</a>
+    <a class="back-link" href="mini-games.html">← Back to Mini Games</a>
     <div class="play-layout${wide ? " is-wide" : ""}">
       <div class="stage-wrap">
         <div class="stage" id="stage" style="aspect-ratio:${rw} / ${rh}">
@@ -671,10 +764,11 @@ async function init() {
   }
   $("play-root").innerHTML = loadingBox("Loading game…");
   try {
-    const { games, settings } = await loadSiteData();
-    applySettings(settings);
+    const site = await loadSiteData(); const { games, settings } = site;
+    applySettings(settings); initShell(site);
     const game = games.find((g) => g.id === id);
     if (!game) { showError("Game not found", "We could not find that game. It may have moved."); return; }
+    if (game.collection === "original") { location.replace(gameHref(game)); return; }
     render(game, games, settings);
   } catch {
     $("play-root").innerHTML = stateBox("assets/images/game-unavailable.svg",

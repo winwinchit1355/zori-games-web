@@ -52,3 +52,11 @@ and commit messages in English.
 - Unity integration is optional postMessage only; see
   `.agent_docs/game-integration.md`. Never trust arbitrary messages.
 - No fake ratings/player counts/statistics. No push without Boss's word.
+
+## Navigation structure (2026-12-17)
+- Nav: Home / Mini Games / Zori Originals / About Us / Feedback +
+  search icon (global modal) + favorites heart icon. Homepage is a
+  showcase only — never re-add the full catalog there.
+- Collections: mini -> play.html, original -> original.html (gameHref).
+- After editing js/*.js or data/games.json, run sync-fallback +
+  build-bundles so file:// rendering keeps working.

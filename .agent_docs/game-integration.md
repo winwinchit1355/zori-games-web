@@ -54,3 +54,7 @@ Place Unity WebGL output under `games/<game-id>/` (`index.html`,
 `Content-Encoding` + MIME headers on the host first (see
 deployment.md). Do not commit large builds unless the deployment
 strategy explicitly requires it.
+
+Routing note: only Mini Games use play.html + postMessage integration.
+Zori Originals use original.html detail pages; download/play links come
+from the catalog `downloadLinks` array when real links exist.

@@ -130,19 +130,26 @@ function clearRecent() { writeJson(KEY_history, []); }
 /* --- games.js --- */
 /* Zori Games — catalog/settings/categories loading + validation. */
 
-const STATUSES = ["coming-soon", "testing", "published", "maintenance"];
+const STATUSES = ["coming-soon", "testing", "published", "maintenance", "in-development", "early-access", "released"];
+const COLLECTIONS = ["mini", "original"];
 const LAUNCH_MODES = ["external", "embedded", "self-hosted"];
 const ORIENTATIONS = ["portrait", "landscape", "responsive"];
 const ASPECT_RATIOS = ["9:16", "16:9", "4:3", "1:1"];
 const STATUS_LABELS = {
   "coming-soon": "Coming Soon", "testing": "Testing",
-  "published": "Play Now", "maintenance": "Maintenance"
+  "published": "Play Now", "maintenance": "Maintenance",
+  "in-development": "In Development", "early-access": "Early Access",
+  "released": "Released"
 };
+const gameHref = (game) => game.collection === "original"
+  ? `original.html?game=${encodeURIComponent(game.id)}`
+  : `play.html?game=${encodeURIComponent(game.id)}`;
 const DEFAULT_SETTINGS = {
   siteName: "Zori Games", studioName: "Zori Studio", tagline: "Small Games. Big Fun.",
   defaultLanguage: "en",
   socialLinks: { facebook: null, tiktok: null, youtube: null },
-  features: { favorites: true, recentlyPlayed: true, search: true, categories: true, sharing: true, darkMode: false }
+  features: { favorites: true, recentlyPlayed: true, search: true, categories: true, sharing: true, darkMode: false },
+  feedback: { googleFormUrl: null, email: null, endpoint: null }
 };
 
 function normalizeGame(game, categories) {
@@ -154,8 +161,18 @@ function normalizeGame(game, categories) {
   const controls = game.controls && typeof game.controls === "object"
     ? { desktop: String(game.controls.desktop || ""), mobile: String(game.controls.mobile || "") }
     : { desktop: typeof game.controls === "string" ? game.controls : "", mobile: "" };
+  const collection = game.collection === "originals" ? "original"
+    : (COLLECTIONS.includes(game.collection) ? game.collection : "mini");
   return {
     ...game,
+    collection,
+    spotlight: game.spotlight === true,
+    screenshots: Array.isArray(game.screenshots) ? game.screenshots.filter((x) => isSafeUrl(x)) : [],
+    characters: Array.isArray(game.characters) ? game.characters : [],
+    features: Array.isArray(game.features) ? game.features : [],
+    updates: Array.isArray(game.updates) ? game.updates : [],
+    downloadLinks: Array.isArray(game.downloadLinks) ? game.downloadLinks.filter((d) => d && isSafeUrl(d.url)) : [],
+    trailer: isSafeUrl(game.trailer) ? game.trailer : null,
     category,
     categoryLabel: cat ? cat.label : category.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()),
     description: typeof game.description === "string" ? game.description : "",
@@ -174,11 +191,12 @@ function normalizeGame(game, categories) {
 }
 
 const isPlayable = (game) =>
-  (game.status === "published" || game.status === "testing") && !!game.gameUrl && isSafeUrl(game.gameUrl);
+  (["published", "testing", "early-access", "released"].includes(game.status)) && !!game.gameUrl && isSafeUrl(game.gameUrl);
 
 function availability(game) {
   if (game.status === "maintenance") return { label: "Temporarily Unavailable", playable: false };
-  if (game.status === "coming-soon") return { label: "Coming Soon", playable: false };
+  if (game.status === "in-development") return { label: "Learn More", playable: false };
+  if (game.status === "coming-soon") return { label: "View Details", playable: false };
   if (!game.gameUrl) return { label: "Not available yet", playable: false };
   return { label: game.status === "testing" ? "Play Test Version" : "Play Now", playable: true };
 }
@@ -235,7 +253,7 @@ const FALLBACK_GAMES = [
     "titleMm": "သထုံချိုင့်ဝှမ်း",
     "description": "A cozy farming and life-sim adventure set in Thaton, Mon State. Grow crops, cook Myanmar dishes and rebuild your family farm.",
     "category": "simulation",
-    "collection": "originals",
+    "collection": "original",
     "tags": [
       "farming",
       "life-sim",
@@ -248,25 +266,24 @@ const FALLBACK_GAMES = [
     "orientation": "portrait",
     "aspectRatio": "9:16",
     "featured": false,
-    "status": "coming-soon",
+    "status": "in-development",
     "launchMode": "external",
     "gameUrl": null,
     "version": "0.1.0",
     "releaseDate": null,
     "updatedAt": null,
     "engine": "Unity",
-    "platforms": [
-      "android",
-      "ios"
-    ],
-    "controls": {
-      "desktop": "Touch or mouse.",
-      "mobile": "Touch controls."
-    },
-    "instructions": [
-      "Inherit your family farm in Paw Daw Mu village.",
-      "Grow crops, cook, fish and repay your debt."
-    ]
+    "platforms": [],
+    "spotlight": true,
+    "genre": "Farming / Life Simulation",
+    "trailer": null,
+    "screenshots": [],
+    "characters": [],
+    "downloadLinks": [],
+    "story": null,
+    "features": [],
+    "updates": [],
+    "releaseInfo": null
   }
 ];
 const FALLBACK_CATEGORIES = [
@@ -296,7 +313,8 @@ async function loadSiteData() {
   const settings = {
     ...DEFAULT_SETTINGS, ...(settingsRaw || {}),
     socialLinks: { ...DEFAULT_SETTINGS.socialLinks, ...((settingsRaw || {}).socialLinks || {}) },
-    features: { ...DEFAULT_SETTINGS.features, ...((settingsRaw || {}).features || {}) }
+    features: { ...DEFAULT_SETTINGS.features, ...((settingsRaw || {}).features || {}) },
+    feedback: { ...DEFAULT_SETTINGS.feedback, ...((settingsRaw || {}).feedback || {}) }
   };
   const categories = (Array.isArray(categoriesRaw) ? categoriesRaw : [])
     .filter((c) => c && typeof c.id === "string" && typeof c.label === "string");
@@ -400,7 +418,7 @@ function badgesHtml(game) {
 
 function cardHtml(game) {
   const avail = availability(game);
-  const href = `play.html?game=${encodeURIComponent(game.id)}`;
+  const href = gameHref(game);
   return `<article class="game-card">
     <a href="${href}" aria-label="${esc(game.title)} details">
       <img class="game-card-thumb" src="${esc(game.thumbnail)}" alt="${esc(game.title)} artwork"
@@ -428,6 +446,12 @@ const loadingBox = (message = "Loading games…") =>
   `<div class="state-box" role="status"><div class="spinner" aria-hidden="true"></div><p>${esc(message)}</p></div>`;
 
 /* Image fallback + favorite toggling (delegated, works on every page). */
+function updateFavCount() {
+  const n = getFavorites().length;
+  document.querySelectorAll("[data-fav-count]").forEach((el) => {
+    el.textContent = n ? String(n) : ""; el.hidden = n === 0;
+  });
+}
 let delegated = false;
 function initDelegation(onFavChange) {
   if (!delegated) {
@@ -445,6 +469,7 @@ function initDelegation(onFavChange) {
       toast(nowFav ? "Added to favorites ♥" : "Removed from favorites");
     });
     onFavoritesChange(() => {
+      updateFavCount();
       document.querySelectorAll("[data-fav]").forEach((btn) => {
         const fav = isFavorite(btn.getAttribute("data-fav"));
         btn.classList.toggle("is-fav", fav);
@@ -466,6 +491,7 @@ function initDelegation(onFavChange) {
     document.addEventListener("fullscreenchange", () =>
       document.body.classList.toggle("is-fullscreen", !!document.fullscreenElement));
   }
+  updateFavCount();
   if (typeof onFavChange === "function") onFavoritesChange(onFavChange);
 }
 
@@ -489,13 +515,83 @@ function applySettings(settings) {
   });
 }
 
+/* ---------- Global shell: search modal + hamburger ---------- */
+let shellReady = false;
+function initShell(data) {
+  updateFavCount();
+  if (shellReady) return; shellReady = true;
+  const menuBtn = document.getElementById("menu-btn");
+  const menu = document.getElementById("mobile-menu");
+  if (menuBtn && menu) {
+    menuBtn.addEventListener("click", () => {
+      const open = menu.hidden;
+      menu.hidden = !open;
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+    menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
+      menu.hidden = true; menuBtn.setAttribute("aria-expanded", "false");
+    }));
+  }
+  const dialog = document.getElementById("search-dialog");
+  const input = document.getElementById("global-search-input");
+  const results = document.getElementById("search-results");
+  if (!dialog || !input || !results) return;
+  let activeIdx = -1;
+  const renderResults = () => {
+    const q = input.value.trim();
+    activeIdx = -1;
+    if (!q) { results.innerHTML = `<p class="search-hint">Search Mini Games and Zori Originals… ဂိမ်းရှာမယ်</p>`; return; }
+    const hits = (data ? data.games : []).filter((g) => matchesQuery(g, q));
+    if (!hits.length) {
+      results.innerHTML = `<p class="search-hint">No games found for “${esc(q)}”. ရှာမတွေ့ပါ။</p>`; return;
+    }
+    const group = (label, list) => list.length ? `<h3 class="search-group">${label}</h3>` +
+      list.map((g) => `<a class="search-result" href="${gameHref(g)}">
+        <img src="${esc(g.thumbnail)}" alt="" width="56" height="56" loading="lazy" data-fallback>
+        <span><strong>${esc(g.title)}</strong>${g.titleMm ? ` <small>${esc(g.titleMm)}</small>` : ""}
+        <small class="search-result-meta">${esc(g.categoryLabel)} · ${esc(STATUS_LABELS[g.status] || g.status)}</small></span></a>`).join("") : "";
+    results.innerHTML = group("🎮 Mini Games", hits.filter((g) => g.collection === "mini")) +
+      group("⭐ Zori Originals", hits.filter((g) => g.collection === "original"));
+  };
+  const openSearch = () => {
+    if (typeof dialog.showModal === "function") { if (!dialog.open) dialog.showModal(); }
+    else dialog.setAttribute("open", "");
+    renderResults(); input.focus(); input.select();
+  };
+  document.querySelectorAll("[data-open-search]").forEach((b) =>
+    b.addEventListener("click", (e) => { e.preventDefault(); openSearch(); }));
+  const closeBtn = document.getElementById("search-close");
+  if (closeBtn) closeBtn.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+  input.addEventListener("input", renderResults);
+  input.addEventListener("keydown", (e) => {
+    const links = [...results.querySelectorAll(".search-result")];
+    if (e.key === "Escape") { dialog.close(); return; }
+    if (!links.length) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      activeIdx = e.key === "ArrowDown"
+        ? Math.min(activeIdx + 1, links.length - 1) : Math.max(activeIdx - 1, 0);
+      links.forEach((l, i) => l.classList.toggle("is-active", i === activeIdx));
+      links[activeIdx].scrollIntoView({ block: "nearest" });
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      (links[activeIdx] || links[0]).click();
+    }
+  });
+  if (new URLSearchParams(location.search).get("focus") === "search") openSearch();
+}
+
 /* --- app.js --- */
-/* Zori Games — home, favorites and recently-played pages (body[data-page]). */
+/* Zori Games — home showcase, Mini Games catalog, Zori Originals,
+   original detail, feedback, favorites/recent and static pages. */
 
 const page = document.body.dataset.page;
 let data = { games: [], categories: [], settings: null };
 const byId = (id) => data.games.find((g) => g.id === id);
 const byIds = (ids) => ids.map(byId).filter(Boolean);
+const miniGames = () => data.games.filter((g) => g.collection === "mini");
+const originalGames = () => data.games.filter((g) => g.collection === "original");
 
 function errorState(container, retry) {
   container.innerHTML = stateBox("assets/images/game-unavailable.svg", "Could not load games",
@@ -505,17 +601,18 @@ function errorState(container, retry) {
   if (btn) btn.addEventListener("click", retry);
 }
 
-/* ---------- Home ---------- */
-const state = { query: "", category: "all", collection: "all" };
+async function loadOrError(container, retry) {
+  try { data = await loadSiteData(); }
+  catch { if (container) { container.className = ""; errorState(container, retry); } return false; }
+  applySettings(data.settings);
+  initShell(data);
+  return true;
+}
 
-function renderFeatured() {
-  const section = $("featured-section");
-  const game = data.games.find((g) => g.featured && state.collection === "all" || (g.collection || "mini") === state.collection);
-  if (!game) { section.hidden = true; return; }
-  section.hidden = false;
+/* ---------- Home showcase ---------- */
+function featuredCard(game) {
   const avail = availability(game);
-  const href = `play.html?game=${encodeURIComponent(game.id)}`;
-  $("featured").innerHTML = `<article class="featured-card">
+  return `<article class="featured-card">
     <div class="featured-media"><img src="${esc(game.banner)}" alt="${esc(game.title)} banner"
       width="1600" height="700" fetchpriority="high" decoding="async" data-fallback></div>
     <div class="featured-body">
@@ -524,119 +621,289 @@ function renderFeatured() {
       ${game.titleMm ? `<p class="game-card-title-mm">${esc(game.titleMm)}</p>` : ""}
       <p class="desc">${esc(game.description)}</p>
       <div class="featured-actions">
-        <a class="btn${avail.playable ? "" : " btn-ghost"}" href="${href}">${avail.playable ? "▶ Play Now" : esc(avail.label)}</a>
+        <a class="btn" href="${gameHref(game)}">${avail.playable ? "▶ " : ""}${esc(avail.label)}</a>
         ${favButton(game)}
       </div>
     </div></article>`;
 }
 
-function renderChips() {
-  const wrap = $("category-chips");
-  if (!wrap) return;
-  const used = new Set(data.games.map((g) => g.category));
-  const cats = [{ id: "all", label: "All Games" },
-    ...data.categories.filter((c) => used.has(c.id))];
-  wrap.innerHTML = cats.map((c) =>
-    `<button type="button" class="chip" data-category="${esc(c.id)}"
-      aria-pressed="${c.id === state.category}">${esc(c.label)}</button>`).join("");
-}
-
-function syncUrl() {
-  const params = new URLSearchParams();
-  if (state.query) params.set("q", state.query);
-  if (state.category !== "all") params.set("category", state.category);
-  const qs = params.toString();
-  history.replaceState(null, "", qs ? `index.html?${qs}` : "index.html");
-}
-
-function renderAll() {
-  const filtered = filterGames(data.games.filter((g) => state.collection === "all" || (g.collection || "mini") === state.collection), state.query, state.category);
-  const filtering = state.query.trim() !== "" || state.category !== "all";
-  $("all-heading").textContent = filtering ? "Search Results" : "Coming Soon";
-  const grid = $("all-games");
-  if (!filtered.length) {
-    grid.className = "";
-    grid.innerHTML = filtering
-      ? stateBox("assets/images/no-results.svg", "No games found", "Try a different search or category. ရှာမတွေ့ပါ။")
-      : stateBox("assets/images/game-unavailable.svg", "No games yet", "New games are on the way. Check back soon!");
-    return;
-  }
-  grid.className = "game-grid";
-  renderGrid(grid, filtered);
-}
-
-function renderNew() {
-  const fresh = data.games
-    .filter((g) => daysSince(g.releaseDate) <= 30)
-    .sort((a, b) => Date.parse(b.releaseDate) - Date.parse(a.releaseDate));
-  const section = $("new-section");
-  if (fresh.length < 2) { section.hidden = true; return; }
-  section.hidden = false;
-  renderGrid($("new-games"), fresh);
-}
-
-function renderRecentPreview() {
-  const section = $("recent-section");
-  const games = byIds(getRecent().map((e) => e.id)).slice(0, 5);
-  if (!games.length || data.settings.features.recentlyPlayed === false) { section.hidden = true; return; }
-  section.hidden = false;
-  renderGrid($("recent-games"), games);
-}
-
 async function initHome() {
+  // Old catalog links (index.html#all-section / ?q=) go to Mini Games.
   const params = new URLSearchParams(location.search);
-  state.query = params.get("q") || "";
-  state.category = params.get("category") || getPreference("category", "all") || "all";
-  const input = $("header-search-input");
-  input.value = state.query;
-  input.addEventListener("input", () => { state.query = input.value; syncUrl(); renderAll(); });
-  if (params.get("focus") === "search") input.focus();
-  document.querySelectorAll(".collection-tab").forEach((tab) => tab.addEventListener("click", () => {
-    state.collection = tab.dataset.collection;
-    document.querySelectorAll(".collection-tab").forEach((t) => {
-      t.classList.toggle("is-active", t === tab);
-      t.setAttribute("aria-selected", t === tab ? "true" : "false");
-    });
-    renderFeatured(); renderAll();
-  }));
-  $("all-games").innerHTML = loadingBox();
-  $("featured").innerHTML = loadingBox();
-  try {
-    data = await loadSiteData();
-  } catch {
-    $("featured-section").hidden = true;
-    $("all-games").className = "";
-    errorState($("all-games"), initHome);
+  if (location.hash === "#all-section" || location.hash === "#categories" || params.has("q") || params.has("category")) {
+    location.replace("mini-games.html" + (params.toString() ? `?${params}` : ""));
     return;
   }
-  applySettings(data.settings);
-  const validCats = ["all", ...data.categories.map((c) => c.id)];
-  if (!validCats.includes(state.category)) state.category = "all";
-  renderChips(); renderFeatured(); renderNew(); renderAll(); renderRecentPreview();
-  initDelegation(() => renderRecentPreview());
+  $("featured").innerHTML = loadingBox();
+  if (!await loadOrError($("featured"), initHome)) return;
+  const featured = data.games.find((g) => g.featured) || null;
+  if (featured) $("featured").innerHTML = featuredCard(featured);
+  else $("featured-section").hidden = true;
+
+  const recent = byIds(getRecent().map((e) => e.id)).slice(0, 6);
+  if (recent.length && data.settings.features.recentlyPlayed !== false) {
+    $("continue-section").hidden = false;
+    renderGrid($("continue-games"), recent);
+  }
+  const released = data.games
+    .filter((g) => g.releaseDate && !Number.isNaN(Date.parse(g.releaseDate)) &&
+      ["published", "released", "early-access"].includes(g.status) && g !== featured)
+    .sort((a, b) => Date.parse(b.releaseDate) - Date.parse(a.releaseDate)).slice(0, 6);
+  if (released.length) {
+    $("new-section").hidden = false;
+    renderGrid($("new-games"), released);
+  }
+  const upcoming = data.games.filter((g) =>
+    ["coming-soon", "in-development"].includes(g.status) && g !== featured && !g.spotlight);
+  if (upcoming.length) {
+    $("coming-section").hidden = false;
+    renderGrid($("coming-games"), upcoming);
+  }
+  const spot = data.games.find((g) => g.spotlight && g.collection === "original") ||
+    originalGames()[0] || null;
+  if (spot) {
+    $("spotlight-section").hidden = false;
+    $("spotlight").innerHTML = `<article class="spotlight-card">
+      <img src="${esc(spot.banner)}" alt="${esc(spot.title)} artwork" width="1600" height="700" loading="lazy" data-fallback>
+      <div class="spotlight-body">
+        <span class="badge badge-coming-soon">${esc(STATUS_LABELS[spot.status] || spot.status)}</span>
+        <h3>${esc(spot.title)}</h3>
+        ${spot.titleMm ? `<p class="game-card-title-mm">${esc(spot.titleMm)}</p>` : ""}
+        <p>${esc(spot.description)}</p>
+        <div class="featured-actions">
+          <a class="btn" href="${gameHref(spot)}">Explore Game</a>${favButton(spot)}
+        </div>
+      </div></article>`;
+  }
+  initDelegation(null);
 }
 
-/* ---------- Favorites / Recent list pages ---------- */
+/* ---------- Mini Games catalog ---------- */
+async function initMini() {
+  const grid = $("mini-games");
+  grid.innerHTML = loadingBox();
+  if (!await loadOrError(grid, initMini)) return;
+  const params = new URLSearchParams(location.search);
+  const state = { q: params.get("q") || "", category: params.get("category") || "all",
+    sort: params.get("sort") || "latest" };
+  const input = $("mini-search"); input.value = state.q;
+  const sortSel = $("mini-sort"); sortSel.value = state.sort;
+  const used = new Set(miniGames().map((g) => g.category));
+  const cats = [{ id: "all", label: "All" }, ...data.categories.filter((c) => used.has(c.id))];
+  if (!cats.some((c) => c.id === state.category)) state.category = "all";
+  const chips = $("category-chips");
+  const syncUrl = () => {
+    const p = new URLSearchParams();
+    if (state.q) p.set("q", state.q);
+    if (state.category !== "all") p.set("category", state.category);
+    if (state.sort !== "latest") p.set("sort", state.sort);
+    history.replaceState(null, "", "mini-games.html" + (p.toString() ? `?${p}` : ""));
+  };
+  const render = () => {
+    chips.innerHTML = cats.map((c) =>
+      `<button type="button" class="chip" data-category="${esc(c.id)}"
+        aria-pressed="${c.id === state.category}">${esc(c.label)}</button>`).join("");
+    let list = filterGames(miniGames(), state.q, state.category);
+    const date = (g) => Date.parse(g.releaseDate || g.updatedAt || "") || 0;
+    if (state.sort === "latest") list.sort((a, b) => date(b) - date(a));
+    else if (state.sort === "oldest") list.sort((a, b) => date(a) - date(b));
+    else if (state.sort === "az") list.sort((a, b) => a.title.localeCompare(b.title));
+    else if (state.sort === "za") list.sort((a, b) => b.title.localeCompare(a.title));
+    if (!list.length) {
+      grid.className = "";
+      grid.innerHTML = stateBox("assets/images/no-results.svg", "No mini games found",
+        "Try a different search or category. ရှာမတွေ့ပါ။");
+      return;
+    }
+    grid.className = "game-grid";
+    renderGrid(grid, list);
+  };
+  input.addEventListener("input", () => { state.q = input.value; syncUrl(); render(); });
+  const clearBtn = $("mini-search-clear");
+  if (clearBtn) clearBtn.addEventListener("click", () => {
+    input.value = ""; state.q = ""; syncUrl(); render(); input.focus();
+  });
+  chips.addEventListener("click", (e) => {
+    const chip = e.target.closest("[data-category]");
+    if (!chip) return;
+    state.category = chip.getAttribute("data-category"); syncUrl(); render();
+  });
+  sortSel.addEventListener("change", () => { state.sort = sortSel.value; syncUrl(); render(); });
+  render();
+  initDelegation(null);
+}
+
+/* ---------- Zori Originals ---------- */
+function originalCard(game) {
+  return `<article class="original-card">
+    <a href="${gameHref(game)}" aria-label="${esc(game.title)} details">
+      <img src="${esc(game.banner)}" alt="${esc(game.title)} artwork" width="1600" height="700" loading="lazy" data-fallback>
+    </a>
+    <div class="original-body">
+      <div class="game-card-meta">
+        <span class="badge badge-coming-soon">${esc(STATUS_LABELS[game.status] || game.status)}</span>
+        ${game.genre ? `<span class="badge badge-category">${esc(game.genre)}</span>` : ""}
+        ${(game.platforms || []).map((p) => `<span class="badge badge-category">${esc(p)}</span>`).join("")}
+      </div>
+      <h2>${esc(game.title)}</h2>
+      ${game.titleMm ? `<p class="game-card-title-mm">${esc(game.titleMm)}</p>` : ""}
+      <p>${esc(game.description)}</p>
+      <div class="featured-actions">
+        <a class="btn" href="${gameHref(game)}">Explore Game</a>${favButton(game)}
+      </div>
+    </div></article>`;
+}
+
+async function initOriginals() {
+  const wrap = $("originals-list");
+  wrap.innerHTML = loadingBox();
+  if (!await loadOrError(wrap, initOriginals)) return;
+  const list = originalGames();
+  wrap.innerHTML = list.length ? list.map(originalCard).join("")
+    : stateBox("assets/images/game-unavailable.svg", "No originals yet", "New Zori Originals are on the way.");
+  initDelegation(null);
+}
+
+async function initOriginalDetail() {
+  const root = $("original-root");
+  root.innerHTML = loadingBox("Loading game…");
+  if (!await loadOrError(root, initOriginalDetail)) return;
+  const id = new URLSearchParams(location.search).get("game");
+  const game = id && /^[a-z0-9][a-z0-9-]*$/.test(id) ? byId(id) : null;
+  if (!game || game.collection !== "original") {
+    root.innerHTML = stateBox("assets/images/game-unavailable.svg", "Game not found",
+      "This Zori Original could not be found.",
+      `<p><a class="btn" href="originals.html">← Zori Originals</a></p>`);
+    return;
+  }
+  document.title = `${game.title} — Zori Originals`;
+  const section = (title, body) => body ? `<section class="section"><h2>${title}</h2>${body}</section>` : "";
+  const paras = (v) => Array.isArray(v) ? v.map((s) => `<p>${esc(s)}</p>`).join("")
+    : (v ? `<p>${esc(v)}</p>` : "");
+  root.innerHTML = `
+    <a class="back-link" href="originals.html">← Zori Originals</a>
+    <article class="original-hero">
+      <img src="${esc(game.banner)}" alt="${esc(game.title)} artwork" width="1600" height="700" data-fallback>
+      <div class="original-body">
+        <div class="game-card-meta">
+          <span class="badge badge-coming-soon">${esc(STATUS_LABELS[game.status] || game.status)}</span>
+          ${game.genre ? `<span class="badge badge-category">${esc(game.genre)}</span>` : ""}
+          ${(game.platforms || []).map((p) => `<span class="badge badge-category">${esc(p)}</span>`).join("")}
+        </div>
+        <h1>${esc(game.title)}</h1>
+        ${game.titleMm ? `<p class="game-card-title-mm">${esc(game.titleMm)}</p>` : ""}
+        <p>${esc(game.description)}</p>
+        <div class="featured-actions">${favButton(game)}</div>
+      </div>
+    </article>
+    ${section("Overview", paras(game.overview || game.description))}
+    ${section("Story", paras(game.story))}
+    ${section("Characters", game.characters.length ?
+      `<div class="game-grid">${game.characters.map((ch) => `<article class="game-card"><div class="game-card-body">
+        <h3>${esc(ch.name || "")}</h3><p>${esc(ch.description || "")}</p></div></article>`).join("")}</div>` : "")}
+    ${section("Gameplay Features", game.features.length ?
+      `<ul>${game.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : "")}
+    ${section("Screenshots", game.screenshots.length ?
+      `<div class="gallery">${game.screenshots.map((s) =>
+        `<img src="${esc(s)}" alt="${esc(game.title)} screenshot" loading="lazy" data-fallback>`).join("")}</div>` : "")}
+    ${section("Trailer", game.trailer ?
+      `<p><a class="btn" href="${esc(game.trailer)}" target="_blank" rel="noopener noreferrer">Watch Trailer ↗</a></p>` : "")}
+    ${section("Development Updates", game.updates.length ?
+      game.updates.map((u) => `<article><h3>${esc(u.title || "")}</h3>
+        ${u.date ? `<p><small>${esc(u.date)}</small></p>` : ""}<p>${esc(u.body || "")}</p></article>`).join("") : "")}
+    ${section("Release Information", paras(game.releaseInfo))}
+    ${section("Download / Play", game.downloadLinks.length ?
+      `<p>${game.downloadLinks.map((d) =>
+        `<a class="btn" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.label || "Download")} ↗</a>`).join(" ")}</p>` : "")}`;
+  initDelegation(null);
+}
+
+/* ---------- Feedback ---------- */
+async function initFeedback() {
+  if (!await loadOrError(null, initFeedback)) return;
+  const form = $("feedback-form");
+  const select = $("fb-game");
+  data.games.forEach((g) => {
+    const opt = document.createElement("option");
+    opt.value = g.id; opt.textContent = g.title; select.appendChild(opt);
+  });
+  const msg = $("fb-message"), counter = $("fb-counter"), status = $("fb-status");
+  const updateCounter = () => { counter.textContent = `${msg.value.length} / 2000`; };
+  msg.addEventListener("input", updateCounter); updateCounter();
+  const cfg = (data.settings && data.settings.feedback) || {};
+  const configured = cfg.googleFormUrl || cfg.email || cfg.endpoint;
+  if (!configured) {
+    status.innerHTML = `<p class="form-note" role="note">Feedback submission is currently
+      unavailable — no destination is configured yet. Your message will not be sent or saved.
+      Please check back soon. 🙏</p>`;
+  }
+  let submitting = false;
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (submitting) return;
+    const type = $("fb-type").value;
+    const message = msg.value.trim();
+    const email = $("fb-email").value.trim();
+    const errors = [];
+    if (!type) errors.push("Please choose a feedback type.");
+    if (message.length < 5) errors.push("Please write a message (at least 5 characters).");
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push("That email address looks invalid.");
+    if (errors.length) {
+      status.innerHTML = `<p class="form-error" role="alert">${errors.map(esc).join("<br>")}</p>`;
+      return;
+    }
+    if (!configured) {
+      status.innerHTML = `<p class="form-error" role="alert">Feedback submission is currently
+        unavailable, so your message was not sent. Please copy it and try again later.</p>`;
+      return;
+    }
+    const payload = { name: $("fb-name").value.trim(), email, type,
+      game: select.value || null, message };
+    submitting = true;
+    const btn = $("fb-submit"); btn.disabled = true; btn.textContent = "Sending…";
+    try {
+      if (cfg.endpoint) {
+        const res = await fetch(cfg.endpoint, { method: "POST",
+          headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+        if (!res.ok) throw new Error(String(res.status));
+        status.innerHTML = `<p class="form-ok" role="status">Thank you! Your feedback was sent. 💜</p>`;
+        form.reset(); updateCounter();
+      } else if (cfg.googleFormUrl) {
+        window.open(cfg.googleFormUrl, "_blank", "noopener,noreferrer");
+        status.innerHTML = `<p class="form-ok" role="status">Opened the feedback form in a new tab.</p>`;
+      } else {
+        const subject = encodeURIComponent(`[${type}] Zori Games feedback`);
+        const body = encodeURIComponent(`${message}\n\nGame: ${payload.game || "-"}\nName: ${payload.name || "-"}`);
+        location.href = `mailto:${cfg.email}?subject=${subject}&body=${body}`;
+        status.innerHTML = `<p class="form-ok" role="status">Opened your email app to send the feedback.</p>`;
+      }
+    } catch {
+      status.innerHTML = `<p class="form-error" role="alert">Sending failed. Please try again later.</p>`;
+    } finally {
+      submitting = false; btn.disabled = false; btn.textContent = "Submit Feedback";
+    }
+  });
+  initDelegation(null);
+}
+
+/* ---------- Favorites / Recent ---------- */
 async function initList() {
   const grid = $("list-games");
   grid.innerHTML = loadingBox();
-  try { data = await loadSiteData(); }
-  catch { grid.className = ""; errorState(grid, initList); return; }
-  applySettings(data.settings);
-
+  if (!await loadOrError(grid, initList)) return;
   const render = () => {
     let games; let empty;
     if (page === "favorites") {
       games = byIds(getFavorites());
       empty = stateBox("assets/images/empty-favorites.svg", "No favorites yet",
         "Tap the heart on any game to save it here. အကြိုက်ဆုံး ဂိမ်းတွေ ဒီမှာသိမ်းထားနိုင်ပါတယ်။",
-        `<p><a class="btn" href="index.html">Browse Games</a></p>`);
+        `<p><a class="btn" href="mini-games.html">Browse Mini Games</a></p>`);
     } else {
       const entries = getRecent().filter((e) => byId(e.id));
       games = entries.map((e) => byId(e.id));
       empty = stateBox("assets/images/empty-history.svg", "Nothing played yet",
         "Games you play will appear here so you can jump back in.",
-        `<p><a class="btn" href="index.html">Browse Games</a></p>`);
+        `<p><a class="btn" href="mini-games.html">Browse Mini Games</a></p>`);
       const last = entries[0];
       const note = $("recent-note");
       if (note && last && last.playedAt) note.textContent = `Last played: ${formatDate(last.playedAt)}`;
@@ -649,7 +916,6 @@ async function initList() {
   };
   render();
   initDelegation(page === "favorites" ? render : null);
-
   const clearBtn = $("clear-history");
   if (clearBtn) {
     clearBtn.addEventListener("click", () => {
@@ -666,14 +932,17 @@ async function initList() {
   }
 }
 
-/* ---------- Static pages (about / privacy) ---------- */
 async function initStatic() {
-  try { data = await loadSiteData(); applySettings(data.settings); } catch { /* shell defaults stay */ }
+  await loadOrError(null, initStatic);
   initDelegation(null);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   if (page === "home") initHome();
+  else if (page === "mini") initMini();
+  else if (page === "originals") initOriginals();
+  else if (page === "original") initOriginalDetail();
+  else if (page === "feedback") initFeedback();
   else if (page === "favorites" || page === "recent") initList();
   else initStatic();
 });
