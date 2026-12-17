@@ -213,3 +213,5 @@ Updated the studio introduction and animation description. Verified the personal
   Soon card there. Back links larger pill buttons on every page.
 - Removed pending items per Boss: night-landscape fold, C&H Step 3
   Myanmar, Mango poses — do not re-offer.
+
+- 2026-12-17: Fix nested play page in game iframe (Home now navigates top window) and rank card horizontal scrollbar.
