@@ -1,17 +1,24 @@
 # Deployment
 
-Static site — deploy the repository root as-is.
+Static site — deploy the repository root as-is. No build command.
 
 GitHub Pages:
-1. Push `main` to GitHub.
-2. Repo Settings → Pages → Deploy from branch `main`, folder `/ (root)`.
-3. Site serves under `/zori-games-web/`; relative paths make this work.
+1. Push `main` (Boss authorization required).
+2. Settings -> Pages -> Deploy from branch `main`, folder `/ (root)`.
+3. Serves under `/zori-games-web/`; relative paths make this work.
 
-Cloudflare Pages / cPanel: upload or connect the repo root; no build
-command, output directory is the root.
+Cloudflare Pages / cPanel: connect/upload repo root, output = root.
 
-When a game build is ready:
-- Unity Play: set `gameUrl` to the Unity Play link, keep
-  `launchMode: "external"`, set status `testing` → `published`.
-- Self-hosted WebGL: verify compression (Brotli/Gzip) response headers
-  on the host before switching launch mode to `self-hosted`.
+Connect Unity Play: set `gameUrl` to the Unity Play link, keep
+`launchMode: "external"`, status `testing` -> `published`, set the
+real `releaseDate`. It opens in a new tab; embedding is not assumed.
+
+Self-hosted WebGL: put build in `games/<id>/`, set
+`launchMode: "self-hosted"`, `gameUrl: "games/<id>/index.html"`.
+Verify Brotli/Gzip Content-Encoding + MIME headers on the host, and
+do not commit large builds unless deployment requires it.
+
+SEO note: OG image is a relative SVG; some crawlers need absolute
+PNG/JPG. When the production domain is known, add canonical URLs and
+an absolute 1200x630 share image; per-game static pages would be
+needed for unique social previews (dynamic meta is not crawled).

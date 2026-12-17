@@ -1,48 +1,51 @@
 # Zori Games
 
-A lightweight, responsive mini game portal by **Zori Studio** (owner: Win Win Chit).
-Browse and play original browser mini games — no download, no sign-up.
+A lightweight, responsive mini game portal by **Zori Studio**
+(owner: Win Win Chit). Discover and play original browser mini games —
+no download, no sign-up. Small Games. Big Fun.
 
 ## Tech
 
-- HTML5 + CSS3 + vanilla JavaScript + JSON catalog
-- Browser LocalStorage for favorites, recently played, and preferences
+- HTML5 + CSS3 + vanilla JavaScript (ES modules) + JSON + LocalStorage
 - No backend, no frameworks, no build step — static hosting ready
-  (GitHub Pages, Cloudflare Pages, or any static host)
+  (GitHub Pages subdirectory-safe, Cloudflare Pages, cPanel)
 
 ## Run locally
-
-Serve the folder with any static server (fetch of `data/games.json`
-does not work from `file://` in most browsers):
 
 ```bash
 python -m http.server 8000
 # open http://localhost:8000
 ```
 
-## Add a game
+## Add a game (no HTML/JS edits)
 
-1. Add a thumbnail under `assets/thumbnails/`.
-2. Add an entry to `data/games.json`.
-3. Set `status` and `gameUrl` when the build is playable.
+1. Add a 600×600 thumbnail to `assets/thumbnails/` and a 1600×700
+   banner to `assets/banners/`.
+2. Add one entry to `data/games.json` (see Mango Catcher for the schema:
+   tags, category id, orientation, aspectRatio, status, launchMode,
+   gameUrl, releaseDate, controls, instructions).
+3. Set `status`/`gameUrl` when playable. Unity Play links use
+   `"launchMode": "external"` (new tab). Self-hosted WebGL builds go in
+   `games/<id>/` with `"launchMode": "self-hosted"` — see
+   `games/README.md` and `.agent_docs/game-integration.md`.
 
-Game statuses: `coming-soon`, `testing`, `published`, `maintenance`.
-Launch modes: `external` (opens in a new tab), `embedded` / `self-hosted`
-(iframe in the 9:16 player stage). Do not assume Unity Play allows iframe
-embedding — use `external` for Unity Play links.
+Categories live in `data/categories.json`; site name, tagline, social
+links and feature flags in `data/settings.json`.
 
 ## Structure
 
 ```
-index.html          Home: featured / new / all / favorites / recent
-play.html           Game details + player (play.html?game=<id>)
-404.html            Not-found page
-css/                variables, base, components, home, play, responsive
-js/                 storage, games, search, favorites, app, player
-data/games.json     Game catalog (single source of truth)
-assets/             branding, icons, images, thumbnails
-.agent_docs/        Agent documentation — read before changing code
+index.html / play.html / favorites.html / recent.html
+about.html / privacy.html / 404.html
+css/    variables, base, layout, components, home, play, responsive
+js/     app, player, games, components, storage, search,
+        favorites, history, share, utils
+data/   games.json, categories.json, settings.json
+assets/ branding, icons, images, thumbnails, banners, fonts
+games/  future self-hosted WebGL builds (README inside)
+.agent_docs/  agent documentation — read before changing code
 ```
 
-All paths are relative so the site works under a GitHub Pages
-repository subdirectory (e.g. `/zori-games-web/`).
+Favorites/recently-played are stored on the visitor's device
+(`zori.games.favorites.v1`, `zori.games.recent.v1`). No accounts,
+no fake ratings or player counts.

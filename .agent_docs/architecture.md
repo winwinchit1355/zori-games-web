@@ -1,18 +1,19 @@
 # Architecture
 
-- `data/games.json` is the single source of truth for the catalog.
-  Adding a game = thumbnail + JSON entry + playable URL. No code change.
-- `js/storage.js` — LocalStorage wrapper (`zori.games.*` keys) with
-  in-memory fallback when storage is disabled/unavailable.
-- `js/games.js` — catalog fetch, entry validation (id pattern, status and
-  launch-mode enums, safe URLs), card rendering, loading/empty/error boxes.
-- `js/search.js` — pure search + category filter logic (testable).
-- `js/favorites.js` — favorite toggle via event delegation + toast.
-- `js/app.js` — home page sections: featured, new, all/search results,
-  favorites, recently played.
-- `js/player.js` — `play.html?game=<id>`: details, 9:16 stage, launch
-  handling, fullscreen, share, how-to-play.
-- CSS split: variables / base / components / home / play / responsive.
-- All asset and page paths are relative for GitHub Pages subdirectories.
-- Launch modes: `external` opens a new tab (Unity Play safe);
-  `embedded`/`self-hosted` render an iframe in the stage.
+- ES modules, no build step. `js/app.js` = home/favorites/recent/
+  static pages (body[data-page]); `js/player.js` = player page.
+- `js/games.js` loads games/categories/settings JSON, validates and
+  normalizes catalog entries (dedupe, enums, safe URLs, fallbacks).
+- `js/components.js` shared shell helpers: cards, badges, state boxes,
+  toast, favorite delegation, image fallback, offline banner,
+  settings application (names/socials/feature flags).
+- `js/storage.js` LocalStorage + in-memory fallback + v0.1 key
+  migration; `js/favorites.js` / `js/history.js` own their v1 keys;
+  `js/search.js` pure filtering; `js/share.js` share fallbacks;
+  `js/utils.js` escaping/URL/date helpers.
+- CSS: variables / base / layout (header, nav, footer, bottom nav) /
+  components / home / play / responsive (grid 2/3/4/5/6 columns).
+- All paths relative: GitHub Pages subdirectory safe. Fonts: Google
+  Fonts (Fredoka/Nunito Sans/Noto Sans Myanmar) with system fallbacks.
+- Launch modes: external new tab; embedded origin-validated iframe;
+  self-hosted iframe under games/<id>/ (documented, no build yet).

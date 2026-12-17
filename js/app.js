@@ -1,129 +1,201 @@
-/* Zori Games — home page: catalog sections, search, category filter. */
-(function () {
-  "use strict";
+/* Zori Games — home, favorites and recently-played pages (body[data-page]). */
+import { $, esc, daysSince, formatDate } from "./utils.js";
+import { loadSiteData, availability } from "./games.js";
+import { filterGames } from "./search.js";
+import { getFavorites } from "./favorites.js";
+import { getRecent, clearRecent } from "./history.js";
+import { getPreference, setPreference } from "./storage.js";
+import { renderGrid, stateBox, loadingBox, favButton, badgesHtml, initDelegation, applySettings, toast } from "./components.js";
 
-  var catalog = [];
-  var state = { query: "", category: "All" };
+const page = document.body.dataset.page;
+let data = { games: [], categories: [], settings: null };
+const byId = (id) => data.games.find((g) => g.id === id);
+const byIds = (ids) => ids.map(byId).filter(Boolean);
 
-  function el(id) { return document.getElementById(id); }
+function errorState(container, retry) {
+  container.innerHTML = stateBox("assets/images/game-unavailable.svg", "Could not load games",
+    "Please check your connection and try again.",
+    `<p><button type="button" class="btn" id="retry-btn">Retry</button></p>`);
+  const btn = $("retry-btn");
+  if (btn) btn.addEventListener("click", retry);
+}
 
-  function byIds(ids) {
-    return ids.map(function (id) {
-      return catalog.filter(function (g) { return g.id === id; })[0];
-    }).filter(Boolean);
+/* ---------- Home ---------- */
+const state = { query: "", category: "all" };
+
+function renderFeatured() {
+  const section = $("featured-section");
+  const game = data.games.find((g) => g.featured);
+  if (!game) { section.hidden = true; return; }
+  section.hidden = false;
+  const avail = availability(game);
+  const href = `play.html?game=${encodeURIComponent(game.id)}`;
+  $("featured").innerHTML = `<article class="featured-card">
+    <div class="featured-media"><img src="${esc(game.banner)}" alt="${esc(game.title)} banner"
+      width="1600" height="700" fetchpriority="high" decoding="async" data-fallback></div>
+    <div class="featured-body">
+      <div class="game-card-meta">${badgesHtml(game)}</div>
+      <h3>${esc(game.title)}</h3>
+      ${game.titleMm ? `<p class="game-card-title-mm">${esc(game.titleMm)}</p>` : ""}
+      <p class="desc">${esc(game.description)}</p>
+      <div class="featured-actions">
+        <a class="btn${avail.playable ? "" : " btn-ghost"}" href="${href}">${avail.playable ? "▶ Play Now" : esc(avail.label)}</a>
+        ${favButton(game)}
+      </div>
+    </div></article>`;
+}
+
+function renderChips() {
+  const wrap = $("category-chips");
+  if (!wrap) return;
+  const used = new Set(data.games.map((g) => g.category));
+  const cats = [{ id: "all", label: "All Games" },
+    ...data.categories.filter((c) => used.has(c.id))];
+  wrap.innerHTML = cats.map((c) =>
+    `<button type="button" class="chip" data-category="${esc(c.id)}"
+      aria-pressed="${c.id === state.category}">${esc(c.label)}</button>`).join("");
+}
+
+function syncUrl() {
+  const params = new URLSearchParams();
+  if (state.query) params.set("q", state.query);
+  if (state.category !== "all") params.set("category", state.category);
+  const qs = params.toString();
+  history.replaceState(null, "", qs ? `index.html?${qs}` : "index.html");
+}
+
+function renderAll() {
+  const filtered = filterGames(data.games, state.query, state.category);
+  const filtering = state.query.trim() !== "" || state.category !== "all";
+  $("all-heading").textContent = filtering ? "Search Results" : "All Games";
+  const grid = $("all-games");
+  if (!filtered.length) {
+    grid.className = "";
+    grid.innerHTML = filtering
+      ? stateBox("assets/images/no-results.svg", "No games found", "Try a different search or category. ရှာမတွေ့ပါ။")
+      : stateBox("assets/images/game-unavailable.svg", "No games yet", "New games are on the way. Check back soon!");
+    return;
   }
+  grid.className = "game-grid";
+  renderGrid(grid, filtered);
+}
 
-  function renderFeatured() {
-    var wrap = el("featured");
-    var game = catalog.filter(function (g) { return g.featured; })[0];
-    if (!game) { el("featured-section").hidden = true; return; }
-    var fav = window.ZoriStorage.isFavorite(game.id);
-    var playable = window.ZoriGames.isPlayable(game);
-    wrap.innerHTML =
-      '<article class="featured-card">' +
-        '<img src="' + window.ZoriGames.escapeHtml(game.thumbnail || "") + '" alt="' +
-          window.ZoriGames.escapeHtml(game.title) + ' artwork">' +
-        '<div class="featured-body">' +
-          '<span class="badge">★ Featured</span>' +
-          "<h3>" + window.ZoriGames.escapeHtml(game.title) + "</h3>" +
-          (game.titleMm ? '<p class="game-card-title-mm">' + window.ZoriGames.escapeHtml(game.titleMm) + "</p>" : "") +
-          '<p class="desc">' + window.ZoriGames.escapeHtml(game.description || "") + "</p>" +
-          '<div class="game-card-actions" style="align-self:stretch">' +
-            '<a class="btn" href="play.html?game=' + encodeURIComponent(game.id) + '">' +
-              (playable ? "▶ Play Now" : "View Game") + "</a>" +
-            '<button type="button" class="fav-btn' + (fav ? " is-fav" : "") + '" data-fav="' +
-              window.ZoriGames.escapeHtml(game.id) + '" aria-pressed="' + (fav ? "true" : "false") +
-              '" aria-label="Toggle favorite">♥</button>' +
-          "</div>" +
-        "</div>" +
-      "</article>";
+function renderNew() {
+  const fresh = data.games
+    .filter((g) => daysSince(g.releaseDate) <= 30)
+    .sort((a, b) => Date.parse(b.releaseDate) - Date.parse(a.releaseDate));
+  const section = $("new-section");
+  if (fresh.length < 2) { section.hidden = true; return; }
+  section.hidden = false;
+  renderGrid($("new-games"), fresh);
+}
+
+function renderRecentPreview() {
+  const section = $("recent-section");
+  const games = byIds(getRecent().map((e) => e.id)).slice(0, 5);
+  if (!games.length || data.settings.features.recentlyPlayed === false) { section.hidden = true; return; }
+  section.hidden = false;
+  renderGrid($("recent-games"), games);
+}
+
+async function initHome() {
+  const params = new URLSearchParams(location.search);
+  state.query = params.get("q") || "";
+  state.category = params.get("category") || getPreference("category", "all") || "all";
+  const input = $("search-input");
+  input.value = state.query;
+  const clearBtn = $("search-clear");
+  const syncClear = () => { clearBtn.hidden = !input.value; };
+  syncClear();
+  input.addEventListener("input", () => { state.query = input.value; syncClear(); syncUrl(); renderAll(); });
+  clearBtn.addEventListener("click", () => {
+    input.value = ""; state.query = ""; syncClear(); syncUrl(); renderAll(); input.focus();
+  });
+  if (params.get("focus") === "search") input.focus();
+  $("category-chips").addEventListener("click", (e) => {
+    const chip = e.target.closest("[data-category]");
+    if (!chip) return;
+    state.category = chip.getAttribute("data-category");
+    setPreference("category", state.category);
+    renderChips(); syncUrl(); renderAll();
+  });
+  $("all-games").innerHTML = loadingBox();
+  $("featured").innerHTML = loadingBox();
+  try {
+    data = await loadSiteData();
+  } catch {
+    $("featured-section").hidden = true;
+    $("all-games").className = "";
+    errorState($("all-games"), initHome);
+    return;
   }
+  applySettings(data.settings);
+  if (data.settings.features.search === false) $("search-wrap").hidden = true;
+  if (data.settings.features.categories === false) $("category-chips").hidden = true;
+  const validCats = ["all", ...data.categories.map((c) => c.id)];
+  if (!validCats.includes(state.category)) state.category = "all";
+  renderChips(); renderFeatured(); renderNew(); renderAll(); renderRecentPreview();
+  initDelegation(() => renderRecentPreview());
+}
 
-  function renderSection(sectionId, gridId, games, emptyTitle, emptyMessage) {
-    var section = el(sectionId);
-    var grid = el(gridId);
-    if (!games.length) {
-      if (emptyTitle) {
-        section.hidden = false;
-        grid.className = "";
-        grid.innerHTML = window.ZoriGames.stateBox("🎮", emptyTitle, emptyMessage);
-      } else {
-        section.hidden = true;
-      }
-      return;
+/* ---------- Favorites / Recent list pages ---------- */
+async function initList() {
+  const grid = $("list-games");
+  grid.innerHTML = loadingBox();
+  try { data = await loadSiteData(); }
+  catch { grid.className = ""; errorState(grid, initList); return; }
+  applySettings(data.settings);
+
+  const render = () => {
+    let games; let empty;
+    if (page === "favorites") {
+      games = byIds(getFavorites());
+      empty = stateBox("assets/images/empty-favorites.svg", "No favorites yet",
+        "Tap the heart on any game to save it here. အကြိုက်ဆုံး ဂိမ်းတွေ ဒီမှာသိမ်းထားနိုင်ပါတယ်။",
+        `<p><a class="btn" href="index.html">Browse Games</a></p>`);
+    } else {
+      const entries = getRecent().filter((e) => byId(e.id));
+      games = entries.map((e) => byId(e.id));
+      empty = stateBox("assets/images/empty-history.svg", "Nothing played yet",
+        "Games you play will appear here so you can jump back in.",
+        `<p><a class="btn" href="index.html">Browse Games</a></p>`);
+      const last = entries[0];
+      const note = $("recent-note");
+      if (note && last && last.playedAt) note.textContent = `Last played: ${formatDate(last.playedAt)}`;
+      const clearBtn = $("clear-history");
+      if (clearBtn) clearBtn.hidden = games.length === 0;
     }
-    section.hidden = false;
+    if (!games.length) { grid.className = ""; grid.innerHTML = empty; return; }
     grid.className = "game-grid";
-    window.ZoriGames.renderGrid(grid, games);
-  }
+    renderGrid(grid, games);
+  };
+  render();
+  initDelegation(page === "favorites" ? render : null);
 
-  function renderAll() {
-    var filtered = window.ZoriSearch.filterGames(catalog, state.query, state.category);
-    var filtering = state.query.trim() !== "" || state.category !== "All";
-    renderSection("all-section", "all-games", filtered,
-      filtering ? "No games found" : "No games yet",
-      filtering ? "Try a different search or category." : "New games are on the way. Check back soon!");
-    el("all-heading").textContent = filtering ? "Search Results" : "All Games";
-  }
-
-  function renderPersonal() {
-    renderSection("favorites-section", "favorite-games",
-      byIds(window.ZoriStorage.getFavorites()));
-    renderSection("recent-section", "recent-games",
-      byIds(window.ZoriStorage.getRecentlyPlayed()));
-  }
-
-  function renderCategories() {
-    var wrap = el("category-chips");
-    wrap.innerHTML = window.ZoriSearch.categoriesOf(catalog).map(function (cat) {
-      return '<button type="button" class="chip" data-category="' +
-        window.ZoriGames.escapeHtml(cat) + '" aria-pressed="' +
-        (cat === state.category ? "true" : "false") + '">' +
-        window.ZoriGames.escapeHtml(cat) + "</button>";
-    }).join("");
-  }
-
-  function init() {
-    el("all-games").innerHTML = window.ZoriGames.loadingBox();
-    el("featured").innerHTML = window.ZoriGames.loadingBox();
-
-    var savedCategory = window.ZoriStorage.getPreference("category", "All");
-    if (typeof savedCategory === "string") state.category = savedCategory;
-
-    el("search-input").addEventListener("input", function (event) {
-      state.query = event.target.value;
-      renderAll();
+  const clearBtn = $("clear-history");
+  if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+      const dialog = $("confirm-dialog");
+      if (dialog && typeof dialog.showModal === "function") dialog.showModal();
+      else if (window.confirm("Clear your recently played history?")) { clearRecent(); render(); toast("History cleared"); }
     });
-
-    el("category-chips").addEventListener("click", function (event) {
-      var chip = event.target.closest("[data-category]");
-      if (!chip) return;
-      state.category = chip.getAttribute("data-category");
-      window.ZoriStorage.setPreference("category", state.category);
-      renderCategories();
-      renderAll();
+    const yes = $("confirm-yes");
+    if (yes) yes.addEventListener("click", () => {
+      clearRecent(); $("confirm-dialog").close(); render(); toast("History cleared");
     });
-
-    window.ZoriFavorites.init(renderPersonal);
-
-    window.ZoriGames.loadCatalog().then(function (games) {
-      catalog = games;
-      if (window.ZoriSearch.categoriesOf(catalog).indexOf(state.category) === -1) {
-        state.category = "All";
-      }
-      renderCategories();
-      renderFeatured();
-      renderSection("new-section", "new-games",
-        catalog.filter(function (g) { return g.isNew; }));
-      renderAll();
-      renderPersonal();
-    }).catch(function () {
-      el("featured-section").hidden = true;
-      el("all-games").className = "";
-      el("all-games").innerHTML = window.ZoriGames.stateBox("😢", "Could not load games",
-        "Please check your connection and refresh the page.");
-    });
+    const no = $("confirm-no");
+    if (no) no.addEventListener("click", () => $("confirm-dialog").close());
   }
+}
 
-  document.addEventListener("DOMContentLoaded", init);
-})();
+/* ---------- Static pages (about / privacy) ---------- */
+async function initStatic() {
+  try { data = await loadSiteData(); applySettings(data.settings); } catch { /* shell defaults stay */ }
+  initDelegation(null);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (page === "home") initHome();
+  else if (page === "favorites" || page === "recent") initList();
+  else initStatic();
+});

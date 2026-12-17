@@ -6,3 +6,17 @@
   games.json with Mango Catcher coming-soon, original SVG branding and
   thumbnail, README, AGENTS.md, agent docs. Static checks passed;
   browser verification pending.
+- 2026-12-17: Portal upgrade v0.2.0 per Boss spec — purple palette,
+  Fredoka/Nunito/Noto Sans Myanmar, ES modules (components/history/
+  share/utils added), categories+settings JSON, favorites/recent/
+  about/privacy pages, bottom mobile nav, featured banner, upgraded
+  games.json schema, player availability/embedded-origin/postMessage
+  layer, share fallbacks, SEO/OG/robots, original SVG banner/empty/
+  loading assets, game-integration + asset-prompts docs. Committed
+  locally; NOT pushed (awaiting Boss authorization).
+  Tests run: 10/10 JS modules syntax-parsed (vm.SourceTextModule),
+  3/3 JSON parse, logic checks (MM/EN search, category filter,
+  validation, unsafe-URL nulling, thumbnail fallback) OK, curl sweep
+  of 41 paths all HTTP 200, no absolute paths/fake stats/frameworks,
+  initial home weight 61 KB excl. Google Fonts. Browser viewport/
+  device tests NOT run (no browser tool in this environment).

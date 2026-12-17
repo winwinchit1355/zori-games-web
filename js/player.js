@@ -1,138 +1,199 @@
-/* Zori Games — game details / player page (play.html?game=<id>). */
-(function () {
-  "use strict";
+/* Zori Games — game details / player page (play.html?game=<id>).
+   The game never auto-loads: it starts only after an explicit Play tap.
+   Optional Unity postMessage integration is validated in handleGameMessage;
+   see .agent_docs/game-integration.md for the contract. */
+import { $, esc } from "./utils.js";
+import { loadSiteData, availability } from "./games.js";
+import { recordPlayed } from "./history.js";
+import { shareGame } from "./share.js";
+import { stateBox, loadingBox, favButton, badgesHtml, renderGrid, initDelegation, applySettings, toast } from "./components.js";
 
-  function el(id) { return document.getElementById(id); }
-  var esc = function (v) { return window.ZoriGames.escapeHtml(v); };
+const GAME_EVENTS = ["GAME_READY", "GAME_STARTED", "GAME_PAUSED", "GAME_RESUMED",
+  "GAME_OVER", "SCORE_UPDATED", "HIGH_SCORE_UPDATED", "GAME_EXITED"];
+let currentGame = null;
+let gameFrame = null;
 
-  function showError(title, message) {
-    el("play-root").innerHTML =
-      window.ZoriGames.stateBox("😢", title, message) +
-      '<p style="text-align:center"><a class="back-link" href="index.html">← Back to games</a></p>';
+function showError(title, message) {
+  $("play-root").innerHTML =
+    stateBox("assets/images/game-unavailable.svg", title, message) +
+    `<p style="text-align:center"><a class="back-link" href="index.html">← Back to games</a></p>`;
+}
+
+/* Origin allow-list for embedded games: same origin, plus any origins the
+   catalog entry explicitly lists in allowedOrigins. */
+function embedAllowed(game) {
+  try {
+    const url = new URL(game.gameUrl, window.location.href);
+    if (url.origin === window.location.origin) return true;
+    const allowed = Array.isArray(game.allowedOrigins) ? game.allowedOrigins : [];
+    return allowed.includes(url.origin);
+  } catch { return false; }
+}
+
+function handleGameMessage(event) {
+  if (!currentGame || !gameFrame) return;
+  if (event.source !== gameFrame.contentWindow) return;
+  let expectedOrigin;
+  try { expectedOrigin = new URL(currentGame.gameUrl, window.location.href).origin; }
+  catch { return; }
+  if (event.origin !== expectedOrigin) return;
+  const msg = event.data;
+  if (!msg || typeof msg !== "object") return;
+  if (msg.gameId !== currentGame.id) return;
+  if (!GAME_EVENTS.includes(msg.type)) return;
+  if (msg.score !== undefined && (typeof msg.score !== "number" || !Number.isFinite(msg.score) || msg.score < 0)) return;
+  // Optional integration point: the site stays fully functional without messages.
+  document.dispatchEvent(new CustomEvent("zori:game-event", { detail: { type: msg.type, score: msg.score } }));
+  if (msg.type === "GAME_OVER" && typeof msg.score === "number") toast(`Game over — score ${Math.floor(msg.score)}`);
+}
+
+function launchExternal(game, stage) {
+  const win = window.open(game.gameUrl, "_blank", "noopener,noreferrer");
+  if (!win) {
+    // Popup blocked: offer an explicit link instead of failing silently.
+    stage.querySelector(".stage-overlay").innerHTML =
+      `<p>Your browser blocked the new tab.</p>
+       <a class="btn btn-mango" href="${esc(game.gameUrl)}" target="_blank" rel="noopener noreferrer">Open Game ↗</a>`;
+    toast("Popup blocked — tap Open Game");
+    return;
+  }
+  toast("Game opened in a new tab 🎮");
+}
+
+function launchEmbedded(game, stage) {
+  if (!embedAllowed(game)) {
+    stage.querySelector(".stage-overlay").innerHTML =
+      `<p>This game cannot be embedded here.</p>
+       <a class="btn btn-mango" href="${esc(game.gameUrl)}" target="_blank" rel="noopener noreferrer">Open Game ↗</a>`;
+    return;
+  }
+  stage.innerHTML = `<div class="stage-loading" id="stage-loading">
+      <div class="spinner" aria-hidden="true"></div><p>Loading game…</p></div>
+    <iframe id="game-frame" title="${esc(game.title)}" src="${esc(game.gameUrl)}"
+      allow="fullscreen; autoplay; gamepad" allowfullscreen
+      sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-popups"
+      referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  gameFrame = $("game-frame");
+  const loading = $("stage-loading");
+  const timeout = setTimeout(() => {
+    if (loading) loading.innerHTML =
+      `<p>The game is taking a long time to load.</p>
+       <a class="btn" href="${esc(game.gameUrl)}" target="_blank" rel="noopener noreferrer">Open Game ↗</a>`;
+  }, 20000);
+  gameFrame.addEventListener("load", () => { clearTimeout(timeout); if (loading) loading.remove(); });
+  gameFrame.addEventListener("error", () => {
+    clearTimeout(timeout);
+    if (loading) loading.innerHTML =
+      `<p>The game could not be loaded.</p>
+       <a class="btn" href="${esc(game.gameUrl)}" target="_blank" rel="noopener noreferrer">Open Game ↗</a>`;
+  });
+}
+
+function launch(game, stage) {
+  recordPlayed(game.id); // history records launches, not page visits
+  if (game.launchMode === "external") launchExternal(game, stage);
+  else launchEmbedded(game, stage); // embedded + self-hosted
+}
+
+function render(game, catalog, settings) {
+  currentGame = game;
+  document.title = `${game.title} — Zori Games`;
+  const meta = document.querySelector('meta[name="description"]');
+  if (meta) meta.setAttribute("content", game.description || meta.getAttribute("content"));
+  const avail = availability(game);
+  const wide = game.orientation !== "portrait";
+  const [rw, rh] = game.aspectRatio.split(":").map(Number);
+
+  let overlay;
+  if (avail.playable) {
+    overlay = `<div class="stage-overlay">
+      <p>${game.launchMode === "external" ? "Opens in a new tab ↗" : "Ready to play?"}</p>
+      <button type="button" class="btn btn-mango" id="play-btn">▶ ${esc(avail.label)}</button></div>`;
+  } else {
+    const note = game.status === "maintenance"
+      ? "This game is temporarily unavailable. Please check back soon."
+      : game.status === "coming-soon"
+        ? "Coming soon — we are still growing the mangoes! 🥭"
+        : "This game is not available yet.";
+    overlay = `<div class="stage-overlay"><p>${esc(note)}</p>
+      <button type="button" class="btn" disabled>${esc(avail.label)}</button></div>`;
   }
 
-  function launch(game, stage) {
-    window.ZoriStorage.recordPlayed(game.id);
-    if (game.launchMode === "external") {
-      // External hosts (e.g. Unity Play) may not allow iframe embedding;
-      // open through this explicit user action instead.
-      window.open(game.gameUrl, "_blank", "noopener,noreferrer");
-      window.ZoriFavorites.toast("Game opened in a new tab 🎮");
-      return;
-    }
-    stage.innerHTML = '<iframe src="' + esc(game.gameUrl) + '" title="' + esc(game.title) +
-      '" allow="fullscreen; autoplay" allowfullscreen></iframe>';
+  const instructions = game.instructions.length
+    ? `<section><h2>How to Play</h2><ol>${game.instructions.map((s) => `<li>${esc(s)}</li>`).join("")}</ol></section>` : "";
+  const controls = (game.controls.desktop || game.controls.mobile)
+    ? `<section><h2>Controls</h2>
+       ${game.controls.desktop ? `<p><strong>Desktop:</strong> ${esc(game.controls.desktop)}</p>` : ""}
+       ${game.controls.mobile ? `<p><strong>Mobile:</strong> ${esc(game.controls.mobile)}</p>` : ""}</section>` : "";
+  const related = catalog.filter((g) => g.id !== game.id &&
+    (g.category === game.category || g.tags.some((t) => game.tags.includes(t)))).slice(0, 5);
+
+  $("play-root").innerHTML = `
+    <a class="back-link" href="index.html">← Back to games</a>
+    <div class="play-layout${wide ? " is-wide" : ""}">
+      <div class="stage-wrap">
+        <div class="stage" id="stage" style="aspect-ratio:${rw} / ${rh}">
+          <img class="preview" src="${esc(game.banner)}" alt="${esc(game.title)} preview"
+            width="1600" height="700" data-fallback>
+          ${overlay}
+        </div>
+        <div class="stage-actions">
+          <button type="button" class="btn btn-ghost" id="fullscreen-btn">⛶ Fullscreen</button>
+          ${favButton(game)}
+          ${settings.features.sharing === false ? "" :
+            `<button type="button" class="btn btn-ghost" id="share-btn">↗ Share</button>`}
+        </div>
+      </div>
+      <div class="play-info">
+        <h1>${esc(game.title)}</h1>
+        ${game.titleMm ? `<p class="title-mm">${esc(game.titleMm)}</p>` : ""}
+        <div class="meta-row">${badgesHtml(game)}
+          ${game.version ? `<span class="badge badge-category">v${esc(game.version)}</span>` : ""}
+          ${game.engine ? `<span class="badge badge-category">${esc(game.engine)}</span>` : ""}
+        </div>
+        <p>${esc(game.description)}</p>
+        ${game.descriptionMm ? `<p>${esc(game.descriptionMm)}</p>` : ""}
+        ${instructions}${controls}
+      </div>
+    </div>
+    ${related.length ? `<section class="related"><div class="section-head"><h2>Related Games</h2></div>
+      <div class="game-grid" id="related-games"></div></section>` : ""}`;
+
+  if (related.length) renderGrid($("related-games"), related);
+  const stage = $("stage");
+  const playBtn = $("play-btn");
+  if (playBtn) playBtn.addEventListener("click", () => launch(game, stage));
+  $("fullscreen-btn").addEventListener("click", async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else if (stage.requestFullscreen) await stage.requestFullscreen();
+      else toast("Fullscreen is not supported in this browser");
+    } catch { toast("Fullscreen is not available here"); }
+  });
+  const shareBtn = $("share-btn");
+  if (shareBtn) shareBtn.addEventListener("click", () => shareGame(game));
+}
+
+async function init() {
+  initDelegation(null);
+  window.addEventListener("message", handleGameMessage);
+  const id = new URLSearchParams(location.search).get("game");
+  if (!id || !/^[a-z0-9][a-z0-9-]*$/.test(id)) {
+    showError("Game not found", "This game link looks incomplete. Pick a game from the home page.");
+    return;
   }
-
-  function render(game) {
-    document.title = game.title + " — Zori Games";
-    var playable = window.ZoriGames.isPlayable(game);
-    var fav = window.ZoriStorage.isFavorite(game.id);
-
-    var overlay;
-    if (playable) {
-      overlay = '<div class="stage-overlay"><p>Ready to play?</p>' +
-        '<button type="button" class="btn" id="play-btn">▶ Play</button></div>';
-    } else if (game.status === "maintenance") {
-      overlay = '<div class="stage-overlay"><p>🛠 This game is under maintenance.</p>' +
-        '<button type="button" class="btn" disabled>Maintenance</button></div>';
-    } else {
-      overlay = '<div class="stage-overlay"><p>🥭 Coming soon — we are still growing the mangoes!</p>' +
-        '<button type="button" class="btn" disabled>Coming Soon</button></div>';
-    }
-
-    var howTo = Array.isArray(game.howToPlay) && game.howToPlay.length
-      ? "<section><h2>How to Play</h2><ol>" +
-        game.howToPlay.map(function (step) { return "<li>" + esc(step) + "</li>"; }).join("") +
-        "</ol></section>"
-      : "";
-    var controls = game.controls
-      ? "<section><h2>Controls</h2><p>" + esc(game.controls) + "</p></section>"
-      : "";
-
-    el("play-root").innerHTML =
-      '<div class="play-layout">' +
-        '<div class="stage-wrap">' +
-          '<div class="stage" id="stage">' +
-            '<img class="preview" src="' + esc(game.thumbnail || "") + '" alt="' + esc(game.title) + ' preview">' +
-            overlay +
-          "</div>" +
-          '<div class="stage-actions">' +
-            '<button type="button" class="btn btn-ghost" id="fullscreen-btn">⛶ Fullscreen</button>' +
-            '<button type="button" class="fav-btn' + (fav ? " is-fav" : "") + '" data-fav="' + esc(game.id) +
-              '" aria-pressed="' + (fav ? "true" : "false") + '" aria-label="Toggle favorite">♥</button>' +
-            '<button type="button" class="btn btn-ghost" id="share-btn">↗ Share</button>' +
-          "</div>" +
-        "</div>" +
-        '<div class="play-info">' +
-          "<h1>" + esc(game.title) + "</h1>" +
-          (game.titleMm ? '<p class="title-mm">' + esc(game.titleMm) + "</p>" : "") +
-          '<div class="meta-row">' +
-            '<span class="badge badge-category">' + esc(game.category || "Casual") + "</span>" +
-            window.ZoriGames.statusBadge(game) +
-            (game.version ? '<span class="badge badge-category">v' + esc(game.version) + "</span>" : "") +
-          "</div>" +
-          "<p>" + esc(game.description || "") + "</p>" +
-          (game.descriptionMm ? "<p>" + esc(game.descriptionMm) + "</p>" : "") +
-          howTo + controls +
-          '<a class="back-link" href="index.html">← Back to games</a>' +
-        "</div>" +
-      "</div>";
-
-    var stage = el("stage");
-    var playBtn = el("play-btn");
-    if (playBtn) {
-      playBtn.addEventListener("click", function () { launch(game, stage); });
-    }
-
-    el("fullscreen-btn").addEventListener("click", function () {
-      if (document.fullscreenElement) {
-        document.exitFullscreen();
-      } else if (stage.requestFullscreen) {
-        stage.requestFullscreen().catch(function () {
-          window.ZoriFavorites.toast("Fullscreen is not available here");
-        });
-      } else {
-        window.ZoriFavorites.toast("Fullscreen is not supported in this browser");
-      }
-    });
-
-    el("share-btn").addEventListener("click", function () {
-      var url = window.location.href;
-      var shareData = { title: game.title + " — Zori Games", text: game.description || "", url: url };
-      if (navigator.share) {
-        navigator.share(shareData).catch(function () { /* user cancelled */ });
-      } else if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(function () {
-          window.ZoriFavorites.toast("Link copied! Share it with friends 🎮");
-        }).catch(function () {
-          window.ZoriFavorites.toast("Copy this link: " + url);
-        });
-      } else {
-        window.ZoriFavorites.toast("Copy this link: " + url);
-      }
-    });
+  $("play-root").innerHTML = loadingBox("Loading game…");
+  try {
+    const { games, settings } = await loadSiteData();
+    applySettings(settings);
+    const game = games.find((g) => g.id === id);
+    if (!game) { showError("Game not found", "We could not find that game. It may have moved."); return; }
+    render(game, games, settings);
+  } catch {
+    $("play-root").innerHTML = stateBox("assets/images/game-unavailable.svg",
+      "Could not load the game", "Please check your connection and try again.",
+      `<p><button type="button" class="btn" onclick="location.reload()">Retry</button></p>`);
   }
+}
 
-  function init() {
-    window.ZoriFavorites.init(null);
-    var id = new URLSearchParams(window.location.search).get("game");
-    if (!id || !/^[a-z0-9][a-z0-9-]*$/.test(id)) {
-      showError("Game not found", "This game link looks incomplete. Pick a game from the home page.");
-      return;
-    }
-    el("play-root").innerHTML = window.ZoriGames.loadingBox("Loading game…");
-    window.ZoriGames.loadCatalog().then(function (games) {
-      var game = games.filter(function (g) { return g.id === id; })[0];
-      if (!game) {
-        showError("Game not found", "We could not find that game. It may have moved.");
-        return;
-      }
-      render(game);
-    }).catch(function () {
-      showError("Could not load the game", "Please check your connection and refresh the page.");
-    });
-  }
-
-  document.addEventListener("DOMContentLoaded", init);
-})();
+document.addEventListener("DOMContentLoaded", init);

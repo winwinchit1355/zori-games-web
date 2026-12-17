@@ -1,0 +1,9 @@
+[
+  { "id": "casual", "label": "Casual", "labelMm": "ပေါ့ပေါ့ပါးပါး" },
+  { "id": "arcade", "label": "Arcade", "labelMm": "အာကေး" },
+  { "id": "puzzle", "label": "Puzzle", "labelMm": "ပဟေဠိ" },
+  { "id": "adventure", "label": "Adventure", "labelMm": "စွန့်စားခန်း" },
+  { "id": "simulation", "label": "Simulation", "labelMm": "တုပဖန်တီး" },
+  { "id": "strategy", "label": "Strategy", "labelMm": "ဗျူဟာ" },
+  { "id": "sports", "label": "Sports", "labelMm": "အားကစား" }
+]

@@ -1,20 +1,5 @@
-@media (max-width: 760px) {
-  .featured-card { grid-template-columns: 1fr; }
-  .featured-card img { aspect-ratio: 16 / 9; }
-  .play-layout { grid-template-columns: 1fr; gap: 1.4rem; }
-  .stage { max-height: calc(100dvh - 150px); }
-  .toolbar { flex-direction: column; align-items: stretch; }
-  .search-box { max-width: none; }
-  .brand small { display: none; }
-}
-
-@media (max-width: 420px) {
-  .game-grid { grid-template-columns: 1fr; }
-  .main-nav a { padding: 0.4rem 0.65rem; }
-  .hero { padding-top: 1.8rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; animation-duration: 0.01ms !important; }
-  html { scroll-behavior: auto; }
-}
+@media (min-width:480px){.game-grid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:768px){.game-grid{grid-template-columns:repeat(4,1fr);gap:1.15rem}}
+@media (min-width:1024px){.game-grid{grid-template-columns:repeat(5,1fr)}}
+@media (min-width:1440px){.game-grid{grid-template-columns:repeat(6,1fr)}}
+@media (max-width:479px){.game-card-desc{display:none}.game-card-body{padding:.7rem}.brand small{display:none}.container{width:calc(100% - 1.4rem)}}

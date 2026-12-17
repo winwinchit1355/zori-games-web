@@ -26,3 +26,29 @@ and commit messages in English.
 14. Maintain WebGL and future mobile compatibility: relative paths only
     (GitHub Pages subdirectory safe), mobile-first responsive layout,
     no fake player counts, reviews, or ratings.
+
+## Project identity and stack (portal upgrade, 2026-12-17)
+
+- Zori Games portal by Zori Studio. HTML5 + CSS3 + vanilla JavaScript
+  (ES modules) + JSON + LocalStorage + SVG icons. No backend, no
+  frameworks, no npm build. Static hosting: GitHub Pages (subdirectory
+  safe, relative paths only), Cloudflare Pages, cPanel.
+- Design: purple #6C5CE7 / mango #FFBE0B / coral #FF6B81 / mint #39C6A3
+  on #F6F5FC; Fredoka headings, Nunito Sans body, Noto Sans Myanmar.
+- Data: `data/games.json` (catalog, single source of truth),
+  `data/categories.json`, `data/settings.json` (site/studio/tagline/
+  socials/feature flags). Adding a game = thumbnail + banner + one
+  games.json entry + playable URL. No HTML/JS edits.
+- Storage keys: `zori.games.favorites.v1`, `zori.games.recent.v1`
+  (max 20, `{id, playedAt}`), `zori.games.preferences.v1`. Old v0.1 keys
+  are migrated automatically in `js/storage.js`.
+- Reading order for agents: `.agent_docs/features.md`, then `state.md`,
+  then `decisions.md` before architecture changes; inspect source only
+  when needed. Update docs + `worklog.md` after every change.
+- Dev: `python -m http.server 8000` then open `http://localhost:8000`.
+  Tests: `node --check` equivalent for ES modules (see testing.md),
+  JSON parse, relative-path grep, local serve + curl. Report honestly;
+  never claim browser tests that were not run.
+- Unity integration is optional postMessage only; see
+  `.agent_docs/game-integration.md`. Never trust arbitrary messages.
+- No fake ratings/player counts/statistics. No push without Boss's word.

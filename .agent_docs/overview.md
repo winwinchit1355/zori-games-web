@@ -1,10 +1,11 @@
 # Overview
 
-Zori Games is the static mini game portal for Zori Studio (owner: Win Win Chit).
-Visitors browse original browser games, open a game page, and play in the
-browser. No accounts, no backend, no build step.
+Zori Games is the static mini game portal for Zori Studio (owner:
+Win Win Chit). Visitors discover original browser games, play without
+registration, save favorites, and return via recently played.
+Traffic: Facebook, TikTok, shared links, search; mobile-first.
 
 - Repository: `zori-games-web` (independent from all game repos)
-- Stack: HTML5, CSS3, vanilla JavaScript, JSON catalog, LocalStorage
-- Hosting targets: GitHub Pages, Cloudflare Pages, any static host
-- First game: Mango Catcher (သရက်သီးဖမ်းမယ်), status `coming-soon`
+- Stack: HTML5, CSS3, vanilla JS (ES modules), JSON, LocalStorage
+- Hosting: GitHub Pages, Cloudflare Pages, cPanel/static
+- First game: Mango Catcher (သရက်သီးဖမ်းမယ်), `coming-soon`

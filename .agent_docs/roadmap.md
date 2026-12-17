@@ -1,9 +1,13 @@
 # Roadmap
 
-- Publish to GitHub Pages / Cloudflare Pages.
-- Link Mango Catcher Unity Play build (status `testing`, then `published`).
-- Self-hosted WebGL embedding once compression/headers are verified.
-- More mini games in the catalog; final artwork replacing SVG placeholders.
-- Game detail extras: screenshots, version notes.
-- Future (document only): combined Zori Games mobile app, accounts,
-  online leaderboard, ads — none in the initial version.
+Next:
+- Boss review, push, deploy GitHub Pages / Cloudflare Pages.
+- Link Mango Catcher Unity Play build (testing -> published),
+  set real releaseDate then.
+- Final artwork replacing SVG placeholders (asset-prompts.md).
+- Self-hosted WebGL embedding once compression/headers verified.
+
+Future (document only, do not implement yet): dark mode, Myanmar/
+English language switching, PWA install, offline games, achievements,
+global leaderboards, user accounts, cloud save, multiplayer, ads,
+combined mobile app, automated Unity build deployment.

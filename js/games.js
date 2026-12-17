@@ -1,126 +1,92 @@
-/* Zori Games — catalog loading, validation and card rendering. */
-(function () {
-  "use strict";
+/* Zori Games — catalog/settings/categories loading + validation. */
+import { isSafeUrl, FALLBACK_IMG } from "./utils.js";
 
-  var STATUSES = ["coming-soon", "testing", "published", "maintenance"];
-  var LAUNCH_MODES = ["external", "embedded", "self-hosted"];
-  var STATUS_LABELS = {
-    "coming-soon": "Coming Soon",
-    "testing": "Testing",
-    "published": "Play Now",
-    "maintenance": "Maintenance"
+export const STATUSES = ["coming-soon", "testing", "published", "maintenance"];
+export const LAUNCH_MODES = ["external", "embedded", "self-hosted"];
+export const ORIENTATIONS = ["portrait", "landscape", "responsive"];
+export const ASPECT_RATIOS = ["9:16", "16:9", "4:3", "1:1"];
+export const STATUS_LABELS = {
+  "coming-soon": "Coming Soon", "testing": "Testing",
+  "published": "Play Now", "maintenance": "Maintenance"
+};
+export const DEFAULT_SETTINGS = {
+  siteName: "Zori Games", studioName: "Zori Studio", tagline: "Small Games. Big Fun.",
+  defaultLanguage: "en",
+  socialLinks: { facebook: null, tiktok: null, youtube: null },
+  features: { favorites: true, recentlyPlayed: true, search: true, categories: true, sharing: true, darkMode: false }
+};
+
+export function normalizeGame(game, categories) {
+  if (!game || typeof game.id !== "string" || !/^[a-z0-9][a-z0-9-]*$/.test(game.id)) return null;
+  if (typeof game.title !== "string" || !game.title) return null;
+  if (!STATUSES.includes(game.status) || !LAUNCH_MODES.includes(game.launchMode)) return null;
+  const category = typeof game.category === "string" && game.category ? game.category.toLowerCase() : "casual";
+  const cat = (categories || []).find((c) => c.id === category);
+  const controls = game.controls && typeof game.controls === "object"
+    ? { desktop: String(game.controls.desktop || ""), mobile: String(game.controls.mobile || "") }
+    : { desktop: typeof game.controls === "string" ? game.controls : "", mobile: "" };
+  return {
+    ...game,
+    category,
+    categoryLabel: cat ? cat.label : category.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()),
+    description: typeof game.description === "string" ? game.description : "",
+    tags: Array.isArray(game.tags) ? game.tags.filter((t) => typeof t === "string") : [],
+    thumbnail: isSafeUrl(game.thumbnail) ? game.thumbnail : FALLBACK_IMG,
+    banner: isSafeUrl(game.banner) ? game.banner : (isSafeUrl(game.thumbnail) ? game.thumbnail : FALLBACK_IMG),
+    orientation: ORIENTATIONS.includes(game.orientation) ? game.orientation : "portrait",
+    aspectRatio: ASPECT_RATIOS.includes(game.aspectRatio) ? game.aspectRatio : "9:16",
+    gameUrl: isSafeUrl(game.gameUrl) ? game.gameUrl : null,
+    releaseDate: game.releaseDate || null,
+    updatedAt: game.updatedAt || null,
+    instructions: Array.isArray(game.instructions) ? game.instructions
+      : (Array.isArray(game.howToPlay) ? game.howToPlay : []),
+    controls
   };
+}
 
-  function escapeHtml(value) {
-    return String(value == null ? "" : value)
-      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-  }
+export const isPlayable = (game) =>
+  (game.status === "published" || game.status === "testing") && !!game.gameUrl && isSafeUrl(game.gameUrl);
 
-  function isSafeUrl(url) {
-    if (typeof url !== "string" || !url) return false;
-    if (/^(javascript|data|vbscript):/i.test(url.trim())) return false;
-    // Relative paths (self-hosted builds) are allowed.
-    if (!/^[a-z][a-z0-9+.-]*:/i.test(url)) return true;
-    try {
-      var parsed = new URL(url);
-      return parsed.protocol === "https:" || parsed.protocol === "http:";
-    } catch (e) {
-      return false;
-    }
-  }
+export function availability(game) {
+  if (game.status === "maintenance") return { label: "Temporarily Unavailable", playable: false };
+  if (game.status === "coming-soon") return { label: "Coming Soon", playable: false };
+  if (!game.gameUrl) return { label: "Not available yet", playable: false };
+  return { label: game.status === "testing" ? "Play Test Version" : "Play Now", playable: true };
+}
 
-  function isValidGame(game) {
-    return !!game &&
-      typeof game.id === "string" && /^[a-z0-9][a-z0-9-]*$/.test(game.id) &&
-      typeof game.title === "string" && game.title.length > 0 &&
-      STATUSES.indexOf(game.status) !== -1 &&
-      LAUNCH_MODES.indexOf(game.launchMode) !== -1 &&
-      (game.gameUrl === null || game.gameUrl === undefined || isSafeUrl(game.gameUrl));
-  }
+async function fetchJson(path, fallback) {
+  try {
+    const res = await fetch(path, { cache: "no-cache" });
+    if (!res.ok) throw new Error(String(res.status));
+    return await res.json();
+  } catch { return fallback; }
+}
 
-  function isPlayable(game) {
-    return (game.status === "published" || game.status === "testing") &&
-      !!game.gameUrl && isSafeUrl(game.gameUrl);
-  }
-
-  function loadCatalog() {
-    return fetch("data/games.json", { cache: "no-cache" }).then(function (res) {
+export async function loadSiteData() {
+  const [settingsRaw, categoriesRaw, catalogRaw] = await Promise.all([
+    fetchJson("data/settings.json", null),
+    fetchJson("data/categories.json", []),
+    (async () => {
+      const res = await fetch("data/games.json", { cache: "no-cache" });
       if (!res.ok) throw new Error("Catalog request failed: " + res.status);
-      return res.json();
-    }).then(function (data) {
+      const data = await res.json();
       if (!Array.isArray(data)) throw new Error("Catalog is not a list");
-      return data.filter(isValidGame);
-    });
-  }
-
-  function statusBadge(game) {
-    if (game.status === "published") return "";
-    return '<span class="badge badge-' + escapeHtml(game.status) + '">' +
-      escapeHtml(STATUS_LABELS[game.status]) + "</span>";
-  }
-
-  function playButton(game) {
-    var href = "play.html?game=" + encodeURIComponent(game.id);
-    if (isPlayable(game)) {
-      return '<a class="btn" href="' + href + '">▶ Play</a>';
-    }
-    if (game.status === "maintenance") {
-      return '<a class="btn btn-ghost" href="' + href + '">Maintenance</a>';
-    }
-    return '<a class="btn btn-ghost" href="' + href + '">Coming Soon</a>';
-  }
-
-  function cardHtml(game) {
-    var fav = window.ZoriStorage && window.ZoriStorage.isFavorite(game.id);
-    return '' +
-      '<article class="game-card">' +
-        '<a href="play.html?game=' + encodeURIComponent(game.id) + '">' +
-          '<img class="game-card-thumb" src="' + escapeHtml(game.thumbnail || "") + '" alt="' +
-            escapeHtml(game.title) + ' artwork" loading="lazy">' +
-        "</a>" +
-        '<div class="game-card-body">' +
-          "<h3>" + escapeHtml(game.title) + "</h3>" +
-          (game.titleMm ? '<p class="game-card-title-mm">' + escapeHtml(game.titleMm) + "</p>" : "") +
-          '<p class="game-card-desc">' + escapeHtml(game.description || "") + "</p>" +
-          '<div class="game-card-meta">' +
-            '<span class="badge badge-category">' + escapeHtml(game.category || "Casual") + "</span>" +
-            statusBadge(game) +
-          "</div>" +
-          '<div class="game-card-actions">' + playButton(game) +
-            '<button type="button" class="fav-btn' + (fav ? " is-fav" : "") +
-              '" data-fav="' + escapeHtml(game.id) + '" aria-pressed="' + (fav ? "true" : "false") +
-              '" aria-label="Toggle favorite for ' + escapeHtml(game.title) + '">♥</button>' +
-          "</div>" +
-        "</div>" +
-      "</article>";
-  }
-
-  function renderGrid(container, games) {
-    container.innerHTML = games.map(cardHtml).join("");
-  }
-
-  function stateBox(emoji, title, message) {
-    return '<div class="state-box"><span class="state-emoji" aria-hidden="true">' + emoji +
-      "</span><h3>" + escapeHtml(title) + "</h3><p>" + escapeHtml(message) + "</p></div>";
-  }
-
-  function loadingBox(message) {
-    return '<div class="state-box"><div class="spinner" aria-hidden="true"></div><p>' +
-      escapeHtml(message || "Loading games…") + "</p></div>";
-  }
-
-  window.ZoriGames = {
-    loadCatalog: loadCatalog,
-    isValidGame: isValidGame,
-    isPlayable: isPlayable,
-    isSafeUrl: isSafeUrl,
-    escapeHtml: escapeHtml,
-    cardHtml: cardHtml,
-    renderGrid: renderGrid,
-    stateBox: stateBox,
-    loadingBox: loadingBox,
-    statusBadge: statusBadge,
-    STATUS_LABELS: STATUS_LABELS
+      return data;
+    })()
+  ]);
+  const settings = {
+    ...DEFAULT_SETTINGS, ...(settingsRaw || {}),
+    socialLinks: { ...DEFAULT_SETTINGS.socialLinks, ...((settingsRaw || {}).socialLinks || {}) },
+    features: { ...DEFAULT_SETTINGS.features, ...((settingsRaw || {}).features || {}) }
   };
-})();
+  const categories = (Array.isArray(categoriesRaw) ? categoriesRaw : [])
+    .filter((c) => c && typeof c.id === "string" && typeof c.label === "string");
+  const seen = new Set(); const games = [];
+  for (const raw of catalogRaw) {
+    const game = normalizeGame(raw, categories);
+    if (!game) { console.warn("Skipping invalid catalog entry", raw && raw.id); continue; }
+    if (seen.has(game.id)) { console.warn("Skipping duplicate game id", game.id); continue; }
+    seen.add(game.id); games.push(game);
+  }
+  return { settings, categories, games };
+}
