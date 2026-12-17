@@ -11,7 +11,7 @@
 .toolbar { margin: 0 0 1rem; }
 .catalog-controls { align-items: center; }
 .catalog-controls .chip-row { min-width: 0; padding-block: .25rem; }
-#mini-games.game-grid, .originals-list {
+#mini-games.game-grid, #list-games.game-grid, .originals-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.5rem;
@@ -57,7 +57,7 @@
 .mystery-box { width: clamp(6rem, 12vw, 9rem); }
 .coming-card h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0; letter-spacing: -.025em; }
 @media (max-width: 679px) {
-  #mini-games.game-grid, .originals-list { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  #mini-games.game-grid, #list-games.game-grid, .originals-list { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .coming-card { min-height: 10rem; gap: .2rem; }
   .mystery-box { width: 5rem; }
 }
