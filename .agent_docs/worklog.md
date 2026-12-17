@@ -190,3 +190,10 @@ needs a real game-over on the deployed site to verify end to end.
 
 ## About Zori Studio copy
 Updated the studio introduction and animation description. Verified the personal name no longer appears in about.html.
+
+
+## 2026-12-17 - About Us night valley chase banner + Vercel Neon local decision
+- Updated `about.html` and `css/components.css` to wrap `.about-sprite` inside `.about-stage` / `.about-scene` over `assets/images/about-night-stage.webp` (`1024x446`, borderless `var(--radius-card)`, content width matching `.prose`).
+- Replaced side-profile sprite sheet with `assets/images/about-chase-front.webp` (`1536x1024`, transparent WebP: Boss-supplied 4-frame alternating front-facing runner + generated 3/4 front-left ginger and tortie cats, hair pockets and edge fringe cleaned).
+- Tuned `about-approach` (`15s linear infinite` from far-right `36%,-28%` `scale(.28)` to `-145%,20%` `scale(1.22)` so tortie cat clears left edge) and `about-stride` (`.88s` runner, `.72s` ginger, `.76s` tortie). Visual check via Boss screenshots; not committed/pushed yet.
+- Boss confirmed PostgreSQL installation on Home PC and decided to connect local dev to Vercel Neon via `.env.local` (`ZORI_GAMES_DB_DATABASE_URL`). `npm install`, `.env.local` pull/setup, and `npm run db:test` remain pending.

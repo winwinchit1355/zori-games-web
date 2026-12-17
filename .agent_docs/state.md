@@ -46,3 +46,6 @@ The shared catalog.css grid supersedes the single-game split layout. Two columns
   zori.games.guest.v1, header chip). Score rank API api/scores.js
   added 2026-12-17 (top 30 per game, table auto-created, no UI,
   not DB-tested yet). Leaderboard UI: not yet.
+
+- About Us night valley chase banner updated locally 2026-12-17: `about.html` and `css/components.css` now render `assets/images/about-night-stage.webp` (`1024x446`, no border/shadow, content width) with `assets/images/about-chase-front.webp` (`1536x1024`, transparent runner + 2 cats) running a 15s curved far-to-near approach (`-145%` clean left exit). Not committed/pushed yet.
+- Local DB decision 2026-12-17: PostgreSQL 16/17 installed on Home PC, and Boss chose to connect local dev directly to Vercel Neon via `ZORI_GAMES_DB_DATABASE_URL` in `.env.local`. `npm install` and `npm run db:test` still pending.
