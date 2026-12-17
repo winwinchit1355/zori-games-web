@@ -88,3 +88,7 @@ deploy, no production DB connection, no leaderboard/auth/UI change.
 
 Used the supplied three-row artwork from Downloads, encoded as WebP. The runner leads the ginger and tortoiseshell cats with staggered CSS cycles. Checked local Edge frames at 1000, 375 and 320px, JS and JSON parsing, and git diff --check. No physical device test or deployment.
 >>>>>>> Stashed changes
+
+## 2026-12-17 - Rebuild the twilight footer
+
+Recreated the earlier design from its description because the other workspace patch was unavailable. Aligned the brand and four navigation groups, retained credits and links, and rebuilt both bundles. Checked Edge footer previews at 1050px and 360px with pause/play label checks, JS parsing, JSON and git diff --check. No deployment or physical device test.

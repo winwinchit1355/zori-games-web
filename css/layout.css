@@ -64,3 +64,18 @@ body.is-fullscreen .bottom-nav,body.is-fullscreen .site-header{display:none}
  .footer-grid{grid-template-columns:1fr 1fr}
  .footer-brand{grid-column:1/-1}
 }
+
+/* Twilight arcade footer */
+.site-footer{background:#20163f;border:0;padding-top:0;color:#ddd7fa}
+.footer-scene{position:relative;height:168px;margin-bottom:2rem;overflow:hidden}
+.footer-scene canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+.footer-scene button{position:absolute;right:1rem;top:1rem;width:40px;height:40px;border:1px solid #ac97de;border-radius:12px;background:#241647dc;color:#fff;font:bold 16px system-ui;cursor:pointer}
+.footer-scene button:hover{background:#5b42a1}
+.site-footer .footer-grid{align-items:start}
+.site-footer .footer-grid nav{align-items:flex-start;justify-content:flex-start}
+.footer-grid h3,.footer-brand strong{color:#ffda75;font-size:1.08rem;line-height:1.4}
+.footer-brand strong{display:block;font-family:var(--font-heading);margin-bottom:.75rem}
+.site-footer nav a{color:#e7e1ff}
+.site-footer nav a:hover,.site-footer nav a:focus-visible{color:#ffda75;text-decoration:underline}
+.footer-brand .social-links{justify-content:flex-start;flex-wrap:wrap}
+.site-footer .footer-credit{width:min(var(--max-width),100% - 2rem);margin:1.8rem auto 0;padding-top:1.2rem;border-top:1px solid #483767;font-size:.86rem;color:#c4bce5}
