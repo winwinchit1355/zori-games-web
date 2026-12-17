@@ -1,7 +1,7 @@
 /* Zori Games — home showcase, Mini Games catalog, Zori Originals,
    original detail, feedback, favorites/recent and static pages. */
 import { $, esc, formatDate } from "./utils.js";
-import { loadSiteData, availability, gameHref, STATUS_LABELS } from "./games.js";
+import { loadSiteData, availability, gameHref, STATUS_LABELS, isVisible } from "./games.js";
 import { filterGames } from "./search.js";
 import { getFavorites } from "./favorites.js";
 import { getRecent, clearRecent } from "./history.js";
@@ -11,9 +11,9 @@ import { cardHtml, renderGrid, stateBox, loadingBox, favButton, badgesHtml,
 const page = document.body.dataset.page;
 let data = { games: [], categories: [], settings: null };
 const byId = (id) => data.games.find((g) => g.id === id);
-const byIds = (ids) => ids.map(byId).filter(Boolean);
-const miniGames = () => data.games.filter((g) => g.collection === "mini");
-const originalGames = () => data.games.filter((g) => g.collection === "original");
+const byIds = (ids) => ids.map(byId).filter((g) => g && isVisible(g));
+const miniGames = () => data.games.filter((g) => g.collection === "mini" && isVisible(g));
+const originalGames = () => data.games.filter((g) => g.collection === "original" && isVisible(g));
 
 function errorState(container, retry) {
   container.innerHTML = stateBox("assets/images/game-unavailable.svg", "Could not load games",
@@ -58,7 +58,7 @@ async function initHome() {
   }
   $("featured").innerHTML = loadingBox();
   if (!await loadOrError($("featured"), initHome)) return;
-  const featured = data.games.find((g) => g.featured) || null;
+  const featured = data.games.find((g) => g.featured && isVisible(g)) || null;
   if (featured) $("featured").innerHTML = featuredCard(featured);
   else $("featured-section").hidden = true;
 
@@ -68,20 +68,20 @@ async function initHome() {
     renderGrid($("continue-games"), recent);
   }
   const released = data.games
-    .filter((g) => g.releaseDate && !Number.isNaN(Date.parse(g.releaseDate)) &&
+    .filter((g) => isVisible(g) && g.releaseDate && !Number.isNaN(Date.parse(g.releaseDate)) &&
       ["published", "released", "early-access"].includes(g.status) && g !== featured)
     .sort((a, b) => Date.parse(b.releaseDate) - Date.parse(a.releaseDate)).slice(0, 6);
   if (released.length) {
     $("new-section").hidden = false;
     renderGrid($("new-games"), released);
   }
-  const upcoming = data.games.filter((g) =>
+  const upcoming = data.games.filter((g) => isVisible(g) &&
     ["coming-soon", "in-development"].includes(g.status) && g !== featured && !g.spotlight);
   if (upcoming.length) {
     $("coming-section").hidden = false;
     renderGrid($("coming-games"), upcoming);
   }
-  const spot = data.games.find((g) => g.spotlight && g.collection === "original") ||
+  const spot = data.games.find((g) => g.spotlight && g.collection === "original" && isVisible(g)) ||
     originalGames()[0] || null;
   if (spot) {
     $("spotlight-section").hidden = false;
@@ -196,7 +196,7 @@ async function initOriginals() {
   if (!await loadOrError(wrap, initOriginals)) return;
   const list = originalGames();
   wrap.innerHTML = list.length ? list.map(originalCard).join("") + comingSoonCard()
-    : stateBox("assets/images/game-unavailable.svg", "No originals yet", "New Zori Originals are on the way.");
+    : stateBox("assets/images/game-unavailable.svg", "No originals yet", "New Zori Originals are on the way.") + comingSoonCard();
   initDelegation(null);
 }
 
@@ -259,7 +259,7 @@ async function initFeedback() {
   if (!await loadOrError(null, initFeedback)) return;
   const form = $("feedback-form");
   const select = $("fb-game");
-  data.games.forEach((g) => {
+  data.games.filter(isVisible).forEach((g) => {
     const opt = document.createElement("option");
     opt.value = g.id; opt.textContent = g.title; select.appendChild(opt);
   });

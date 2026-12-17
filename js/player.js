@@ -3,7 +3,7 @@
    Optional Unity postMessage integration is validated in handleGameMessage;
    see .agent_docs/game-integration.md for the contract. */
 import { $, esc } from "./utils.js";
-import { loadSiteData, availability, gameHref } from "./games.js";
+import { loadSiteData, availability, gameHref, isVisible } from "./games.js";
 import { recordPlayed } from "./history.js";
 import { shareGame } from "./share.js";
 import { stateBox, loadingBox, favButton, badgesHtml, renderGrid, initDelegation, applySettings, toast, initShell } from "./components.js";
@@ -125,7 +125,7 @@ function render(game, catalog, settings) {
     ? `<section><h2>Controls</h2>
        ${game.controls.desktop ? `<p><strong>Desktop:</strong> ${esc(game.controls.desktop)}</p>` : ""}
        ${game.controls.mobile ? `<p><strong>Mobile:</strong> ${esc(game.controls.mobile)}</p>` : ""}</section>` : "";
-  const related = catalog.filter((g) => g.id !== game.id &&
+  const related = catalog.filter((g) => g.id !== game.id && isVisible(g) &&
     (g.category === game.category || g.tags.some((t) => game.tags.includes(t)))).slice(0, 5);
 
   $("play-root").innerHTML = `

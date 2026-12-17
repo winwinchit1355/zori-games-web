@@ -351,6 +351,7 @@ function normalizeGame(game, categories) {
     ...game,
     collection,
     spotlight: game.spotlight === true,
+    hidden: game.hidden === true,
     screenshots: Array.isArray(game.screenshots) ? game.screenshots.filter((x) => isSafeUrl(x)) : [],
     characters: Array.isArray(game.characters) ? game.characters : [],
     features: Array.isArray(game.features) ? game.features : [],
@@ -373,6 +374,10 @@ function normalizeGame(game, categories) {
     controls
   };
 }
+
+/* Hidden games stay in the catalog (data/detail/assets kept) but are
+   filtered out of every listing, search and showcase display. */
+const isVisible = (game) => game.hidden !== true;
 
 const isPlayable = (game) =>
   (["published", "testing", "early-access", "released"].includes(game.status)) && !!game.gameUrl && isSafeUrl(game.gameUrl);
@@ -458,6 +463,7 @@ const FALLBACK_GAMES = [
     "engine": "Unity",
     "platforms": [],
     "spotlight": true,
+    "hidden": true,
     "genre": "Farming / Life Simulation",
     "trailer": null,
     "screenshots": [],
@@ -725,7 +731,7 @@ function initShell(data) {
     const q = input.value.trim();
     activeIdx = -1;
     if (!q) { results.innerHTML = `<p class="search-hint">Search Mini Games and Zori Originals… ဂိမ်းရှာမယ်</p>`; return; }
-    const hits = (data ? data.games : []).filter((g) => matchesQuery(g, q));
+    const hits = (data ? data.games : []).filter((g) => isVisible(g) && matchesQuery(g, q));
     if (!hits.length) {
       results.innerHTML = `<p class="search-hint">No games found for “${esc(q)}”. ရှာမတွေ့ပါ။</p>`; return;
     }
@@ -1001,7 +1007,7 @@ function render(game, catalog, settings) {
     ? `<section><h2>Controls</h2>
        ${game.controls.desktop ? `<p><strong>Desktop:</strong> ${esc(game.controls.desktop)}</p>` : ""}
        ${game.controls.mobile ? `<p><strong>Mobile:</strong> ${esc(game.controls.mobile)}</p>` : ""}</section>` : "";
-  const related = catalog.filter((g) => g.id !== game.id &&
+  const related = catalog.filter((g) => g.id !== game.id && isVisible(g) &&
     (g.category === game.category || g.tags.some((t) => game.tags.includes(t)))).slice(0, 5);
 
   $("play-root").innerHTML = `

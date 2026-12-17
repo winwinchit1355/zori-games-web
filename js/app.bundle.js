@@ -351,6 +351,7 @@ function normalizeGame(game, categories) {
     ...game,
     collection,
     spotlight: game.spotlight === true,
+    hidden: game.hidden === true,
     screenshots: Array.isArray(game.screenshots) ? game.screenshots.filter((x) => isSafeUrl(x)) : [],
     characters: Array.isArray(game.characters) ? game.characters : [],
     features: Array.isArray(game.features) ? game.features : [],
@@ -373,6 +374,10 @@ function normalizeGame(game, categories) {
     controls
   };
 }
+
+/* Hidden games stay in the catalog (data/detail/assets kept) but are
+   filtered out of every listing, search and showcase display. */
+const isVisible = (game) => game.hidden !== true;
 
 const isPlayable = (game) =>
   (["published", "testing", "early-access", "released"].includes(game.status)) && !!game.gameUrl && isSafeUrl(game.gameUrl);
@@ -458,6 +463,7 @@ const FALLBACK_GAMES = [
     "engine": "Unity",
     "platforms": [],
     "spotlight": true,
+    "hidden": true,
     "genre": "Farming / Life Simulation",
     "trailer": null,
     "screenshots": [],
@@ -725,7 +731,7 @@ function initShell(data) {
     const q = input.value.trim();
     activeIdx = -1;
     if (!q) { results.innerHTML = `<p class="search-hint">Search Mini Games and Zori Originals… ဂိမ်းရှာမယ်</p>`; return; }
-    const hits = (data ? data.games : []).filter((g) => matchesQuery(g, q));
+    const hits = (data ? data.games : []).filter((g) => isVisible(g) && matchesQuery(g, q));
     if (!hits.length) {
       results.innerHTML = `<p class="search-hint">No games found for “${esc(q)}”. ရှာမတွေ့ပါ။</p>`; return;
     }
@@ -885,9 +891,9 @@ function initFooterScene() {
 const page = document.body.dataset.page;
 let data = { games: [], categories: [], settings: null };
 const byId = (id) => data.games.find((g) => g.id === id);
-const byIds = (ids) => ids.map(byId).filter(Boolean);
-const miniGames = () => data.games.filter((g) => g.collection === "mini");
-const originalGames = () => data.games.filter((g) => g.collection === "original");
+const byIds = (ids) => ids.map(byId).filter((g) => g && isVisible(g));
+const miniGames = () => data.games.filter((g) => g.collection === "mini" && isVisible(g));
+const originalGames = () => data.games.filter((g) => g.collection === "original" && isVisible(g));
 
 function errorState(container, retry) {
   container.innerHTML = stateBox("assets/images/game-unavailable.svg", "Could not load games",
@@ -932,7 +938,7 @@ async function initHome() {
   }
   $("featured").innerHTML = loadingBox();
   if (!await loadOrError($("featured"), initHome)) return;
-  const featured = data.games.find((g) => g.featured) || null;
+  const featured = data.games.find((g) => g.featured && isVisible(g)) || null;
   if (featured) $("featured").innerHTML = featuredCard(featured);
   else $("featured-section").hidden = true;
 
@@ -942,20 +948,20 @@ async function initHome() {
     renderGrid($("continue-games"), recent);
   }
   const released = data.games
-    .filter((g) => g.releaseDate && !Number.isNaN(Date.parse(g.releaseDate)) &&
+    .filter((g) => isVisible(g) && g.releaseDate && !Number.isNaN(Date.parse(g.releaseDate)) &&
       ["published", "released", "early-access"].includes(g.status) && g !== featured)
     .sort((a, b) => Date.parse(b.releaseDate) - Date.parse(a.releaseDate)).slice(0, 6);
   if (released.length) {
     $("new-section").hidden = false;
     renderGrid($("new-games"), released);
   }
-  const upcoming = data.games.filter((g) =>
+  const upcoming = data.games.filter((g) => isVisible(g) &&
     ["coming-soon", "in-development"].includes(g.status) && g !== featured && !g.spotlight);
   if (upcoming.length) {
     $("coming-section").hidden = false;
     renderGrid($("coming-games"), upcoming);
   }
-  const spot = data.games.find((g) => g.spotlight && g.collection === "original") ||
+  const spot = data.games.find((g) => g.spotlight && g.collection === "original" && isVisible(g)) ||
     originalGames()[0] || null;
   if (spot) {
     $("spotlight-section").hidden = false;
@@ -1070,7 +1076,7 @@ async function initOriginals() {
   if (!await loadOrError(wrap, initOriginals)) return;
   const list = originalGames();
   wrap.innerHTML = list.length ? list.map(originalCard).join("") + comingSoonCard()
-    : stateBox("assets/images/game-unavailable.svg", "No originals yet", "New Zori Originals are on the way.");
+    : stateBox("assets/images/game-unavailable.svg", "No originals yet", "New Zori Originals are on the way.") + comingSoonCard();
   initDelegation(null);
 }
 
@@ -1133,7 +1139,7 @@ async function initFeedback() {
   if (!await loadOrError(null, initFeedback)) return;
   const form = $("feedback-form");
   const select = $("fb-game");
-  data.games.forEach((g) => {
+  data.games.filter(isVisible).forEach((g) => {
     const opt = document.createElement("option");
     opt.value = g.id; opt.textContent = g.title; select.appendChild(opt);
   });

@@ -69,6 +69,7 @@
     "engine": "Unity",
     "platforms": [],
     "spotlight": true,
+    "hidden": true,
     "genre": "Farming / Life Simulation",
     "trailer": null,
     "screenshots": [],

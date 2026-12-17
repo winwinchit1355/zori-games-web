@@ -84,3 +84,9 @@ First visit creates a guest {name, seed} in LocalStorage
 zori.games.guest.v1. Avatar is an inline SVG generated
 deterministically from the seed (no image files); avatar + name chip
 shows in the header on all pages (name hidden on small screens).
+
+## Hidden games (2026-12-17)
+A catalog entry with "hidden": true stays in data (detail page and
+assets kept) but is filtered from home, Mini Games, Originals,
+search, favorites/recent, feedback dropdown and related games.
+Thaton Valley is currently hidden this way.

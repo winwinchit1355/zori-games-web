@@ -38,6 +38,7 @@ export function normalizeGame(game, categories) {
     ...game,
     collection,
     spotlight: game.spotlight === true,
+    hidden: game.hidden === true,
     screenshots: Array.isArray(game.screenshots) ? game.screenshots.filter((x) => isSafeUrl(x)) : [],
     characters: Array.isArray(game.characters) ? game.characters : [],
     features: Array.isArray(game.features) ? game.features : [],
@@ -60,6 +61,10 @@ export function normalizeGame(game, categories) {
     controls
   };
 }
+
+/* Hidden games stay in the catalog (data/detail/assets kept) but are
+   filtered out of every listing, search and showcase display. */
+export const isVisible = (game) => game.hidden !== true;
 
 export const isPlayable = (game) =>
   (["published", "testing", "early-access", "released"].includes(game.status)) && !!game.gameUrl && isSafeUrl(game.gameUrl);
@@ -145,6 +150,7 @@ export const FALLBACK_GAMES = [
     "engine": "Unity",
     "platforms": [],
     "spotlight": true,
+    "hidden": true,
     "genre": "Farming / Life Simulation",
     "trailer": null,
     "screenshots": [],

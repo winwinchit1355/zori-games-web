@@ -125,3 +125,19 @@ Tests: node --check both bundles OK; ES module parse OK; stubbed
 DOM/LocalStorage harness OK (first-visit create, persistence,
 deterministic SVG, 200/200 distinct avatars and names, corrupt
 value replaced). Browser/device visual check not run. Not pushed.
+
+## 2026-12-17 - Hide Thaton Valley (function 2 of 4)
+
+Added "hidden": true to thaton-valley in data/games.json (fallback
+synced, bundles rebuilt). normalizeGame keeps a hidden flag and
+isVisible() filters hidden games from: home featured/continue/new/
+coming-soon/spotlight, Mini Games, Zori Originals list, global
+search, favorites/recent lists, feedback game dropdown, and player
+related games. Catalog data, original.html detail code and assets
+are kept (direct detail URL still resolves, unlisted). About page
+mentions and originals.html meta reworded to not name it; Originals
+page now shows the empty state + Coming Soon card. To unhide:
+remove "hidden": true and re-sync/rebuild (restore About/meta text
+if wanted). Tests: node --check bundles OK, module parse OK, JSON
+OK, normalize/isVisible harness OK (mango visible, thaton hidden),
+no Thaton mention left in HTML. Browser check not run. Not pushed.

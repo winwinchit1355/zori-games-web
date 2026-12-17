@@ -1,7 +1,7 @@
 /* Zori Games — shared UI: shell (header/footer/bottom nav), cards, states, toast. */
 import { esc, FALLBACK_IMG, daysSince } from "./utils.js";
 import { isFavorite, toggleFavorite, onFavoritesChange, getFavorites } from "./favorites.js";
-import { availability, STATUS_LABELS, gameHref } from "./games.js";
+import { availability, STATUS_LABELS, gameHref, isVisible } from "./games.js";
 import { matchesQuery } from "./search.js";
 import { isSafeUrl } from "./utils.js";
 
@@ -158,7 +158,7 @@ export function initShell(data) {
     const q = input.value.trim();
     activeIdx = -1;
     if (!q) { results.innerHTML = `<p class="search-hint">Search Mini Games and Zori Originals… ဂိမ်းရှာမယ်</p>`; return; }
-    const hits = (data ? data.games : []).filter((g) => matchesQuery(g, q));
+    const hits = (data ? data.games : []).filter((g) => isVisible(g) && matchesQuery(g, q));
     if (!hits.length) {
       results.innerHTML = `<p class="search-hint">No games found for “${esc(q)}”. ရှာမတွေ့ပါ။</p>`; return;
     }
