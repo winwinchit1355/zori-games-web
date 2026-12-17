@@ -54,6 +54,62 @@ export function availability(game) {
   return { label: game.status === "testing" ? "Play Test Version" : "Play Now", playable: true };
 }
 
+
+/* Embedded fallback so the portal also works opened as file:// (fetch blocked). */
+export const FALLBACK_GAMES = [
+  {
+    "id": "mango-catcher",
+    "title": "Mango Catcher",
+    "titleMm": "သရက်သီးဖမ်းမယ်",
+    "description": "Catch falling mangoes, avoid rotten fruit and beat your best score.",
+    "descriptionMm": "ကျလာတဲ့ သရက်သီးတွေကို ခြင်းနဲ့ဖမ်းပါ။ ပုပ်နေတဲ့အသီးကိုတော့ ရှောင်ပါ။",
+    "category": "casual",
+    "tags": [
+      "mango",
+      "catch",
+      "fruit",
+      "arcade",
+      "myanmar",
+      "သရက်သီး"
+    ],
+    "thumbnail": "assets/thumbnails/mango-catcher.png",
+    "banner": "assets/banners/mango-catcher.png",
+    "orientation": "portrait",
+    "aspectRatio": "9:16",
+    "featured": true,
+    "status": "coming-soon",
+    "launchMode": "external",
+    "gameUrl": null,
+    "version": "0.1.0",
+    "releaseDate": null,
+    "updatedAt": null,
+    "engine": "Unity",
+    "platforms": [
+      "web"
+    ],
+    "controls": {
+      "desktop": "Use A/D, arrow keys or mouse drag.",
+      "mobile": "Drag your finger left and right."
+    },
+    "instructions": [
+      "Catch ripe and green mangoes.",
+      "Avoid rotten mangoes.",
+      "Collect golden mangoes for bonus points.",
+      "Collect hearts to restore lives.",
+      "Collect clocks to slow falling items."
+    ]
+  }
+];
+export const FALLBACK_CATEGORIES = [
+  { "id": "casual", "label": "Casual", "labelMm": "ပေါ့ပေါ့ပါးပါး" },
+  { "id": "arcade", "label": "Arcade", "labelMm": "အာကေး" },
+  { "id": "puzzle", "label": "Puzzle", "labelMm": "ပဟေဠိ" },
+  { "id": "adventure", "label": "Adventure", "labelMm": "စွန့်စားခန်း" },
+  { "id": "simulation", "label": "Simulation", "labelMm": "တုပဖန်တီး" },
+  { "id": "strategy", "label": "Strategy", "labelMm": "ဗျူဟာ" },
+  { "id": "sports", "label": "Sports", "labelMm": "အားကစား" }
+];
+
 async function fetchJson(path, fallback) {
   try {
     const res = await fetch(path, { cache: "no-cache" });
@@ -65,14 +121,8 @@ async function fetchJson(path, fallback) {
 export async function loadSiteData() {
   const [settingsRaw, categoriesRaw, catalogRaw] = await Promise.all([
     fetchJson("data/settings.json", null),
-    fetchJson("data/categories.json", []),
-    (async () => {
-      const res = await fetch("data/games.json", { cache: "no-cache" });
-      if (!res.ok) throw new Error("Catalog request failed: " + res.status);
-      const data = await res.json();
-      if (!Array.isArray(data)) throw new Error("Catalog is not a list");
-      return data;
-    })()
+    fetchJson("data/categories.json", FALLBACK_CATEGORIES),
+    fetchJson("data/games.json", FALLBACK_GAMES)
   ]);
   const settings = {
     ...DEFAULT_SETTINGS, ...(settingsRaw || {}),

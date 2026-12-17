@@ -34,3 +34,5 @@
 - Saved full pose source: assets/branding/zori-two-finger-pose.png ("Zori two finger pose": upper body, head tilt, wink, peace sign).
 
 - Removed duplicate lower search box (header search only, Boss feedback). Mango Catcher thumbnail/banner now use character basket sprite.
+
+- Embedded catalog fallback: Featured/All Games were empty when opened via file:// (fetch blocked). Now falls back to embedded Mango Catcher data.
