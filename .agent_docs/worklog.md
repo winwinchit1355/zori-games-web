@@ -32,3 +32,5 @@
 - Brand icon: upper-body Zori, head tilt, wink, peace sign (Boss design choice, replaces laptop variant).
 
 - Saved full pose source: assets/branding/zori-two-finger-pose.png ("Zori two finger pose": upper body, head tilt, wink, peace sign).
+
+- Removed duplicate lower search box (header search only, Boss feedback). Mango Catcher thumbnail/banner now use character basket sprite.

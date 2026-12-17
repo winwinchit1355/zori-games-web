@@ -6,9 +6,16 @@
     "description": "Catch falling mangoes, avoid rotten fruit and beat your best score.",
     "descriptionMm": "ကျလာတဲ့ သရက်သီးတွေကို ခြင်းနဲ့ဖမ်းပါ။ ပုပ်နေတဲ့အသီးကိုတော့ ရှောင်ပါ။",
     "category": "casual",
-    "tags": ["mango", "catch", "fruit", "arcade", "myanmar", "သရက်သီး"],
-    "thumbnail": "assets/thumbnails/mango-catcher.svg",
-    "banner": "assets/banners/mango-catcher.svg",
+    "tags": [
+      "mango",
+      "catch",
+      "fruit",
+      "arcade",
+      "myanmar",
+      "သရက်သီး"
+    ],
+    "thumbnail": "assets/thumbnails/mango-catcher.png",
+    "banner": "assets/banners/mango-catcher.png",
     "orientation": "portrait",
     "aspectRatio": "9:16",
     "featured": true,
@@ -19,7 +26,9 @@
     "releaseDate": null,
     "updatedAt": null,
     "engine": "Unity",
-    "platforms": ["web"],
+    "platforms": [
+      "web"
+    ],
     "controls": {
       "desktop": "Use A/D, arrow keys or mouse drag.",
       "mobile": "Drag your finger left and right."

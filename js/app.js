@@ -102,15 +102,9 @@ async function initHome() {
   const params = new URLSearchParams(location.search);
   state.query = params.get("q") || "";
   state.category = params.get("category") || getPreference("category", "all") || "all";
-  const input = $("search-input");
+  const input = $("header-search-input");
   input.value = state.query;
-  const clearBtn = $("search-clear");
-  const syncClear = () => { clearBtn.hidden = !input.value; };
-  syncClear();
-  input.addEventListener("input", () => { state.query = input.value; syncClear(); syncUrl(); renderAll(); });
-  clearBtn.addEventListener("click", () => {
-    input.value = ""; state.query = ""; syncClear(); syncUrl(); renderAll(); input.focus();
-  });
+  input.addEventListener("input", () => { state.query = input.value; syncUrl(); renderAll(); });
   if (params.get("focus") === "search") input.focus();
   $("category-chips").addEventListener("click", (e) => {
     const chip = e.target.closest("[data-category]");
@@ -130,7 +124,6 @@ async function initHome() {
     return;
   }
   applySettings(data.settings);
-  if (data.settings.features.search === false) $("search-wrap").hidden = true;
   if (data.settings.features.categories === false) $("category-chips").hidden = true;
   const validCats = ["all", ...data.categories.map((c) => c.id)];
   if (!validCats.includes(state.category)) state.category = "all";
