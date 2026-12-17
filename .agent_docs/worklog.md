@@ -72,6 +72,7 @@ Added the shared mystery-box Coming Soon card, aligned both catalog actions and 
 
 Replaced the in-page mascot with a chibi portrait and two cats. Tightened static page headers below 361px to avoid clipped controls. Verified XML, Edge desktop and 320/375px frame previews, and all eight animation instances in an isolated SVG timing test. No real-device test or deployment.
 
+<<<<<<< Updated upstream
 ## 2026-12-17 - Local PostgreSQL dev setup (repo-side)
 
 Added package.json (pg driver, dev/db:test scripts), api/_db.js pool
@@ -82,3 +83,8 @@ install steps. Home PC unreachable via Tailscale relay, so Windows
 PostgreSQL installation NOT done/verified from Zori; Boss-side steps
 documented. Tests: node --check on api/scripts OK. No commit/push/
 deploy, no production DB connection, no leaderboard/auth/UI change.
+=======
+## 2026-12-17 - About Us running animation
+
+Used the supplied three-row artwork from Downloads, encoded as WebP. The runner leads the ginger and tortoiseshell cats with staggered CSS cycles. Checked local Edge frames at 1000, 375 and 320px, JS and JSON parsing, and git diff --check. No physical device test or deployment.
+>>>>>>> Stashed changes

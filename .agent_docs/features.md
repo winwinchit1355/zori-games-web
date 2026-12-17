@@ -65,4 +65,4 @@ Both catalog pages end with a non-interactive Coming Soon card. Mini Games exclu
 
 ## About Us portrait
 
-The responsive studio-trio.svg illustration uses internal CSS animation and stays still with reduced motion enabled. The navigation logo remains separate.
+About Us uses about-chase.webp with independent four-frame CSS animations for the runner and two trailing cats. Reduced motion shows a still frame. The navigation logo remains separate.
