@@ -90,3 +90,10 @@ A catalog entry with "hidden": true stays in data (detail page and
 assets kept) but is filtered from home, Mini Games, Originals,
 search, favorites/recent, feedback dropdown and related games.
 Thaton Valley is currently hidden this way.
+
+## Guest progress (2026-12-17)
+Per-game best/last score, plays and levels in LocalStorage
+zori.games.progress.v1 (js/progress.js, window.ZoriProgress).
+Embedded games may postMessage {type:"zori:score", gameId, score,
+level} same-origin; the player counts launches as plays and records
+GAME_OVER scores. No UI yet.

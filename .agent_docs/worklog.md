@@ -141,3 +141,20 @@ remove "hidden": true and re-sync/rebuild (restore About/meta text
 if wanted). Tests: node --check bundles OK, module parse OK, JSON
 OK, normalize/isVisible harness OK (mango visible, thaton hidden),
 no Thaton mention left in HTML. Browser check not run. Not pushed.
+
+## 2026-12-17 - Guest progress helper (function 3 of 4)
+
+Added js/progress.js: per-game {bestScore, lastScore, plays, levels,
+lastPlayedAt} in LocalStorage zori.games.progress.v1, validated and
+sanitized on read/write. Exposes window.ZoriProgress
+(getProgress/getAllProgress/recordPlay/recordScore/clearProgress),
+listens for same-origin postMessage {type:"zori:score", gameId,
+score, level} (counts as a completed play), and fires a
+zori:progress CustomEvent after updates. Wired into play.html
+player: launch counts a play (recordPlay), validated GAME_OVER with
+score records it (recordScore, toast now shows Best); game messages
+may carry an optional level. Bundles rebuilt (progress in base list).
+Tests: node --check bundles OK, module parse OK, stubbed
+LocalStorage/message harness OK (best/last/plays/levels, invalid
+input rejected, same-origin score accepted, cross-origin ignored,
+persistence, clear). Browser/device check not run. Not pushed.

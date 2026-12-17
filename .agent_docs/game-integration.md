@@ -58,3 +58,20 @@ strategy explicitly requires it.
 Routing note: only Mini Games use play.html + postMessage integration.
 Zori Originals use original.html detail pages; download/play links come
 from the catalog `downloadLinks` array when real links exist.
+
+## Guest progress score bridge (2026-12-17)
+
+Embedded games may also report a finished run for LocalStorage guest
+progress (js/progress.js) with a same-origin message:
+
+```js
+window.parent.postMessage(
+  { type: "zori:score", gameId: "mango-catcher", score: 120, level: 1 },
+  window.location.origin);
+```
+
+`level` is optional (string or number). Cross-origin messages and
+malformed payloads are ignored. This counts as one completed play;
+games that already send GAME_OVER through the player contract above
+should use one path, not both. Scores are local-only and not trusted
+for anything competitive.

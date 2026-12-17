@@ -5,6 +5,7 @@
 import { $, esc } from "./utils.js";
 import { loadSiteData, availability, gameHref, isVisible } from "./games.js";
 import { recordPlayed } from "./history.js";
+import { recordPlay, recordScore } from "./progress.js";
 import { shareGame } from "./share.js";
 import { stateBox, loadingBox, favButton, badgesHtml, renderGrid, initDelegation, applySettings, toast, initShell } from "./components.js";
 
@@ -42,9 +43,14 @@ function handleGameMessage(event) {
   if (msg.gameId !== currentGame.id) return;
   if (!GAME_EVENTS.includes(msg.type)) return;
   if (msg.score !== undefined && (typeof msg.score !== "number" || !Number.isFinite(msg.score) || msg.score < 0)) return;
+  if (msg.level !== undefined && typeof msg.level !== "string" && typeof msg.level !== "number") return;
   // Optional integration point: the site stays fully functional without messages.
-  document.dispatchEvent(new CustomEvent("zori:game-event", { detail: { type: msg.type, score: msg.score } }));
-  if (msg.type === "GAME_OVER" && typeof msg.score === "number") toast(`Game over — score ${Math.floor(msg.score)}`);
+  document.dispatchEvent(new CustomEvent("zori:game-event", { detail: { type: msg.type, score: msg.score, level: msg.level } }));
+  if (msg.type === "GAME_OVER" && typeof msg.score === "number") {
+    const entry = recordScore(currentGame.id, msg.score, msg.level);
+    toast(entry ? `Game over — score ${Math.floor(msg.score)} · Best ${entry.bestScore}`
+      : `Game over — score ${Math.floor(msg.score)}`);
+  }
 }
 
 function launchExternal(game, stage) {
@@ -91,6 +97,7 @@ function launchEmbedded(game, stage) {
 
 function launch(game, stage) {
   recordPlayed(game.id); // history records launches, not page visits
+  recordPlay(game.id); // guest progress play count
   if (game.launchMode === "external") launchExternal(game, stage);
   else launchEmbedded(game, stage); // embedded + self-hosted
 }
