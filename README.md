@@ -1,6 +1,6 @@
 # Zori Games
 
-A lightweight, responsive mini game portal by **Zori Studio**
+A lightweight, responsive mini game portal by **Zori Game Studio**
 (owner: Win Win Chit). Discover and play original browser mini games —
 no download, no sign-up. Small Games. Big Fun.
 

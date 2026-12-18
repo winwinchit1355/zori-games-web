@@ -1,6 +1,6 @@
 # AGENTS.md — Zori Games Web
 
-Owner: Win Win Chit (Boss). Brand: Zori. Studio: Zori Studio. Site: Zori Games.
+Owner: Win Win Chit (Boss). Brand: Zori. Studio: Zori Game Studio. Site: Zori Games.
 Communicate with Boss in Myanmar; write code, docs, comments, file names,
 and commit messages in English.
 
@@ -29,7 +29,7 @@ and commit messages in English.
 
 ## Project identity and stack (portal upgrade, 2026-12-17)
 
-- Zori Games portal by Zori Studio. HTML5 + CSS3 + vanilla JavaScript
+- Zori Games portal by Zori Game Studio. HTML5 + CSS3 + vanilla JavaScript
   (ES modules) + JSON + LocalStorage + SVG icons. No backend, no
   frameworks, no npm build. Static hosting: GitHub Pages (subdirectory
   safe, relative paths only), Cloudflare Pages, cPanel.

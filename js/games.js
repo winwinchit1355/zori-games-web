@@ -16,7 +16,7 @@ export const gameHref = (game) => game.collection === "original"
   ? `original.html?game=${encodeURIComponent(game.id)}`
   : `play.html?game=${encodeURIComponent(game.id)}`;
 export const DEFAULT_SETTINGS = {
-  siteName: "Zori Games", studioName: "Zori Studio", tagline: "Small Games. Big Fun.",
+  siteName: "Zori Games", studioName: "Zori Game Studio", tagline: "Small Games. Big Fun.",
   defaultLanguage: "en",
   socialLinks: { facebook: null, tiktok: null, youtube: null },
   features: { favorites: true, recentlyPlayed: true, search: true, categories: true, sharing: true, darkMode: false },

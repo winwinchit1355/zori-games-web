@@ -187,7 +187,7 @@ New game build copied into games/mango-catcher/. Game tests 12/12,
 build OK; portal api/scores.js node --check OK. Live rank display
 needs a real game-over on the deployed site to verify end to end.
 
-## About Zori Studio copy
+## About Zori Game Studio copy
 Updated the studio introduction and animation description. Verified the personal name no longer appears in about.html.
 
 ## 2026-12-17 night — Guest, rank UI, Fruit Catcher (Boss)
@@ -245,3 +245,6 @@ Updated the studio introduction and animation description. Verified the personal
 - 2026-12-18: Admin stats now also returns visit counts
   (page_view total/today/last-7-days) alongside unique visitors;
   shown only in admin panel. Tests 5/5.
+- 2026-12-18: Rebranded the portal studio name from "Zori Studio" to
+  "Zori Game Studio" across public page copy, SEO/OG metadata,
+  settings, JavaScript fallback data, and documentation.
