@@ -4,9 +4,10 @@
   "private": true,
   "type": "commonjs",
   "scripts": {
-    "dev": "npx --yes vercel dev --listen 3000",
+    "dev": "node scripts/dev.js",
+    "dev:vercel": "vercel dev --listen 3000",
     "db:test": "node scripts/db-test.js",
-    "test": "node --test tests/analytics.test.js tests/feedback.test.js"
+    "test": "node --test tests/analytics.test.js tests/feedback.test.js tests/dev.test.js"
   },
   "dependencies": {
     "pg": "^8.23.1"

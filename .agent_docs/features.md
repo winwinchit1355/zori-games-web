@@ -138,3 +138,6 @@ card size. Originals empty = Coming Soon card only.
   table (auto-created, status new/read/resolved). GET is bearer-token
   gated (same ADMIN_STATS_TOKEN as admin-stats, CORS for admin origin)
   and returns latest feedback for Zori Games Admin. No IP/UA stored.
+
+## Local Web development
+npm run dev serves static files and existing API handlers on loopback port 3000 with .env.local and no Vercel prompts. npm run dev:vercel retains the CLI workflow. Verified startup and 12 passing tests. Live Neon access not tested.

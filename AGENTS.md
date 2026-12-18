@@ -45,7 +45,7 @@ and commit messages in English.
 - Reading order for agents: `.agent_docs/features.md`, then `state.md`,
   then `decisions.md` before architecture changes; inspect source only
   when needed. Update docs + `worklog.md` after every change.
-- Dev: `python -m http.server 8000` then open `http://localhost:8000`.
+- Dev: `npm run dev` then open `http://localhost:3000`.
   Tests: `node --check` equivalent for ES modules (see testing.md),
   JSON parse, relative-path grep, local serve + curl. Report honestly;
   never claim browser tests that were not run.

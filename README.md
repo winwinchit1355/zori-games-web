@@ -7,15 +7,18 @@ no download, no sign-up. Small Games. Big Fun.
 ## Tech
 
 - HTML5 + CSS3 + vanilla JavaScript (ES modules) + JSON + LocalStorage
-- No backend, no frameworks, no build step — static hosting ready
+- Optional Node APIs for tracking, feedback and scores. No frontend build step — static hosting ready
   (GitHub Pages subdirectory-safe, Cloudflare Pages, cPanel)
 
 ## Run locally
 
 ```bash
-python -m http.server 8000
-# open http://localhost:8000
+npm install
+npm run dev
+# open http://localhost:3000
 ```
+
+The local Node server loads ZORI_GAMES_DB_DATABASE_URL from .env.local. Use the development database. Vercel linking is optional via npm run dev:vercel.
 
 ## Add a game (no HTML/JS edits)
 

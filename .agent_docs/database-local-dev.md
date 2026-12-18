@@ -48,16 +48,14 @@ CREATE DATABASE zori_games_dev OWNER zori_games_app
 
 ```
 npm install
-npm run dev        # vercel dev, http://localhost:3000
+npm run dev        # local Node server, http://localhost:3000
 npm run db:test    # SELECT 1 + version + Burmese Unicode round-trip
 ```
 
 Diagnostic endpoint (development only, 404 in production):
 `GET http://localhost:3000/api/db-test`
 
-Offline: after `npm install`, local dev and db:test work offline.
-`vercel dev` first run may ask to link the project (creates
-`.vercel/`, gitignored); it does not deploy.
+npm run dev loads .env.local without Vercel prompts. Neon requires internet. Only npm run dev:vercel uses CLI linking.
 
 ## Start / stop PostgreSQL
 
