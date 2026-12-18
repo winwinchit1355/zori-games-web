@@ -24,3 +24,12 @@ body{
     radial-gradient(ellipse 8px 2px,#cbbef6 30%,transparent 100%) 60px 36px/240px 192px;
   background:var(--pixels),var(--dots) #f5f3ff;
 }
+
+@media (any-hover:hover) and (any-pointer:fine) {
+  html { cursor:url("../assets/icons/cursor-arrow.svg") 2 2, auto; }
+  html body :is(a[href], button:enabled, select:enabled, [role="button"]):not([aria-disabled="true"]) {
+    cursor:url("../assets/icons/cursor-hand.svg") 12 2, pointer;
+  }
+  textarea, input:is(:not([type]), [type="text"], [type="search"], [type="email"]), [contenteditable="true"] { cursor:text; }
+  :disabled, [aria-disabled="true"] { cursor:not-allowed; }
+}

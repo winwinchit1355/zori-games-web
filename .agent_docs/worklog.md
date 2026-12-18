@@ -267,5 +267,7 @@ Updated the studio introduction and animation description. Verified the personal
   smooth speed/interval interpolation).
 
 - 2026-12-18 Fruit Catcher build: Game Over difficulty own line, Home မူလသို့.
+
+- Added mango-gold pixel arrow and hand cursors to portal pages for mouse users.
 - 2026-12-18 Fruit Catcher build: Game Over တုတ်စာ wording.
 - 2026-12-18 Fruit Catcher build: Game Over miss death reason (မပုတုတ်စာ), death cause stone/wrong/miss.
