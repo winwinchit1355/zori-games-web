@@ -282,3 +282,5 @@ Updated the studio introduction and animation description. Verified the personal
 npm run dev serves static files and existing API handlers on loopback port 3000 with .env.local and no Vercel prompts. npm run dev:vercel retains the CLI workflow. Verified startup and 12 passing tests. Live Neon access not tested.
 
 - 2026-12-19: Fruit Catcher build updated — miss death text မပု -> မမြင့် correction (game b559ecc).
+
+- 2026-12-19: Fruit Catcher build updated — drag hint removed, ? help panel next to music icon (game c7ac135).
