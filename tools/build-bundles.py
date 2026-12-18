@@ -1,5 +1,5 @@
 import re, pathlib
-base=['utils','storage','guest','favorites','history','progress','games','search','share','components']
+base=['utils','storage','analytics','guest','favorites','history','progress','games','search','share','components']
 def bundle(entry,out):
     parts=['/* Generated classic bundle for file:// + static hosting. Source modules in js/. Regenerate: python tools/build-bundles.py */','(() => {']
     for name in base+[entry]:

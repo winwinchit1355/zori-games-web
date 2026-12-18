@@ -6,6 +6,7 @@ import { $, esc } from "./utils.js";
 import { loadSiteData, availability, gameHref, isVisible } from "./games.js";
 import { recordPlayed } from "./history.js";
 import { recordPlay, recordScore } from "./progress.js";
+import { trackPageView, trackGamePlay } from "./analytics.js";
 import { shareGame } from "./share.js";
 import { avatarSvg, getGuest } from "./guest.js";
 import { stateBox, loadingBox, favButton, badgesHtml, renderGrid, initDelegation, applySettings, toast, initShell } from "./components.js";
@@ -99,6 +100,7 @@ function launchEmbedded(game, stage) {
 function launch(game, stage) {
   recordPlayed(game.id); // history records launches, not page visits
   recordPlay(game.id); // guest progress play count
+  trackGamePlay(game.id); // admin-only player counting (launch, not page view)
   if (game.launchMode === "external") launchExternal(game, stage);
   else launchEmbedded(game, stage); // embedded + self-hosted
 }
@@ -185,6 +187,7 @@ function render(game, catalog, settings) {
 }
 
 async function init() {
+  trackPageView();
   initDelegation(null);
   window.addEventListener("message", handleGameMessage);
   const id = new URLSearchParams(location.search).get("game");

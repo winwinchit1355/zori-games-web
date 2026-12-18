@@ -4,6 +4,7 @@ import { $, esc, formatDate } from "./utils.js";
 import { loadSiteData, availability, gameHref, STATUS_LABELS, isVisible } from "./games.js";
 import { filterGames } from "./search.js";
 import { getFavorites } from "./favorites.js";
+import { trackPageView } from "./analytics.js";
 import { getRecent, clearRecent } from "./history.js";
 import { cardHtml, renderGrid, stateBox, loadingBox, favButton, badgesHtml,
   initDelegation, applySettings, toast, initShell } from "./components.js";
@@ -374,6 +375,7 @@ async function initStatic() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  trackPageView();
   if (page === "home") initHome();
   else if (page === "mini") initMini();
   else if (page === "originals") initOriginals();
