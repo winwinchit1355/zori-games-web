@@ -242,3 +242,6 @@ Updated the studio introduction and animation description. Verified the personal
 - 2026-12-18: Fruit Catcher build updated — difficulty up (Boss:
   start too boring): fall 250->380px/s, spawn 1.55s->0.85s, caps
   780px/s / 0.45s, first fruit .35s (game d7bbb77).
+- 2026-12-18: Admin stats now also returns visit counts
+  (page_view total/today/last-7-days) alongside unique visitors;
+  shown only in admin panel. Tests 5/5.

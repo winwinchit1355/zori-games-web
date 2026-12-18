@@ -126,6 +126,7 @@ card size. Originals empty = Coming Soon card only.
   strict validation). GET /api/admin-stats is bearer-token gated
   (ADMIN_STATS_TOKEN env; 503 unconfigured, 401 wrong token, CORS
   GET/OPTIONS for the admin origin) and returns unique visitors
+  total/today/last-7-days, visit (page_view) counts
   total/today/last-7-days, unique players total/today, total plays,
   per-game unique players + plays. Asia/Yangon calendar days.
 - Counts are NEVER shown on the public portal; only Zori Games Admin
