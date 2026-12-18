@@ -271,3 +271,9 @@ Updated the studio introduction and animation description. Verified the personal
 - Added mango-gold pixel arrow and hand cursors to portal pages for mouse users.
 - 2026-12-18 Fruit Catcher build: Game Over တုတ်စာ wording.
 - 2026-12-18 Fruit Catcher build: Game Over miss death reason (မပုတုတ်စာ), death cause stone/wrong/miss.
+
+## 2026-12-18 - Feedback function connected to admin
+- Added api/feedback.js (POST submit + token-gated GET for admin),
+  settings endpoint /api/feedback, tests/feedback.test.js.
+  Tests: node --test analytics+feedback 11/11 pass. Live DB insert
+  not verified from this environment (needs Vercel deploy).

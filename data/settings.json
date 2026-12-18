@@ -19,6 +19,6 @@
   "feedback": {
     "googleFormUrl": null,
     "email": null,
-    "endpoint": null
+    "endpoint": "/api/feedback"
   }
 }

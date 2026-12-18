@@ -131,3 +131,10 @@ card size. Originals empty = Coming Soon card only.
   per-game unique players + plays. Asia/Yangon calendar days.
 - Counts are NEVER shown on the public portal; only Zori Games Admin
   displays them. Counting starts at deployment (no historical data).
+
+## 2026-12-18 - Feedback wired to admin
+- settings.json feedback.endpoint = /api/feedback. POST validates
+  {name?,email?,type,game?,message} and inserts into Neon `feedback`
+  table (auto-created, status new/read/resolved). GET is bearer-token
+  gated (same ADMIN_STATS_TOKEN as admin-stats, CORS for admin origin)
+  and returns latest feedback for Zori Games Admin. No IP/UA stored.
