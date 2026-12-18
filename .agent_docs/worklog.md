@@ -248,3 +248,7 @@ Updated the studio introduction and animation description. Verified the personal
 - 2026-12-18: Rebranded the portal studio name from "Zori Studio" to
   "Zori Game Studio" across public page copy, SEO/OG metadata,
   settings, JavaScript fallback data, and documentation.
+- 2026-12-18: Fruit Catcher difficulty tiers deployed (Easy/Normal/
+  Hard menu selector, choice remembered; Hard = previous numbers).
+  Same leaderboard; score report now carries difficulty (API ignores
+  the extra field). Build copied into games/mango-catcher/.
