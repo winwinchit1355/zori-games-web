@@ -262,3 +262,6 @@ Updated the studio introduction and animation description. Verified the personal
   ~1.2s at round start/Play Again in selected language.
 - 2026-12-18: Fruit Catcher build update — pause End button label
   "ထွက်မယ်" (MY) / "End Game" (EN).
+- 2026-12-18: Fruit Catcher build update — staged spawn flow
+  (target only -> +fruit -> +stone -> 3 fruits -> 4 fruits per tier,
+  smooth speed/interval interpolation).
