@@ -225,3 +225,10 @@ Updated the studio introduction and animation description. Verified the personal
 - Fruit Catcher build: Game Over death reason.
 
 - 2026-12-17: About Us character intro — boy MC ကိုပု (Ko Pu), girl MC မမြင့် (Ma Myint) cards with existing images.
+
+- 2026-12-18: Visitor/player counting (admin only): anonymous UUID
+  LocalStorage, POST /api/track -> analytics_events, token-gated
+  GET /api/admin-stats (visitors total/today/7d, players total/today,
+  total plays, per-game), Asia/Yangon days, no public UI. Tests:
+  node --test 5/5 (validation/auth, no DB), bundle syntax OK.
+  Browser/device + live DB verification not run.
