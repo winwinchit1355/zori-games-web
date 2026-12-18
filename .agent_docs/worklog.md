@@ -252,3 +252,7 @@ Updated the studio introduction and animation description. Verified the personal
   Hard menu selector, choice remembered; Hard = previous numbers).
   Same leaderboard; score report now carries difficulty (API ignores
   the extra field). Build copied into games/mango-catcher/.
+- 2026-12-18: Fruit Catcher language switch deployed (flag 🇲🇲/🇬🇧
+  top-left, default Myanmar, choice remembered in LocalStorage;
+  single-language UI, no bilingual double text). Build copied into
+  games/mango-catcher/.
