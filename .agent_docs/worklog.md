@@ -256,3 +256,7 @@ Updated the studio introduction and animation description. Verified the personal
   top-left, default Myanmar, choice remembered in LocalStorage;
   single-language UI, no bilingual double text). Build copied into
   games/mango-catcher/.
+- 2026-12-18: Fruit Catcher build update — real SVG flag icons
+  (emoji showed "MM" on Windows), music button next to flag top-left,
+  menu target line without trailing difficulty, target fruit splash
+  ~1.2s at round start/Play Again in selected language.
