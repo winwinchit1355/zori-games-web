@@ -260,3 +260,5 @@ Updated the studio introduction and animation description. Verified the personal
   (emoji showed "MM" on Windows), music button next to flag top-left,
   menu target line without trailing difficulty, target fruit splash
   ~1.2s at round start/Play Again in selected language.
+- 2026-12-18: Fruit Catcher build update — pause End button label
+  "ထွက်မယ်" (MY) / "End Game" (EN).
