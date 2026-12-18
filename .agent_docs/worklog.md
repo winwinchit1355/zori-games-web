@@ -239,3 +239,6 @@ Updated the studio introduction and animation description. Verified the personal
   Home can navigate window.top to the Play screen (was silently
   blocked). Fruit Catcher build updated: rank line reserved above
   Play Again, drag hint really hidden on Game Over.
+- 2026-12-18: Fruit Catcher build updated — difficulty up (Boss:
+  start too boring): fall 250->380px/s, spawn 1.55s->0.85s, caps
+  780px/s / 0.45s, first fruit .35s (game d7bbb77).
