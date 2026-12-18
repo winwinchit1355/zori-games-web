@@ -265,3 +265,5 @@ Updated the studio introduction and animation description. Verified the personal
 - 2026-12-18: Fruit Catcher build update — staged spawn flow
   (target only -> +fruit -> +stone -> 3 fruits -> 4 fruits per tier,
   smooth speed/interval interpolation).
+
+- 2026-12-18 Fruit Catcher build: Game Over difficulty own line, Home မူလသို့.
