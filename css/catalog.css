@@ -63,9 +63,6 @@
 }
 @media (max-width: 400px) {
   .page-head { padding-block: 1rem; }
-  .header-inner, .header-actions { gap: 0; }
-  .brand { font-size: 1.1rem; gap: .35rem; }
-  .brand img { width: 34px; height: 34px; }
   .sort-label { font-size: 0; gap: 0; }
   .sort-label select { font-size: .94rem; }
   .featured-actions .btn { padding-inline: .65rem; }
