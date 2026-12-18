@@ -79,7 +79,7 @@ function launchEmbedded(game, stage) {
       <div class="spinner" aria-hidden="true"></div><p>Loading game…</p></div>
     <iframe id="game-frame" title="${esc(game.title)}" src="${esc(game.gameUrl)}"
       allow="fullscreen; autoplay; gamepad" allowfullscreen
-      sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-popups"
+      sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-top-navigation-by-user-activation"
       referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
   gameFrame = $("game-frame");
   const loading = $("stage-loading");
