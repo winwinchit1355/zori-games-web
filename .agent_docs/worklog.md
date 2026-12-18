@@ -232,3 +232,5 @@ Updated the studio introduction and animation description. Verified the personal
   total plays, per-game), Asia/Yangon days, no public UI. Tests:
   node --test 5/5 (validation/auth, no DB), bundle syntax OK.
   Browser/device + live DB verification not run.
+- 2026-12-18: Fruit Catcher build updated — Ko Pu movement shake fix
+  (smoothed chase/lean/bob; game commits 3d9d3a4, 8d6dbc6).
