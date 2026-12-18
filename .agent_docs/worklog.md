@@ -268,3 +268,4 @@ Updated the studio introduction and animation description. Verified the personal
 
 - 2026-12-18 Fruit Catcher build: Game Over difficulty own line, Home မူလသို့.
 - 2026-12-18 Fruit Catcher build: Game Over တုတ်စာ wording.
+- 2026-12-18 Fruit Catcher build: Game Over miss death reason (မပုတုတ်စာ), death cause stone/wrong/miss.
