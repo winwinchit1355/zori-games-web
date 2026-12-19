@@ -286,3 +286,9 @@ npm run dev serves static files and existing API handlers on loopback port 3000 
 - 2026-12-19: Fruit Catcher build updated — drag hint removed, ? help panel next to music icon (game c7ac135).
 
 - 2026-12-19: Fruit Catcher build updated — flag/music/? icons vertical stack top-left, target bar re-centered (game 5deffae).
+
+- 2026-12-19: Mobile hamburger menu now includes Home / Mini Games /
+  Zori Originals at the top on all 11 pages (Boss: they were missing);
+  existing About/Feedback/Recently Played/Privacy kept, bottom nav
+  unchanged. Tests: npm test 12/12 pass; menu label order checked on
+  all 11 pages. Browser/device viewport test not run.

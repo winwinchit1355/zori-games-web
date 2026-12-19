@@ -65,3 +65,7 @@ The shared catalog.css grid supersedes the single-game split layout. Two columns
 
 ## Local Web development
 npm run dev serves static files and existing API handlers on loopback port 3000 with .env.local and no Vercel prompts. npm run dev:vercel retains the CLI workflow. Verified startup and 12 passing tests. Live Neon access not tested.
+
+## 2026-12-19 - Mobile menu
+- Hamburger menu includes Home / Mini Games / Zori Originals on all
+  pages; bottom nav unchanged.

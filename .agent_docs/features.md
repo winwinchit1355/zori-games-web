@@ -53,7 +53,8 @@ see below; leaderboard UI still not implemented.)
 - feedback.html: validation, 2000-char counter, duplicate-submit guard,
   settings.json feedback {googleFormUrl,email,endpoint}; unconfigured =
   clear unavailable message, never fake success.
-- Mobile: header logo+search+hamburger (About/Feedback/Recent/Privacy),
+- Mobile: header logo+search+hamburger (Home/Mini Games/Zori Originals/
+  About/Feedback/Recent/Privacy, added 2026-12-19),
   bottom nav Home/Mini Games/Originals/Favorites. Footer groups
   Explore/Studio/Personal/Legal + socials hidden when unconfigured.
 
@@ -141,3 +142,11 @@ card size. Originals empty = Coming Soon card only.
 
 ## Local Web development
 npm run dev serves static files and existing API handlers on loopback port 3000 with .env.local and no Vercel prompts. npm run dev:vercel retains the CLI workflow. Verified startup and 12 passing tests. Live Neon access not tested.
+
+## 2026-12-19 - Mobile menu main links
+- Hamburger mobile menu on all 11 pages now starts with Home /
+  Mini Games / Zori Originals (aria-current on the matching page;
+  play.html counts as Mini Games, original.html as Zori Originals),
+  followed by the existing About Us / Feedback / Recently Played /
+  Privacy Policy. Bottom nav unchanged (Home/Mini Games/Originals/
+  Favorites). HTML only, no JS/bundle change.
