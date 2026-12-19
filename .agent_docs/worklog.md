@@ -299,3 +299,9 @@ npm run dev serves static files and existing API handlers on loopback port 3000 
   assets/branding/zori-logo-circle.png (512px), favicon.png regenerated
   128px, all 11 pages updated. zori-avatar.png kept in repo, no longer
   referenced by pages.
+
+- 2026-12-19: Header brand icon + favicon replaced with zoomed
+  head+chest crop of the Zori logo circle (Boss: full-body too far /
+  not visible at header size). Same asset paths
+  (assets/branding/zori-logo-circle.png 512px, favicon.png 128px);
+  no HTML changes needed.

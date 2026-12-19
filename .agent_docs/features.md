@@ -153,4 +153,5 @@ npm run dev serves static files and existing API handlers on loopback port 3000 
 
 ## 2026-12-19 - Brand logo circle
 - Header brand icon on all pages and favicon use the lavender circle
-  Zori logo with star/dot decor (assets/branding/zori-logo-circle.png).
+  Zori logo with star/dot decor, head+chest zoom crop
+  (assets/branding/zori-logo-circle.png).
