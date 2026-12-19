@@ -160,10 +160,33 @@ function trackEvent(event, gameId) {
 }
 
 let pageViewSent = false;
+/* A "visit" is one browsing session, NOT every menu/page navigation
+   (Boss, 2026-12-19: entering each menu was inflating Visits).
+   sessionStorage survives page-to-page navigation in the same tab and
+   is cleared when the tab closes; a session also expires after
+   30 minutes without a page load. The first page of a session sends
+   one "visit" event; every page still sends "page_view" so page
+   views stay available as their own metric. */
+const SESSION_KEY = "zori.games.session.v1";
+const SESSION_TIMEOUT_MS = 30 * 60 * 1000;
+function isNewSession(now) {
+  try {
+    const raw = window.sessionStorage.getItem(SESSION_KEY);
+    const last = raw ? Number(JSON.parse(raw).last) : NaN;
+    window.sessionStorage.setItem(SESSION_KEY, JSON.stringify({ last: now }));
+    return !Number.isFinite(last) || now - last > SESSION_TIMEOUT_MS;
+  } catch {
+    /* sessionStorage unavailable (some webviews): fall back to the
+       in-memory once-per-page-load guard only. */
+    return true;
+  }
+}
+
 /* Once per page load, whichever bundle/entry runs first. */
 function trackPageView() {
   if (pageViewSent) return;
   pageViewSent = true;
+  if (isNewSession(Date.now())) trackEvent("visit");
   trackEvent("page_view");
 }
 

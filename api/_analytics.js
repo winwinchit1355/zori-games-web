@@ -8,11 +8,11 @@ const { query } = require("./_db");
 const VISITOR_ID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const GAME_ID_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
-const EVENTS = ["page_view", "game_play"];
+const EVENTS = ["visit", "page_view", "game_play"];
 
 /* Returns { value } for a valid track payload or { error } otherwise.
    Strict: unknown fields are rejected, gameId is required for
-   game_play and must be absent/null for page_view. */
+   game_play and must be absent/null for visit/page_view. */
 function validateTrackEvent(body) {
   if (!body || typeof body !== "object" || Array.isArray(body)) {
     return { error: "JSON body is required" };
@@ -60,10 +60,27 @@ function ensureAnalyticsTable() {
         `CREATE TABLE IF NOT EXISTS analytics_events (
            id bigserial PRIMARY KEY,
            visitor_id uuid NOT NULL,
-           event text NOT NULL CHECK (event IN ('page_view', 'game_play')),
+           event text NOT NULL CHECK (event IN ('visit', 'page_view', 'game_play')),
            game_id text,
            created_at timestamptz NOT NULL DEFAULT now()
          )`
+      );
+      /* Existing deployments have the old two-event CHECK; widen it
+         once so 'visit' (one per session) can be stored. */
+      await query(
+        `DO $$ BEGIN
+           IF NOT EXISTS (
+             SELECT 1 FROM pg_constraint
+              WHERE conname = 'analytics_events_event_check'
+                AND pg_get_constraintdef(oid) LIKE '%visit%'
+           ) THEN
+             ALTER TABLE analytics_events
+               DROP CONSTRAINT IF EXISTS analytics_events_event_check;
+             ALTER TABLE analytics_events
+               ADD CONSTRAINT analytics_events_event_check
+               CHECK (event IN ('visit', 'page_view', 'game_play'));
+           END IF;
+         END $$`
       );
       await query(
         `CREATE INDEX IF NOT EXISTS analytics_events_event_time_idx

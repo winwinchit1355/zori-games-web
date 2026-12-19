@@ -120,15 +120,19 @@ card size. Originals empty = Coming Soon card only.
 
 ## 2026-12-18 - Visitor/player counting (admin only)
 - Anonymous visitor UUID in LocalStorage `zori.games.visitor.v1`
-  (js/analytics.js); page_view once per page load, game_play on game
+  (js/analytics.js); visit once per session (sessionStorage
+  `zori.games.session.v1`, 30-min inactivity expiry — menu/page
+  navigation does NOT add a visit), page_view once per page load,
+  game_play on game
   launch in player.js launch() (not play-page view). Fire-and-forget,
   skipped on file://, failures silent. No IP/personal data stored.
 - POST /api/track -> Neon `analytics_events` (auto-created + indexes,
   strict validation). GET /api/admin-stats is bearer-token gated
   (ADMIN_STATS_TOKEN env; 503 unconfigured, 401 wrong token, CORS
   GET/OPTIONS for the admin origin) and returns unique visitors
-  total/today/last-7-days, visit (page_view) counts
-  total/today/last-7-days, unique players total/today, total plays,
+  total/today/last-7-days, visit (session) counts and separate
+  page-view counts total/today/last-7-days, unique players
+  total/today, total plays,
   per-game unique players + plays. Asia/Yangon calendar days.
 - Counts are NEVER shown on the public portal; only Zori Games Admin
   displays them. Counting starts at deployment (no historical data).

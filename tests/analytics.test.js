@@ -18,7 +18,10 @@ function mockRes() {
   };
 }
 
-test("validateTrackEvent accepts page_view and game_play", () => {
+test("validateTrackEvent accepts visit, page_view and game_play", () => {
+  assert.deepEqual(
+    validateTrackEvent({ visitorId: UUID, event: "visit" }).value,
+    { visitorId: UUID, event: "visit", gameId: null });
   assert.deepEqual(
     validateTrackEvent({ visitorId: UUID, event: "page_view" }).value,
     { visitorId: UUID, event: "page_view", gameId: null });
@@ -35,6 +38,7 @@ test("validateTrackEvent rejects bad payloads", () => {
     { visitorId: UUID, event: "game_play" }, // missing gameId
     { visitorId: UUID, event: "game_play", gameId: "Bad Id!" },
     { visitorId: UUID, event: "page_view", gameId: "mango-catcher" },
+    { visitorId: UUID, event: "visit", gameId: "mango-catcher" },
     { visitorId: UUID, event: "page_view", ip: "1.2.3.4" }, // unknown field
   ];
   for (const body of bad) assert.ok(validateTrackEvent(body).error, JSON.stringify(body));

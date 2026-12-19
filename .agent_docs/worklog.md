@@ -322,3 +322,15 @@ npm run dev serves static files and existing API handlers on loopback port 3000 
   Pre-fix events cannot be deduplicated (no UA/IP stored), so
   admin-stats reports from STATS_EPOCH 2026-12-19 09:55 +06:30;
   old rows kept but excluded. Tests 13/13.
+- 2026-12-19: Visits = sessions, not page navigations (Boss caught
+  every menu entry adding a visit). js/analytics.js sends one
+  'visit' event per tab session (sessionStorage
+  zori.games.session.v1, expires after 30 min without a page load);
+  page_view still fires per page and is reported separately as
+  pageViews. api/_analytics.js accepts 'visit' and widens the
+  analytics_events CHECK constraint on existing DBs;
+  api/admin-stats.js counts visits from 'visit' events (mirrored in
+  zori-games-admin apps/api/reports.js + Page Views cards). Old
+  page_view-based visit numbers are not carried over: visits restart
+  from the first session after this deploy. Tests 13/13, bundles
+  rebuilt + node --check OK.

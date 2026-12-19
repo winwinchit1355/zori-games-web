@@ -6,7 +6,9 @@
 //   GET /api/admin-stats
 //   Authorization: Bearer <ADMIN_STATS_TOKEN>
 //        -> { visitors: { total, today, last7Days },   (unique people)
-//             visits:   { total, today, last7Days },   (page views)
+//             visits:   { total, today, last7Days },   (sessions: one
+//                          per tab session / 30-min inactivity gap)
+//             pageViews:{ total, today, last7Days },   (every page)
 //             players:  { total, today },
 //             totalPlays,
 //             games: [{ gameId, uniquePlayers, plays }],
@@ -36,12 +38,18 @@ async function collectStats() {
        count(DISTINCT visitor_id) FILTER (
          WHERE event = 'page_view'
            AND created_at >= ${TODAY_START} - interval '6 days') AS visitors_7d,
-       count(*) FILTER (WHERE event = 'page_view') AS visits_total,
+       count(*) FILTER (WHERE event = 'visit') AS visits_total,
        count(*) FILTER (
-         WHERE event = 'page_view' AND created_at >= ${TODAY_START}) AS visits_today,
+         WHERE event = 'visit' AND created_at >= ${TODAY_START}) AS visits_today,
+       count(*) FILTER (
+         WHERE event = 'visit'
+           AND created_at >= ${TODAY_START} - interval '6 days') AS visits_7d,
+       count(*) FILTER (WHERE event = 'page_view') AS pageviews_total,
+       count(*) FILTER (
+         WHERE event = 'page_view' AND created_at >= ${TODAY_START}) AS pageviews_today,
        count(*) FILTER (
          WHERE event = 'page_view'
-           AND created_at >= ${TODAY_START} - interval '6 days') AS visits_7d,
+           AND created_at >= ${TODAY_START} - interval '6 days') AS pageviews_7d,
        count(DISTINCT visitor_id) FILTER (WHERE event = 'game_play') AS players_total,
        count(DISTINCT visitor_id) FILTER (
          WHERE event = 'game_play' AND created_at >= ${TODAY_START}) AS players_today,
@@ -69,6 +77,11 @@ async function collectStats() {
       total: num(row.visits_total),
       today: num(row.visits_today),
       last7Days: num(row.visits_7d),
+    },
+    pageViews: {
+      total: num(row.pageviews_total),
+      today: num(row.pageviews_today),
+      last7Days: num(row.pageviews_7d),
     },
     players: {
       total: num(row.players_total),

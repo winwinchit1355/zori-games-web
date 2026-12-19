@@ -1,7 +1,8 @@
 // Anonymous analytics intake (admin-only reporting; nothing here is
 // shown on the public portal).
 //
-//   POST /api/track  { visitorId, event: "page_view" }
+//   POST /api/track  { visitorId, event: "visit" }      (once per session)
+//   POST /api/track  { visitorId, event: "page_view" }  (every page)
 //   POST /api/track  { visitorId, event: "game_play", gameId }
 //        -> 201 { ok: true }
 //
