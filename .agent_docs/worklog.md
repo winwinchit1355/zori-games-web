@@ -305,3 +305,9 @@ npm run dev serves static files and existing API handlers on loopback port 3000 
   not visible at header size). Same asset paths
   (assets/branding/zori-logo-circle.png 512px, favicon.png 128px);
   no HTML changes needed.
+
+- 2026-12-19: Header brand icon + favicon replaced with Boss-uploaded
+  circle logo (purple night-sky ring, pixel controller/clouds,
+  head+chest two-finger pose). Same asset paths
+  (assets/branding/zori-logo-circle.png 512px, favicon.png 128px,
+  transparent corners); no HTML changes needed.

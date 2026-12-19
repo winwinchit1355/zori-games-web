@@ -72,6 +72,5 @@ npm run dev serves static files and existing API handlers on loopback port 3000 
 
 ## 2026-12-19 - Brand icon
 - Header icon + favicon: assets/branding/zori-logo-circle.png
-  (lavender circle decor). Two-finger original kept.
-- Zoom update 2026-12-19: logo circle is now head+chest crop for
-  header-size visibility.
+  (Boss-uploaded purple night-sky circle logo, 2026-12-19, replacing
+  the lavender decor/zoom versions). Two-finger original kept.
