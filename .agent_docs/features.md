@@ -150,3 +150,7 @@ npm run dev serves static files and existing API handlers on loopback port 3000 
   followed by the existing About Us / Feedback / Recently Played /
   Privacy Policy. Bottom nav unchanged (Home/Mini Games/Originals/
   Favorites). HTML only, no JS/bundle change.
+
+## 2026-12-19 - Brand logo circle
+- Header brand icon on all pages and favicon use the lavender circle
+  Zori logo with star/dot decor (assets/branding/zori-logo-circle.png).

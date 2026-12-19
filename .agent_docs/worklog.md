@@ -292,3 +292,10 @@ npm run dev serves static files and existing API handlers on loopback port 3000 
   existing About/Feedback/Recently Played/Privacy kept, bottom nav
   unchanged. Tests: npm test 12/12 pass; menu label order checked on
   all 11 pages. Browser/device viewport test not run.
+
+- 2026-12-19: Header brand icon + favicon replaced with Boss-approved
+  Zori logo circle (lavender gradient + stars/dots decor, derived from
+  zori-two-finger-pose.png; original kept). New asset
+  assets/branding/zori-logo-circle.png (512px), favicon.png regenerated
+  128px, all 11 pages updated. zori-avatar.png kept in repo, no longer
+  referenced by pages.

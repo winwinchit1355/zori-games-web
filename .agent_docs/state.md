@@ -69,3 +69,7 @@ npm run dev serves static files and existing API handlers on loopback port 3000 
 ## 2026-12-19 - Mobile menu
 - Hamburger menu includes Home / Mini Games / Zori Originals on all
   pages; bottom nav unchanged.
+
+## 2026-12-19 - Brand icon
+- Header icon + favicon: assets/branding/zori-logo-circle.png
+  (lavender circle decor). Two-finger original kept.
