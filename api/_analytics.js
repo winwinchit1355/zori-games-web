@@ -82,4 +82,13 @@ function ensureAnalyticsTable() {
   return tableReady;
 }
 
-module.exports = { validateTrackEvent, checkAdminToken, ensureAnalyticsTable, EVENTS };
+/* Known bots/crawlers/link-preview fetchers execute JS with a fresh
+   profile every time, so each hit minted a new "visitor". They are
+   dropped at intake; the user agent itself is never stored. */
+const BOT_UA_RE = /bot|crawl|spider|slurp|facebookexternalhit|facebot|twitterbot|linkedinbot|whatsapp|telegrambot|discordbot|preview|headless|lighthouse|pingdom|uptime|monitor|curl\/|wget|python-requests|python-urllib|axios|node-fetch|go-http-client|java\/|okhttp|scrapy|phantom|puppeteer|playwright|selenium/i;
+function isBotRequest(req) {
+  const ua = req && req.headers ? req.headers["user-agent"] : null;
+  return typeof ua !== "string" || ua.length === 0 || BOT_UA_RE.test(ua);
+}
+
+module.exports = { validateTrackEvent, checkAdminToken, ensureAnalyticsTable, isBotRequest, EVENTS };

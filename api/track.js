@@ -8,7 +8,7 @@
 // visitorId is a random UUID created in the browser and kept in
 // LocalStorage. No IP / user-agent / personal data is stored.
 const { query } = require("./_db");
-const { validateTrackEvent, ensureAnalyticsTable } = require("./_analytics");
+const { validateTrackEvent, ensureAnalyticsTable, isBotRequest } = require("./_analytics");
 
 async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
@@ -22,6 +22,7 @@ async function handler(req, res) {
     if (typeof body === "string") {
       try { body = JSON.parse(body); } catch { body = null; }
     }
+    if (isBotRequest(req)) { res.status(204).end(); return; }
     const { value, error } = validateTrackEvent(body);
     if (error) {
       res.status(400).json({ error });

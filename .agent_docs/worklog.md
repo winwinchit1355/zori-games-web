@@ -311,3 +311,14 @@ npm run dev serves static files and existing API handlers on loopback port 3000 
   head+chest two-finger pose). Same asset paths
   (assets/branding/zori-logo-circle.png 512px, favicon.png 128px,
   transparent corners); no HTML changes needed.
+- 2026-12-19: Visitor-count fix. Counts were inflated (75 total /
+  18 today while Boss alone tested): every Vercel preview origin has
+  empty storage so the same device minted a new visitor id there,
+  JS-executing bots/link previews did the same, and some webviews
+  clear LocalStorage. Fix: track only on canonical host
+  zori-game-studio.vercel.app, skip navigator.webdriver, drop known
+  bot UAs at /api/track intake (UA never stored), and keep the
+  visitor id in a 1-year cookie as backup synced with LocalStorage.
+  Pre-fix events cannot be deduplicated (no UA/IP stored), so
+  admin-stats reports from STATS_EPOCH 2026-12-19 09:55 +06:30;
+  old rows kept but excluded. Tests 13/13.

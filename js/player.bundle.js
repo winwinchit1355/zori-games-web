@@ -110,17 +110,44 @@ function newVisitorId() {
   });
 }
 
+/* Cookie backup of the same id: some in-app webviews clear
+   LocalStorage between visits but keep cookies (and vice versa), and
+   either one alone regenerating would count one device as many
+   visitors. Read both, keep both in sync. */
+const COOKIE_KEY = "zori_games_visitor";
+function readCookieId() {
+  try {
+    const m = document.cookie.match(new RegExp("(?:^|; )" + COOKIE_KEY + "=([^;]*)"));
+    const v = m ? decodeURIComponent(m[1]) : null;
+    return v && VISITOR_ID_RE.test(v) ? v : null;
+  } catch { return null; }
+}
+function writeCookieId(id) {
+  try {
+    document.cookie = COOKIE_KEY + "=" + encodeURIComponent(id) +
+      "; Max-Age=31536000; Path=/; SameSite=Lax";
+  } catch { /* ignore */ }
+}
+
 function getVisitorId() {
   const saved = readJson(VISITOR_KEY, null);
-  if (typeof saved === "string" && VISITOR_ID_RE.test(saved)) return saved;
-  const id = newVisitorId();
-  writeJson(VISITOR_KEY, id);
+  const fromStorage = typeof saved === "string" && VISITOR_ID_RE.test(saved) ? saved : null;
+  const id = fromStorage || readCookieId() || newVisitorId();
+  if (id !== fromStorage) writeJson(VISITOR_KEY, id);
+  writeCookieId(id);
   return id;
 }
 
 function trackEvent(event, gameId) {
   try {
     if (!/^https?:$/.test(window.location.protocol)) return; // file:// etc.
+    if (navigator.webdriver) return; // automated browsers are not visitors
+    /* Canonical production host only: every Vercel preview URL is a
+       different origin with empty storage, so tracking there counted
+       the same device as a new visitor on every preview. Local dev
+       and previews therefore never inflate the counts. If the portal
+       moves to a custom domain, add it here. */
+    if (window.location.hostname !== "zori-game-studio.vercel.app") return;
     const body = { visitorId: getVisitorId(), event };
     if (gameId) body.gameId = gameId;
     fetch("/api/track", {

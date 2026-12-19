@@ -19,6 +19,11 @@ const { query } = require("./_db");
 const { checkAdminToken, ensureAnalyticsTable } = require("./_analytics");
 
 // Start of today in Asia/Yangon, as a timestamptz.
+/* Counts restart from the visitor-count fix (2026-12-19): earlier
+   events were inflated by preview origins/bots minting fresh visitor
+   ids, and with no UA/IP stored they cannot be deduplicated after the
+   fact. Rows are kept, just excluded from reporting. */
+const STATS_EPOCH = "timestamptz '2026-12-19 09:55:00+06:30'";
 const TODAY_START =
   "(date_trunc('day', now() AT TIME ZONE 'Asia/Yangon') AT TIME ZONE 'Asia/Yangon')";
 
@@ -41,14 +46,14 @@ async function collectStats() {
        count(DISTINCT visitor_id) FILTER (
          WHERE event = 'game_play' AND created_at >= ${TODAY_START}) AS players_today,
        count(*) FILTER (WHERE event = 'game_play') AS total_plays
-     FROM analytics_events`
+     FROM analytics_events WHERE created_at >= ${STATS_EPOCH}`
   );
   const perGame = await query(
     `SELECT game_id,
             count(DISTINCT visitor_id) AS unique_players,
             count(*) AS plays
        FROM analytics_events
-      WHERE event = 'game_play' AND game_id IS NOT NULL
+      WHERE event = 'game_play' AND game_id IS NOT NULL AND created_at >= ${STATS_EPOCH}
       GROUP BY game_id
       ORDER BY plays DESC, game_id ASC`
   );

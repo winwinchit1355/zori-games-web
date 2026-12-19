@@ -2,7 +2,7 @@
 // invalid payloads and auth failures are rejected before any query.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { validateTrackEvent, checkAdminToken } = require("../api/_analytics");
+const { validateTrackEvent, checkAdminToken, isBotRequest } = require("../api/_analytics");
 const track = require("../api/track");
 const adminStats = require("../api/admin-stats");
 
@@ -56,7 +56,7 @@ test("track rejects non-POST and invalid bodies without DB", async () => {
   assert.equal(res.statusCode, 405);
   assert.equal(res.headers["Cache-Control"], "no-store");
   res = mockRes();
-  await track({ method: "POST", headers: {}, body: { event: "page_view" } }, res);
+  await track({ method: "POST", headers: { "user-agent": "Mozilla/5.0 Chrome/120" }, body: { event: "page_view" } }, res);
   assert.equal(res.statusCode, 400);
 });
 
@@ -83,4 +83,14 @@ test("admin-stats: OPTIONS, 503 unconfigured, 401 wrong token", async () => {
     if (saved === undefined) delete process.env.ADMIN_STATS_TOKEN;
     else process.env.ADMIN_STATS_TOKEN = saved;
   }
+});
+
+test("isBotRequest drops crawlers/previews, keeps real browsers", () => {
+  const req = (ua) => ({ headers: ua ? { "user-agent": ua } : {} });
+  assert.equal(isBotRequest(req("Mozilla/5.0 (compatible; Googlebot/2.1)")), true);
+  assert.equal(isBotRequest(req("facebookexternalhit/1.1")), true);
+  assert.equal(isBotRequest(req("curl/8.0")), true);
+  assert.equal(isBotRequest(req(null)), true);
+  assert.equal(isBotRequest(req("Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36")), false);
+  assert.equal(isBotRequest(req("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36")), false);
 });
