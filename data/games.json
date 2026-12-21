@@ -48,6 +48,53 @@
     ]
   },
   {
+    "id": "perfect-pour",
+    "title": "Perfect Pour",
+    "titleMm": "ရေအတိအကျ လောင်းမယ်",
+    "description": "Drag to tilt the pitcher and fill the glass into the green target zone before time runs out. One overflow ends the game!",
+    "descriptionMm": "Drag ဆွဲပြီး ကရားစောင်းကာ အချိန်မကုန်ခင် ဖန်ခွက်ကို အစိမ်း target zone အထိ ဖြည့်ပါ။ တစ်ကြိမ်လျှံရင် game over!",
+    "category": "casual",
+    "tags": [
+      "pour",
+      "precision",
+      "skill",
+      "water",
+      "myanmar",
+      "ရေ"
+    ],
+    "thumbnail": "assets/thumbnails/perfect-pour.png",
+    "banner": "assets/banners/perfect-pour.png",
+    "orientation": "portrait",
+    "aspectRatio": "9:16",
+    "featured": false,
+    "status": "published",
+    "launchMode": "self-hosted",
+    "gameUrl": "games/perfect-pour/index.html",
+    "version": "0.1.0",
+    "releaseDate": "2026-12-21",
+    "updatedAt": "2026-12-21",
+    "platforms": [
+      "web"
+    ],
+    "controls": {
+      "desktop": "Press and drag anywhere — drag distance tilts the pitcher. Release to stop pouring.",
+      "mobile": "Touch and drag anywhere — drag distance tilts the pitcher. Release to stop pouring."
+    },
+    "instructions": [
+      "Press anywhere and drag: the farther you drag, the more the pitcher tilts.",
+      "Fill the glass into the green target zone before the timer ends.",
+      "Overflow or run out of time and the game is over.",
+      "Each level gives less time and a higher target."
+    ],
+    "collection": "mini",
+    "instructionsMy": [
+      "နေရာရာနှိပ်ပြီး drag ဆွဲပါ — ဝေးဝေးဆွဲလေ ကရားပိုစောင်းလေ။",
+      "အချိန်မကုန်ခင် ဖန်ခွက်ကို အစိမ်း target zone အထိ ဖြည့်ပါ။",
+      "လျှံရင် ဒါမှမဟုတ် အချိန်ကုန်ရင် game over။",
+      "Level တက်လေ အချိန်နည်းပြီး target ပိုမြင့်လေ။"
+    ]
+  },
+  {
     "id": "thaton-valley",
     "title": "Thaton Valley",
     "titleMm": "သထုံချိုင့်ဝှမ်း",

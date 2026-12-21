@@ -334,3 +334,9 @@ npm run dev serves static files and existing API handlers on loopback port 3000 
   page_view-based visit numbers are not carried over: visits restart
   from the first session after this deploy. Tests 13/13, bundles
   rebuilt + node --check OK.
+
+- 2026-12-21: Perfect Pour added to portal on Boss's go-ahead ("ငါပေးတယ်
+  လုပ်လိုက်တော့"). Catalog entry perfect-pour (ရေအတိအကျ လောင်းမယ်),
+  thumbnail/banner, self-hosted build games/perfect-pour/ (from
+  game-perfect-pour-web 7c7c0ae), embedded catalog fallback + bundles
+  updated. Tests 13/13 pass.
