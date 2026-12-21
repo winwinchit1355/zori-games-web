@@ -340,3 +340,5 @@ npm run dev serves static files and existing API handlers on loopback port 3000 
   thumbnail/banner, self-hosted build games/perfect-pour/ (from
   game-perfect-pour-web 7c7c0ae), embedded catalog fallback + bundles
   updated. Tests 13/13 pass.
+- 2026-12-21: Perfect Pour updated to Check-button version (resume/
+  continue, random target, new music, UI fixes, no pour spray).
