@@ -342,3 +342,6 @@ npm run dev serves static files and existing API handlers on loopback port 3000 
   updated. Tests 13/13 pass.
 - 2026-12-21: Perfect Pour updated to Check-button version (resume/
   continue, random target, new music, UI fixes, no pour spray).
+- 2026-12-22: Google (Gmail) login added: guest play unchanged;
+  logged-in players' scores/records tie to their Google account
+  (seed g<sub>, Google name/photo in header, click chip to log out).

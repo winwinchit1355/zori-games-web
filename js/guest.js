@@ -7,6 +7,24 @@ import { esc } from "./utils.js";
 import { readJson, writeJson } from "./storage.js";
 
 const GUEST_KEY = "zori.games.guest.v1";
+const USER_KEY = "zori.games.user.v1";
+/* Google Sign-In (Boss 2026-12-22): guest play stays free; logging in
+   with Gmail ties records/scores to the Google account instead. */
+const GOOGLE_CLIENT_ID = "222936561356-06p0tcaqodhas6q7iq3dgukivh3t5ba9.apps.googleusercontent.com";
+
+export function getUser() {
+  const u = readJson(USER_KEY, null);
+  if (u && typeof u.sub === "string" && /^\d{5,30}$/.test(u.sub) &&
+      typeof u.name === "string" && u.name) return u;
+  return null;
+}
+
+function decodeJwtPayload(jwt) {
+  try {
+    const part = jwt.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+    return JSON.parse(decodeURIComponent(escape(atob(part))));
+  } catch { return null; }
+}
 const NAME_RE = /^[A-Za-z0-9 _-]{1,32}$/;
 const SEED_RE = /^[A-Za-z0-9_-]{1,64}$/;
 
@@ -150,6 +168,15 @@ function randomSeed() {
 /* The stored guest, created on first visit only. A corrupt/foreign
    value is replaced with a fresh guest. */
 export function getGuest() {
+  const user = getUser();
+  if (user) {
+    return {
+      name: user.name.replace(/[<> -]/g, "").slice(0, 32) || "Player",
+      seed: "g" + user.sub,
+      picture: user.picture || "",
+      google: true,
+    };
+  }
   const saved = readJson(GUEST_KEY, null);
   if (saved && typeof saved.name === "string" && NAME_RE.test(saved.name) &&
       typeof saved.seed === "string" && SEED_RE.test(saved.seed)) {
@@ -171,11 +198,51 @@ export function initGuestHeader() {
   chip.className = "guest-chip";
   chip.title = `Playing as ${guest.name}`;
   chip.setAttribute("aria-label", `Guest profile: ${guest.name}`);
-  chip.innerHTML = `<span class="guest-avatar">${avatarSvg(guest.seed)}</span>` +
+  chip.innerHTML = `<span class="guest-avatar">${guest.picture
+      ? `<img src="${esc(guest.picture)}" alt="" referrerpolicy="no-referrer">`
+      : avatarSvg(guest.seed)}</span>` +
     `<span class="guest-name">${esc(guest.name)}</span>`;
   const menuBtn = actions.querySelector(".menu-btn");
   if (menuBtn) actions.insertBefore(chip, menuBtn);
   else actions.append(chip);
+  if (guest.google) {
+    chip.title = `${guest.name} — click to log out`;
+    chip.style.cursor = "pointer";
+    chip.onclick = () => {
+      if (confirm("Log out of Google? / Google ထွက်မလား?")) {
+        try { localStorage.removeItem(USER_KEY); } catch { /* ignore */ }
+        location.reload();
+      }
+    };
+  } else {
+    const slot = document.createElement("span");
+    slot.className = "google-login";
+    actions.insertBefore(slot, menuBtn || null);
+    const script = document.createElement("script");
+    script.src = "https://accounts.google.com/gsi/client";
+    script.async = true;
+    script.onload = () => {
+      try {
+        google.accounts.id.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          callback: (res) => {
+            const p = decodeJwtPayload(res.credential || "");
+            if (!p || !p.sub) return;
+            writeJson(USER_KEY, {
+              sub: String(p.sub), name: p.name || p.email || "Player",
+              email: p.email || "", picture: p.picture || "",
+            });
+            location.reload();
+          },
+        });
+        google.accounts.id.renderButton(slot, {
+          type: "standard", theme: "filled_blue", size: "medium",
+          text: "signin", shape: "pill",
+        });
+      } catch { /* GIS unavailable: guest play continues */ }
+    };
+    document.head.append(script);
+  }
 }
 
 window.ZoriGuest = { getGuest, avatarSvg, guestNameFromSeed };
