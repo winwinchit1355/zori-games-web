@@ -175,3 +175,15 @@ body.is-fullscreen .bottom-nav,body.is-fullscreen .site-header{display:none}
   .header-actions .icon-btn{min-width:38px}
   .guest-avatar{width:30px;height:30px}
 }
+
+.profile-menu{position:fixed;z-index:60;width:min(320px,92vw);background:#241543;color:#fff;border:1px solid #67469d;border-radius:18px;padding:16px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.profile-head{display:flex;gap:.7rem;align-items:center;margin-bottom:12px}
+.profile-head small{display:block;opacity:.75;font-size:.78rem;word-break:break-all}
+.profile-label{font-size:.82rem;font-weight:800;opacity:.85;margin:10px 0 6px}
+.profile-rename{display:flex;gap:.5rem}
+.profile-rename input{flex:1;min-width:0;padding:.55rem .7rem;border-radius:10px;border:1px solid #67469d;background:#180d33;color:#fff;font:inherit}
+.profile-rename button,.profile-logout{padding:.55rem .9rem;border:0;border-radius:10px;background:#7c3aed;color:#fff;font-weight:800;cursor:pointer}
+.profile-score{display:flex;gap:.6rem;align-items:baseline;padding:.45rem 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.profile-score span{flex:1}
+.profile-score small{opacity:.75}
+.profile-logout{width:100%;margin-top:14px;background:#3b2566}

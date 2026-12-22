@@ -25,7 +25,7 @@ function decodeJwtPayload(jwt) {
     return JSON.parse(decodeURIComponent(escape(atob(part))));
   } catch { return null; }
 }
-const NAME_RE = /^[A-Za-z0-9 _-]{1,32}$/;
+const NAME_RE = /^[^<>\u0000-\u001f\u007f]{1,32}$/;
 const SEED_RE = /^[A-Za-z0-9_-]{1,64}$/;
 
 /* Small deterministic PRNG: FNV-1a hash of the seed + mulberry32. */
@@ -171,7 +171,7 @@ export function getGuest() {
   const user = getUser();
   if (user) {
     return {
-      name: user.name.replace(/[<> -]/g, "").slice(0, 32) || "Player",
+      name: (user.displayName || user.name).replace(/[<> -]/g, "").slice(0, 32) || "Player",
       seed: "g" + user.sub,
       picture: user.picture || "",
       google: true,
@@ -205,16 +205,10 @@ export function initGuestHeader() {
   const menuBtn = actions.querySelector(".menu-btn");
   if (menuBtn) actions.insertBefore(chip, menuBtn);
   else actions.append(chip);
-  if (guest.google) {
-    chip.title = `${guest.name} — click to log out`;
-    chip.style.cursor = "pointer";
-    chip.onclick = () => {
-      if (confirm("Log out of Google? / Google ထွက်မလား?")) {
-        try { localStorage.removeItem(USER_KEY); } catch { /* ignore */ }
-        location.reload();
-      }
-    };
-  } else {
+  chip.style.cursor = "pointer";
+  chip.title = guest.name;
+  chip.onclick = (e) => { e.stopPropagation(); toggleProfileMenu(chip, guest); };
+  if (!guest.google) {
     const slot = document.createElement("span");
     slot.className = "google-login";
     actions.insertBefore(slot, menuBtn || null);
@@ -250,4 +244,66 @@ if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", initGuestHeader, { once: true });
 } else {
   initGuestHeader();
+}
+
+const GAME_NAMES = {
+  "perfect-pour": "💧 ရေအတိအကျ လောင်းမယ်",
+  "mango-catcher": "🥭 အသီးဖမ်းမယ်",
+};
+
+/* Profile dropdown: rename + my scores (+ Google logout). */
+function toggleProfileMenu(chip, guest) {
+  document.querySelector(".profile-menu")?.remove();
+  const user = getUser();
+  const menu = document.createElement("div");
+  menu.className = "profile-menu";
+  menu.innerHTML =
+    `<div class="profile-head"><span class="guest-avatar">${guest.picture
+      ? `<img src="${esc(guest.picture)}" alt="" referrerpolicy="no-referrer">`
+      : avatarSvg(guest.seed)}</span><div><strong>${esc(guest.name)}</strong>` +
+    (user?.email ? `<small>${esc(user.email)}</small>` : `<small>Guest</small>`) +
+    `</div></div>` +
+    `<label class="profile-label">နာမည်ပြောင်းရန် / Name</label>` +
+    `<div class="profile-rename"><input maxlength="32" value="${esc(guest.name)}">` +
+    `<button type="button">သိမ်းမယ်</button></div>` +
+    `<div class="profile-label">🏆 ကျွန်တော့် Score များ</div>` +
+    `<div class="profile-scores">ခဏစောင့်ပါ…</div>` +
+    (user ? `<button type="button" class="profile-logout">Google ထွက်မယ် / Log out</button>` : "");
+  document.body.append(menu);
+  const r = chip.getBoundingClientRect();
+  menu.style.top = (r.bottom + 8) + "px";
+  menu.style.right = Math.max(8, innerWidth - r.right) + "px";
+  menu.onclick = (e) => e.stopPropagation();
+  document.addEventListener("click", () => menu.remove(), { once: true });
+  const input = menu.querySelector("input");
+  menu.querySelector(".profile-rename button").onclick = () => {
+    const name = input.value.trim().slice(0, 32);
+    if (!name || /[<>\u0000-\u001f\u007f]/.test(name)) { input.focus(); return; }
+    if (user) writeJson(USER_KEY, { ...user, displayName: name });
+    else {
+      const saved = readJson(GUEST_KEY, null) || {};
+      writeJson(GUEST_KEY, { ...saved, name, seed: guest.seed });
+    }
+    location.reload();
+  };
+  const logout = menu.querySelector(".profile-logout");
+  if (logout) logout.onclick = () => {
+    try { localStorage.removeItem(USER_KEY); } catch { /* ignore */ }
+    location.reload();
+  };
+  fetch(`/api/scores?me=${encodeURIComponent(guest.seed)}`)
+    .then((res) => res.ok ? res.json() : Promise.reject())
+    .then((d) => {
+      const box = menu.querySelector(".profile-scores");
+      if (!box) return;
+      box.innerHTML = d.scores?.length
+        ? d.scores.map((s) =>
+            `<div class="profile-score"><span>${esc(GAME_NAMES[s.gameId] || s.gameId)}</span>` +
+            `<strong>${Number(s.score).toLocaleString()}</strong><small>Rank #${s.rank}</small></div>`).join("")
+        : "Score မရှိသေးဘူး — ဆော့ကြည့်ပါ 🎮";
+    })
+    .catch(() => {
+      const box = menu.querySelector(".profile-scores");
+      if (box) box.textContent = "Score ကြည့်လို့မရသေးဘူး";
+    });
 }

@@ -96,6 +96,30 @@ async function topScores(gameId) {
 const publicScores = (rows) => rows.map(({ _id, ...rest }) => rest);
 
 async function handleGet(req, res) {
+  const params = new URL(req.url || "/", "http://localhost").searchParams;
+  const me = params.get("me");
+  if (me) {
+    if (!AVATAR_SEED_RE.test(me)) {
+      res.status(400).json({ error: "Invalid me parameter" });
+      return;
+    }
+    await ensureTable();
+    const result = await query(
+      `SELECT game_id, name, score, created_at,
+              (SELECT COUNT(*) + 1 FROM scores s2
+                WHERE s2.game_id = scores.game_id AND s2.score > scores.score) AS rank
+         FROM scores WHERE avatar_seed = $1
+         ORDER BY game_id`,
+      [me]
+    );
+    res.status(200).json({
+      scores: result.rows.map((r) => ({
+        gameId: r.game_id, name: r.name, score: r.score,
+        rank: Number(r.rank), createdAt: r.created_at,
+      })),
+    });
+    return;
+  }
   const fromQuery = req.query && typeof req.query.game === "string" ? req.query.game : null;
   const fromUrl = !fromQuery && req.url
     ? new URL(req.url, "http://localhost").searchParams.get("game") : null;

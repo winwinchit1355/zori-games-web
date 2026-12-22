@@ -345,3 +345,5 @@ npm run dev serves static files and existing API handlers on loopback port 3000 
 - 2026-12-22: Google (Gmail) login added: guest play unchanged;
   logged-in players' scores/records tie to their Google account
   (seed g<sub>, Google name/photo in header, click chip to log out).
+- 2026-12-22: Profile chip dropdown: rename, my scores with rank
+  (GET /api/scores?me=<seed>), Google logout inside dropdown.
