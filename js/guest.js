@@ -171,7 +171,7 @@ export function getGuest() {
   const user = getUser();
   if (user) {
     return {
-      name: (user.displayName || user.name).replace(/[<> -]/g, "").slice(0, 32) || "Player",
+      name: (user.displayName || user.name).replace(/[<>\u0000-\u001f\u007f]/g, "").slice(0, 32) || "Player",
       seed: "g" + user.sub,
       picture: user.picture || "",
       google: true,
@@ -205,7 +205,7 @@ export function initGuestHeader() {
   const menuBtn = actions.querySelector(".menu-btn");
   if (menuBtn) actions.insertBefore(chip, menuBtn);
   else actions.append(chip);
-  chip.style.cursor = "pointer";
+  chip.setAttribute("role", "button");
   chip.title = guest.name;
   chip.onclick = (e) => { e.stopPropagation(); toggleProfileMenu(chip, guest); };
   if (!guest.google) {
