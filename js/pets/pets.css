@@ -30,6 +30,7 @@
 .pet-locked{filter:grayscale(1);opacity:.72}
 .pet-art{position:relative;display:inline-block;font-size:calc(48px + var(--level)*2px);filter:drop-shadow(0 0 calc(2px + var(--level)*2px) #edccff);animation:pet-float calc(3s - var(--level)*.14s) ease-in-out infinite alternate}
 .pet-hero .pet-art{font-size:5rem;margin:auto 6%}
+.pet-hero .pet-art img{width:clamp(130px,32vw,190px);height:auto;display:block}
 .pet-art sup{position:absolute;font-size:24px;right:-14px;top:0}
 .pet-art img{width:1.5em}
 @keyframes pet-float{to{transform:translateY(-8px) rotate(5deg)}}

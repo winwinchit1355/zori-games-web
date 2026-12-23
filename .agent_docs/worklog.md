@@ -379,3 +379,5 @@ Standalone pets.html, home feature and shared wallet connect embedded Fruit Catc
   toast). Verified: node --check, DOM-stub simulation (toast shown,
   duplicate deduped to 1 event), npm test 13 pass / 1 known
   pets.test.js pglite-module failure (pre-existing).
+
+- 2026-12-23: Home pet-hero egg emoji replaced with assets/pets/egg/mystery.webp (Boss: home egg not pretty).
