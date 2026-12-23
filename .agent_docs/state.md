@@ -89,3 +89,7 @@ Standalone pets.html, home feature and shared wallet connect embedded Fruit Catc
 ## 2026-12-23 - Zori Pets assets live
 - 51 pet images (egg + 5 species x 10 levels) in assets/pets/,
   512x512 transparent WebP, wired via js/pets/assets.js.
+
+## 2026-12-23 - Zori Pets game UI
+- Sanctuary background image on pet hero/cards, species tints, game
+  buttons/badges/progress; functionality unchanged.

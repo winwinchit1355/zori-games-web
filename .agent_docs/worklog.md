@@ -381,3 +381,18 @@ Standalone pets.html, home feature and shared wallet connect embedded Fruit Catc
   pets.test.js pglite-module failure (pre-existing).
 
 - 2026-12-23: Home pet-hero egg emoji replaced with assets/pets/egg/mystery.webp (Boss: home egg not pretty).
+
+- 2026-12-23 night: Zori Pets game UI (Boss: game UI with background
+  image). Generated sanctuary scene assets/pets/sanctuary-bg.webp
+  (1200x800, 191KB, magical meadow/night sky, no characters/text).
+  pets.css: hero + pet cards use scenic background with species-tinted
+  overlays (dragon/fox/cat/wolf/phoenix/egg), larger pet art with glow
+  pedestal, gold level badge, styled progress bar, chunky 3D game
+  buttons (Upgrade gold, Hatch mint, Favorite coral), locked cards dim
+  scene + grayscale pet only, mobile Collection/Egg Shop two-up grid,
+  My Pets full width. portal.js only adds pet-card/species/section
+  classes; ids, data hooks and logic unchanged. Home pet-hero shares
+  the scenic background. Verified: node --check, local serve 200 for
+  pets.html/css/bg/pet asset, npm test 13 pass / 1 pre-existing
+  pets.test.js @electric-sql/pglite missing-module failure. No real
+  browser/device render run; Boss phone check pending.

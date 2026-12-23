@@ -45,17 +45,17 @@
         <p>Earn one coin per level-up in <a href="${play('perfect-pour')}">Perfect Pour</a> or <a href="${play('mango-catcher')}">Fruit Catcher</a>.</p></div>
         ${favorite ? art(favorite.species,favorite.level) : art('egg')}
       </section>
-      <h2>Egg Shop</h2><div class="pet-grid">
-      <article>${art('egg')}<h3>Mystery Egg</h3><p>Five species · 20% each</p>
+      <h2 class="pet-section-title">Egg Shop</h2><div class="pet-grid pet-grid-shop">
+      <article class="pet-card pet-card-egg">${art('egg')}<h3>Mystery Egg</h3><p>Five species · 20% each</p>
       ${button('buy','Buy · 10 coins','',coins<10)}</article>
-      ${eggs.map(e=>`<article>${art('egg')}<h3>Ready to hatch</h3>${button('hatch','Hatch for free',e)}</article>`).join('')}</div>
-      <h2>My Pets · ${pets.length}</h2><div class="pet-grid">
-      ${pets.map(p=>`<article>${art(p.species,p.level)}<h3>${p.species} · Lv ${p.level}</h3>
+      ${eggs.map(e=>`<article class="pet-card pet-card-egg">${art('egg')}<h3>Ready to hatch</h3>${button('hatch','Hatch for free',e)}</article>`).join('')}</div>
+      <h2 class="pet-section-title">My Pets · ${pets.length}</h2><div class="pet-grid pet-grid-mine">
+      ${pets.map(p=>`<article class="pet-card pet-card-${p.species}">${art(p.species,p.level)}<h3>${p.species} · Lv ${p.level}</h3>
         <progress max="10" value="${p.level}"></progress>
         ${p.level===10?'<strong>Legendary</strong>':button('upgrade','Upgrade · '+rules.costs[p.level]+' coins',p.id,coins<rules.costs[p.level],p.level)}
         ${button('favorite',p===favorite?'★ Favorite':'☆ Set favorite',p.id,p===favorite)}</article>`).join('') || '<p>Hatch an egg to meet your first pet.</p>'}</div>
-      <h2>Collection · ${collected.size}/5</h2><div class="pet-grid">
-      ${rules.species.map(s=>`<article class="${collected.has(s)?'':'pet-locked'}">${art(s,Math.max(1,...pets.filter(p=>p.species===s).map(p=>p.level)))}<h3>${s}</h3>${collected.has(s)?'Discovered':'Undiscovered'}</article>`).join('')}</div>`
+      <h2 class="pet-section-title">Collection · ${collected.size}/5</h2><div class="pet-grid pet-grid-collection">
+      ${rules.species.map(s=>`<article class="pet-card pet-card-${s} ${collected.has(s)?'':'pet-locked'}">${art(s,Math.max(1,...pets.filter(p=>p.species===s).map(p=>p.level)))}<h3>${s}</h3>${collected.has(s)?'Discovered':'Undiscovered'}</article>`).join('')}</div>`
     root.querySelectorAll('img').forEach(img=>img.onerror=()=>img.replaceWith(icons[img.alt]))
   }
   async function api(body) {
