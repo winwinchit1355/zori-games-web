@@ -353,3 +353,12 @@ npm run dev serves static files and existing API handlers on loopback port 3000 
 ## 2026-12-23 - Zori Pets (local)
 
 Standalone pets.html, home feature and shared wallet connect embedded Fruit Catcher and Perfect Pour level events to the sibling Pets code. The Google button lives inside the profile menu. POST api/pets verifies Google tokens, manages sessions, replays guest events transactionally and persists account state and history in PostgreSQL. See ../zori-games-pets/README.md for limits and sync instructions. Web tests 16 passed. Edge checked six widths and guest earn, duplicate delivery, buy, hatch, upgrade and reload using synthetic frame events and mock GIS. Live Google and Neon not exercised.
+
+- 2026-12-23: Rebuilt Fruit Catcher (game-mango-catcher-web cdb56aa,
+  tests 20/20) and Perfect Pour (game-perfect-pour-web dac5f89, tests
+  25/25; pulled latest via its deploy key) and re-copied dist into
+  games/mango-catcher/ and games/perfect-pour/ excluding offline
+  single-file HTML. Builds matched the bundles already in the portal
+  from 9756741; only orphaned stale JS bundles were removed. Portal
+  tests 13 pass, pets.test.js fails locally on missing
+  @electric-sql/pglite module (pre-existing, unrelated).
