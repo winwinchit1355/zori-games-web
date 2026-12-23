@@ -64,7 +64,22 @@
     if (!res.ok) throw Error(res.status===401?'Sign out and sign in again to reconnect.':'Wallet unavailable. Please retry.')
     return res.json()
   }
+  let toastTimer
+  function coinToast() {
+    let el = document.getElementById('toast')
+    if (!el) {
+      el = document.createElement('div')
+      el.id = 'toast'; el.className = 'toast'; el.setAttribute('role','status')
+      document.body.append(el)
+    }
+    el.textContent = '+1 coin 🪙'
+    el.classList.add('show')
+    clearTimeout(toastTimer)
+    toastTimer = setTimeout(()=>el.classList.remove('show'),2600)
+  }
   async function update(action) {
+    const isEarn = action?.type==='earn'
+    const coinsBefore = state?.coins
     const pendingKey = 'zori.pets.pending.'+sub
     const pending = sub ? JSON.parse(localStorage.getItem(pendingKey)||'[]') : []
     if (sub && action?.type==='earn') {
@@ -98,7 +113,8 @@
       }
       state = local.state
     }
-    render(action?.type==='earn'?'+1 coin':action?.type==='hatch'?'Hatched a '+state.pets.at(-1).species+'!':'')
+    render(isEarn?'+1 coin':action?.type==='hatch'?'Hatched a '+state.pets.at(-1).species+'!':'')
+    if (isEarn && coinsBefore !== undefined && state.coins > coinsBefore) coinToast()
   }
   function dispatch(action) {
     queue = queue.then(()=>navigator.locks ? navigator.locks.request(key,()=>update(action)) : update(action))

@@ -370,3 +370,12 @@ Standalone pets.html, home feature and shared wallet connect embedded Fruit Catc
   verified (24.5-58.2% transparent), local serve test: pets.html and
   all 51 asset URLs 200. Boss approved push/deploy 2026-12-23 night.
   zori-games-pets repo build/sync still blocked (deploy key not added).
+
+- 2026-12-23 night: "+1 coin" toast on level-up (Boss request). Coin
+  credit already existed (game ZORI_LEVEL postMessage -> player.js ->
+  ZoriPets.earn -> core/api +1); only the toast was missing on play
+  page. js/pets/portal.js now shows existing #toast "+1 coin 🪙"
+  when an earn actually increases coins (duplicate event id = no
+  toast). Verified: node --check, DOM-stub simulation (toast shown,
+  duplicate deduped to 1 event), npm test 13 pass / 1 known
+  pets.test.js pglite-module failure (pre-existing).
