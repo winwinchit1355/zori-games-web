@@ -19,12 +19,6 @@ export function getUser() {
   return null;
 }
 
-function decodeJwtPayload(jwt) {
-  try {
-    const part = jwt.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
-    return JSON.parse(decodeURIComponent(escape(atob(part))));
-  } catch { return null; }
-}
 const NAME_RE = /^[^<>\u0000-\u001f\u007f]{1,32}$/;
 const SEED_RE = /^[A-Za-z0-9_-]{1,64}$/;
 
@@ -206,12 +200,12 @@ export function initGuestHeader() {
   if (menuBtn) actions.insertBefore(chip, menuBtn);
   else actions.append(chip);
   chip.setAttribute("role", "button");
+  chip.tabIndex = 0;
+  chip.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); chip.click(); } };
   chip.title = guest.name;
   chip.onclick = (e) => { e.stopPropagation(); toggleProfileMenu(chip, guest); };
   if (!guest.google) {
-    const slot = document.createElement("span");
-    slot.className = "google-login";
-    actions.insertBefore(slot, menuBtn || null);
+
     const script = document.createElement("script");
     script.src = "https://accounts.google.com/gsi/client";
     script.async = true;
@@ -219,20 +213,16 @@ export function initGuestHeader() {
       try {
         google.accounts.id.initialize({
           client_id: GOOGLE_CLIENT_ID,
-          callback: (res) => {
-            const p = decodeJwtPayload(res.credential || "");
-            if (!p || !p.sub) return;
-            writeJson(USER_KEY, {
-              sub: String(p.sub), name: p.name || p.email || "Player",
-              email: p.email || "", picture: p.picture || "",
-            });
-            location.reload();
+          callback: async ({credential}) => {
+            try {
+              const {profile} = await window.ZoriPets.api({type:"login",credential});
+              writeJson(USER_KEY, profile);
+              location.reload();
+            } catch { alert("Sign-in unavailable. Your guest progress is still saved."); }
           },
         });
-        google.accounts.id.renderButton(slot, {
-          type: "standard", theme: "filled_blue", size: "medium",
-          text: "signin", shape: "pill",
-        });
+        window.zoriLoginReady = true;
+        renderLogin();
       } catch { /* GIS unavailable: guest play continues */ }
     };
     document.head.append(script);
@@ -252,6 +242,15 @@ const GAME_NAMES = {
 };
 
 /* Profile dropdown: rename + my scores (+ Google logout). */
+function renderLogin() {
+  const slot = document.querySelector(".google-login");
+  if (!slot || !window.zoriLoginReady) return;
+  slot.textContent = "";
+  google.accounts.id.renderButton(slot, {
+    type:"standard", theme:"filled_blue", size:"large", shape:"pill",
+    width:Math.min(280, slot.clientWidth)
+  });
+}
 function toggleProfileMenu(chip, guest) {
   document.querySelector(".profile-menu")?.remove();
   const user = getUser();
@@ -269,7 +268,9 @@ function toggleProfileMenu(chip, guest) {
     `<div class="profile-label">🏆 ကျွန်တော့် Score များ</div>` +
     `<div class="profile-scores">ခဏစောင့်ပါ…</div>` +
     (user ? `<button type="button" class="profile-logout">Google ထွက်မယ် / Log out</button>` : "");
+  if (!user) menu.insertAdjacentHTML("afterbegin", '<div class="google-login">Google Sign In unavailable</div>');
   document.body.append(menu);
+  renderLogin();
   const r = chip.getBoundingClientRect();
   menu.style.top = (r.bottom + 8) + "px";
   menu.style.right = Math.max(8, innerWidth - r.right) + "px";
@@ -287,7 +288,8 @@ function toggleProfileMenu(chip, guest) {
     location.reload();
   };
   const logout = menu.querySelector(".profile-logout");
-  if (logout) logout.onclick = () => {
+  if (logout) logout.onclick = async () => {
+    try { await window.ZoriPets.api({type:"logout"}); } catch { /* clear local profile even offline */ }
     try { localStorage.removeItem(USER_KEY); } catch { /* ignore */ }
     location.reload();
   };

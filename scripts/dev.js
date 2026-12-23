@@ -7,7 +7,7 @@ const types = {
   ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml",
   ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".txt": "text/plain"
 };
-const routes = new Set(["scores", "feedback", "track", "admin-stats", "db-test"]);
+const routes = new Set(["pets", "scores", "feedback", "track", "admin-stats", "db-test"]);
 
 function loadLocalEnv() {
   const file = path.join(root, ".env.local");
@@ -29,7 +29,7 @@ async function serve(req, res) {
       let size = 0;
       for await (const chunk of req) {
         size += chunk.length;
-        if (size > 65536) return res.writeHead(413).end();
+        if (size > (name === "pets" ? 2000000 : 65536)) return res.writeHead(413).end();
         chunks.push(chunk);
       }
       req.body = Buffer.concat(chunks).toString("utf8");

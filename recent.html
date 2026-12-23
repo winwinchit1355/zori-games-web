@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="css/home.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/catalog.css">
+  <link rel="stylesheet" href="js/pets/pets.css">
 </head><body data-page="recent">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
@@ -36,7 +37,7 @@
         <img src="assets/branding/zori-logo-circle.png" alt="" width="42" height="42">
         <span><span data-studio-name>Zori Game Studio</span></span>
       </a>
-      <nav class="main-nav" aria-label="Main"><a href="index.html">Home</a><a href="mini-games.html">Mini Games</a><a href="originals.html">Zori Originals</a><a href="about.html">About Us</a><a href="feedback.html">Feedback</a></nav>
+      <nav class="main-nav" aria-label="Main"><a href="index.html">Home</a><a href="mini-games.html">Mini Games</a><a href="pets.html">Zori Pets</a><a href="originals.html">Zori Originals</a><a href="about.html">About Us</a><a href="feedback.html">Feedback</a></nav>
       <div class="header-actions">
         <button type="button" class="icon-btn" data-open-search aria-label="Search games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
         <a class="icon-btn fav-link" href="favorites.html" aria-label="Favorites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21C5 15.5 2.5 11.8 2.5 8.3 2.5 5.4 4.7 3.5 7.3 3.5c1.9 0 3.6 1 4.7 2.7 1.1-1.7 2.8-2.7 4.7-2.7 2.6 0 4.8 1.9 4.8 4.8 0 3.5-2.5 7.2-9.5 12.7Z"/></svg><span class="fav-count" data-fav-count hidden></span></a>
@@ -45,7 +46,7 @@
     </div>
     <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile menu" hidden>
       <a href="index.html">Home</a>
-      <a href="mini-games.html">Mini Games</a>
+      <a href="mini-games.html">Mini Games</a><a href="pets.html">Zori Pets</a>
       <a href="originals.html">Zori Originals</a>
       <a href="about.html">About Us</a>
       <a href="feedback.html">Feedback</a>
@@ -73,7 +74,7 @@
         <div class="social-links" id="social-links" hidden></div>
       </div>
       <nav aria-label="Explore"><h3>Explore</h3>
-        <a href="index.html">Home</a><a href="mini-games.html">Mini Games</a><a href="originals.html">Zori Originals</a></nav>
+        <a href="index.html">Home</a><a href="mini-games.html">Mini Games</a><a href="pets.html">Zori Pets</a><a href="originals.html">Zori Originals</a></nav>
       <nav aria-label="Studio"><h3>Studio</h3>
         <a href="about.html">About Us</a><a href="feedback.html">Feedback</a></nav>
       <nav aria-label="Personal"><h3>Personal</h3>
@@ -94,5 +95,8 @@
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script defer src="js/app.bundle.js"></script>
+  <script defer src="js/pets/core.js"></script>
+  <script defer src="js/pets/assets.js"></script>
+  <script defer src="js/pets/portal.js"></script>
 </body>
 </html>

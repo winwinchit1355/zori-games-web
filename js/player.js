@@ -43,6 +43,10 @@ function handleGameMessage(event) {
   const msg = event.data;
   if (!msg || typeof msg !== "object") return;
   if (msg.gameId !== currentGame.id) return;
+  if (msg.type === "ZORI_LEVEL" && expectedOrigin === location.origin) {
+    window.ZoriPets?.earn(msg.gameId, msg.level, msg.id);
+    return;
+  }
   if (!GAME_EVENTS.includes(msg.type)) return;
   if (msg.score !== undefined && (typeof msg.score !== "number" || !Number.isFinite(msg.score) || msg.score < 0)) return;
   if (msg.level !== undefined && typeof msg.level !== "string" && typeof msg.level !== "number") return;

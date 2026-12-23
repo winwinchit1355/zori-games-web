@@ -74,3 +74,7 @@ npm run dev serves static files and existing API handlers on loopback port 3000 
 - Header icon + favicon: assets/branding/zori-logo-circle.png
   (Boss-uploaded purple night-sky circle logo, 2026-12-19, replacing
   the lavender decor/zoom versions). Two-finger original kept.
+
+## 2026-12-23 - Zori Pets (local)
+
+Standalone pets.html, home feature and shared wallet connect embedded Fruit Catcher and Perfect Pour level events to the sibling Pets code. The Google button lives inside the profile menu. POST api/pets verifies Google tokens, manages sessions, replays guest events transactionally and persists account state and history in PostgreSQL. See ../zori-games-pets/README.md for limits and sync instructions. Web tests 16 passed. Edge checked six widths and guest earn, duplicate delivery, buy, hatch, upgrade and reload using synthetic frame events and mock GIS. Live Google and Neon not exercised.
