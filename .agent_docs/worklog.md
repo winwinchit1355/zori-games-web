@@ -362,3 +362,11 @@ Standalone pets.html, home feature and shared wallet connect embedded Fruit Catc
   from 9756741; only orphaned stale JS bundles were removed. Portal
   tests 13 pass, pets.test.js fails locally on missing
   @electric-sql/pglite module (pre-existing, unrelated).
+- 2026-12-23: Zori Pets asset set added: 51 transparent 512x512 WebP
+  images under assets/pets/ (egg/mystery.webp + dragon/fox/cat/wolf/
+  phoenix level-01..10/idle.webp), cute chibi fantasy, distinct
+  evolution per level; fox L6/L7 blue flames recolored orange/golden
+  per Boss. All 51 paths configured in js/pets/assets.js. Alpha
+  verified (24.5-58.2% transparent), local serve test: pets.html and
+  all 51 asset URLs 200. Boss approved push/deploy 2026-12-23 night.
+  zori-games-pets repo build/sync still blocked (deploy key not added).

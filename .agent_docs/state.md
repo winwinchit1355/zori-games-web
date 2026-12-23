@@ -85,3 +85,7 @@ Standalone pets.html, home feature and shared wallet connect embedded Fruit Catc
   integration) verified identical to portal bundles; stale orphaned
   JS bundles removed from games/mango-catcher/assets and
   games/perfect-pour/assets.
+
+## 2026-12-23 - Zori Pets assets live
+- 51 pet images (egg + 5 species x 10 levels) in assets/pets/,
+  512x512 transparent WebP, wired via js/pets/assets.js.
