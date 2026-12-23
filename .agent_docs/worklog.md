@@ -396,3 +396,10 @@ Standalone pets.html, home feature and shared wallet connect embedded Fruit Catc
   pets.html/css/bg/pet asset, npm test 13 pass / 1 pre-existing
   pets.test.js @electric-sql/pglite missing-module failure. No real
   browser/device render run; Boss phone check pending.
+- 2026-12-23 night: Egg pricing per Boss: 1st egg 10 coins, then
+  50/100/150/200 (+50 per egg after). js/pets/core.js eggPrice(state)
+  derives bought count from eggs+pets (no migration); shared by client
+  and api/pets.js server validation. Buy button shows next price and
+  disables when coins < price. Test added in tests/pets.test.js;
+  inline node check: prices 10,50,100,150,200,250, hatch does not
+  reset, overspend blocked.

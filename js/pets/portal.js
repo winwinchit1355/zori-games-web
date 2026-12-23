@@ -47,7 +47,7 @@
       </section>
       <h2 class="pet-section-title">Egg Shop</h2><div class="pet-grid pet-grid-shop">
       <article class="pet-card pet-card-egg">${art('egg')}<h3>Mystery Egg</h3><p>Five species · 20% each</p>
-      ${button('buy','Buy · 10 coins','',coins<10)}</article>
+      ${button('buy','Buy · '+rules.eggPrice(state)+' coins','',coins<rules.eggPrice(state))}</article>
       ${eggs.map(e=>`<article class="pet-card pet-card-egg">${art('egg')}<h3>Ready to hatch</h3>${button('hatch','Hatch for free',e)}</article>`).join('')}</div>
       <h2 class="pet-section-title">My Pets · ${pets.length}</h2><div class="pet-grid pet-grid-mine">
       ${pets.map(p=>`<article class="pet-card pet-card-${p.species}">${art(p.species,p.level)}<h3>${p.species} · Lv ${p.level}</h3>

@@ -3,6 +3,12 @@
   const species = ['dragon','fox','cat','wolf','phoenix']
   const costs = [10,5,10,15,20,25,30,35,40,50]
   const empty = () => ({coins:0, eggs:[], pets:[], favorite:null})
+  // Boss egg pricing: 1st egg 10, then 50/100/150/200 (+50 each after).
+  // Bought count = unhatched eggs + hatched pets, so no state migration.
+  const eggPrice = state => {
+    const bought = state.eggs.length + state.pets.length
+    return bought === 0 ? 10 : bought * 50
+  }
   const validId = id => typeof id === 'string' && /^[a-f0-9]{32}$/.test(id)
   function apply(state, action, roll) {
     const {id,type,target,game,level} = action
@@ -16,11 +22,13 @@
           throw Error('Invalid level')
         delta = 1
         break
-      case 'buy':
-        if (state.coins < costs[0]) throw Error('Earn more coins first')
+      case 'buy': {
+        const price = eggPrice(state)
+        if (state.coins < price) throw Error('Earn more coins first')
         state.eggs.push(id)
-        delta = -costs[0]
+        delta = -price
         break
+      }
       case 'hatch': {
         const index = state.eggs.indexOf(target)
         if (index < 0 || !species.includes(roll)) throw Error('Invalid hatch')
@@ -44,7 +52,7 @@
     state.coins += delta
     return delta
   }
-  const core = {species,costs,empty,validId,apply}
+  const core = {species,costs,empty,validId,apply,eggPrice}
   if (typeof module !== 'undefined') module.exports = core
   else window.PetRules = core
 })()
