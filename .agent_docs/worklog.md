@@ -411,3 +411,13 @@ Standalone pets.html, home feature and shared wallet connect embedded Fruit Catc
   Bundles rebuilt, node --check OK, npm test 13 pass / 1 pre-existing
   pets.test.js fail (missing @electric-sql/pglite). Real-browser
   click not verified here; Boss to confirm on phone.
+- 2026-12-24 Google popup blocked: button clickable after width fix but
+  GSI popup failed ("[GSI_LOGGER]: Failed to open popup window", Boss
+  console). Flow already used renderButton (no async before popup), so
+  the browser popup blocker killed window.open. Fix: initialize with
+  use_fedcm_for_button:true (FedCM account chooser, no popup; popup
+  fallback where FedCM unsupported) + explicit ux_mode popup + MM hint
+  under button to allow popups for the site. Redirect ux_mode rejected:
+  needs login_uri endpoint + Google Console redirect URI + profile
+  fetch after redirect. Bundles rebuilt, node --check OK, npm test
+  13 pass / 1 pre-existing pets.test.js pglite fail. Boss retest needed.

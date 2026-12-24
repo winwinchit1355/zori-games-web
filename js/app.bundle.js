@@ -408,6 +408,12 @@ function initGuestHeader() {
       try {
         google.accounts.id.initialize({
           client_id: GOOGLE_CLIENT_ID,
+          /* FedCM account chooser instead of a popup window: popup
+             blockers killed the GSI popup (Boss console 2026-12-24,
+             "[GSI_LOGGER]: Failed to open popup window"). Browsers
+             without FedCM fall back to the popup automatically. */
+          use_fedcm_for_button: true,
+          ux_mode: "popup",
           callback: async ({credential}) => {
             try {
               const {profile} = await window.ZoriPets.api({type:"login",credential});
@@ -472,7 +478,8 @@ function toggleProfileMenu(chip, guest) {
     `<div class="profile-label">🏆 ကျွန်တော့် Score များ</div>` +
     `<div class="profile-scores">ခဏစောင့်ပါ…</div>` +
     (user ? `<button type="button" class="profile-logout">Google ထွက်မယ် / Log out</button>` : "");
-  if (!user) menu.insertAdjacentHTML("afterbegin", '<div class="google-login">Google Sign In unavailable</div>');
+  if (!user) menu.insertAdjacentHTML("afterbegin", '<div class="google-login">Google Sign In unavailable</div>' +
+    '<small class="google-login-hint">Popup blocked ဖြစ်ရင် browser settings မှာ ဒီ site အတွက် popups Allow လုပ်ပေးပါ</small>');
   document.body.append(menu);
   renderLogin();
   const r = chip.getBoundingClientRect();
