@@ -453,3 +453,19 @@ Standalone pets.html, home feature and shared wallet connect embedded Fruit Catc
   panels scroll internally, page never scrolls.
 - Functionality/IDs/hooks unchanged. Tests: local serve 200, npm test
   13 pass / 1 pre-existing pets.test.js pglite fail.
+
+## 2026-12-24 - Zori Pets scene only (Boss correction)
+- Boss: pet in the circled center meadow spot, bottom 3 buttons enough,
+  remove everything else. Previous layout had stage pet cropped at top,
+  nameplate overlapping HUD, roster card panel on the scene.
+- Scene now: full-screen sanctuary, favorite pet standing center on the
+  meadow (feet ~76% viewport height, contact shadow, idle bob, fully
+  visible), bottom My Pets / Egg Shop / Collection tab bar, minimal HUD
+  (back, coins, avatar). No nameplate, headings, roster, play links,
+  sparkles, or permanent note overlay on the scene.
+- Tabs open panels over the scene (tap again or ✕ closes); Upgrade /
+  Favorite / Buy / Hatch live inside the panels. Egg prices unchanged.
+- Tests: node --check portal.js OK, local serve pets/js/css/assets 200,
+  layout math desktop 1920x1080 (pet top 441px, feet 821px) and mobile
+  390x844 (top 330px, feet 650px), npm test 13 pass / 1 pre-existing
+  pets.test.js pglite fail. Real-browser screenshot not available here.

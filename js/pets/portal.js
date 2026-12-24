@@ -18,12 +18,18 @@
   badge.className = 'pet-coins'
   document.querySelector('.header-actions')?.prepend(badge)
   let state, queue = Promise.resolve()
-  let activeTab = 'mine'
+  // Boss 2026-12-24: main scene is only the pet on the meadow + bottom
+  // 3 tab buttons. No panel open by default; tapping a tab opens its
+  // panel over the scene, tapping it again (or ✕) returns to the scene.
+  let activeTab = null
   function applyTab() {
     document.querySelectorAll('[data-pet-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.petTab===activeTab)))
     root?.querySelectorAll('[data-pet-screen]').forEach(el=>el.hidden = el.dataset.petScreen!==activeTab)
   }
-  document.querySelectorAll('[data-pet-tab]').forEach(b=>b.addEventListener('click',()=>{ activeTab=b.dataset.petTab; applyTab() }))
+  document.querySelectorAll('[data-pet-tab]').forEach(b=>b.addEventListener('click',()=>{
+    activeTab = activeTab===b.dataset.petTab ? null : b.dataset.petTab
+    applyTab()
+  }))
   const icons = {egg:'🥚',dragon:'🐲',fox:'🦊',cat:'🐱',wolf:'🐺',phoenix:'🐦‍🔥'}
   const marks = ['','🌱','🍃','🌼','🌟','🔥','💎','⚡','🌈','🌙','👑']
   const art = (name,level=0) => {
@@ -37,37 +43,41 @@
     badge.title = message || 'Zori Pets · Coins'
     if (!root) return
     const note = document.querySelector('#pet-note')
-    note.textContent = message || (sub ? 'Saved to your account' : 'Guest progress is saved in this browser.')
+    // No permanent overlay text on the scene (Boss 2026-12-24): the note
+    // only appears briefly for real messages (hatch, errors).
+    note.textContent = message
+    note.hidden = !message
+    clearTimeout(noteTimer)
+    if (message) noteTimer = setTimeout(()=>{ note.hidden = true }, 3200)
     if (!state) return
     const {pets,eggs,coins} = state
     const button = (type,label,target='',disabled=false,from='') =>
       `<button data-type="${type}" data-target="${target}" data-from="${from}" ${disabled?'disabled':''}>${label}</button>`
     const collected = new Set(pets.map(p=>p.species))
+    // Scene = pet standing on the meadow only. Everything else lives in
+    // tab panels that open over the scene (Boss 2026-12-24).
     root.innerHTML = `
-      <div class="pet-screen" data-pet-screen="mine">
-      <section class="pet-hero pet-stage">
-        <i class="pet-sparkle s1"></i><i class="pet-sparkle s2"></i><i class="pet-sparkle s3"></i><i class="pet-sparkle s4"></i><i class="pet-sparkle s5"></i><i class="pet-sparkle s6"></i>
+      <section class="pet-stage" aria-label="Your pet in the sanctuary">
         <div class="pet-stage-art">${favorite ? art(favorite.species,favorite.level) : art('egg')}<span class="pet-pedestal"></span></div>
-        <div class="pet-nameplate"><small>ZORI PETS · SANCTUARY</small>
-        <h1>${favorite ? favorite.species+' · Lv '+favorite.level : 'Your first companion'}</h1>
-        <strong>🪙 ${coins} coins</strong>
-        <p>Earn one coin per level-up</p>
-        <p class="pet-play-links"><a href="${play('perfect-pour')}">▶ Perfect Pour</a><a href="${play('mango-catcher')}">▶ Fruit Catcher</a></p></div>
       </section>
-      <h2 class="pet-section-title">My Pets · ${pets.length}</h2><div class="pet-grid pet-grid-mine">
+      <div class="pet-panel" data-pet-screen="mine" hidden>
+      <div class="pet-panel-head"><h2 class="pet-section-title">My Pets · ${pets.length}</h2><button type="button" class="pet-panel-close" data-pet-close aria-label="Close">✕</button></div>
+      <div class="pet-grid pet-grid-mine">
       ${pets.map(p=>`<article class="pet-card pet-card-${p.species}">${art(p.species,p.level)}<h3>${p.species} · Lv ${p.level}</h3>
         <progress max="10" value="${p.level}"></progress>
         ${p.level===10?'<strong>Legendary</strong>':button('upgrade','Upgrade · '+rules.costs[p.level]+' coins',p.id,coins<rules.costs[p.level],p.level)}
         ${button('favorite',p===favorite?'★ Favorite':'☆ Set favorite',p.id,p===favorite)}</article>`).join('') || '<p class="pet-empty">Hatch an egg to meet your first pet.</p>'}</div>
       </div>
-      <div class="pet-screen" data-pet-screen="shop" hidden>
-      <h2 class="pet-section-title">Egg Shop</h2><div class="pet-grid pet-grid-shop">
+      <div class="pet-panel" data-pet-screen="shop" hidden>
+      <div class="pet-panel-head"><h2 class="pet-section-title">Egg Shop</h2><button type="button" class="pet-panel-close" data-pet-close aria-label="Close">✕</button></div>
+      <div class="pet-grid pet-grid-shop">
       <article class="pet-card pet-card-egg">${art('egg')}<h3>Mystery Egg</h3><p>Five species · 20% each</p>
       ${button('buy','Buy · '+rules.eggPrice(state)+' coins','',coins<rules.eggPrice(state))}</article>
       ${eggs.map(e=>`<article class="pet-card pet-card-egg">${art('egg')}<h3>Ready to hatch</h3>${button('hatch','Hatch for free',e)}</article>`).join('')}</div>
       </div>
-      <div class="pet-screen" data-pet-screen="collection" hidden>
-      <h2 class="pet-section-title">Collection · ${collected.size}/5</h2><div class="pet-grid pet-grid-collection">
+      <div class="pet-panel" data-pet-screen="collection" hidden>
+      <div class="pet-panel-head"><h2 class="pet-section-title">Collection · ${collected.size}/5</h2><button type="button" class="pet-panel-close" data-pet-close aria-label="Close">✕</button></div>
+      <div class="pet-grid pet-grid-collection">
       ${rules.species.map(s=>`<article class="pet-card pet-card-${s} ${collected.has(s)?'':'pet-locked'}">${art(s,Math.max(1,...pets.filter(p=>p.species===s).map(p=>p.level)))}<h3>${s}</h3>${collected.has(s)?'Discovered':'Undiscovered'}</article>`).join('')}</div>
       </div>`
     applyTab()
@@ -79,7 +89,7 @@
     if (!res.ok) throw Error(res.status===401?'Sign out and sign in again to reconnect.':'Wallet unavailable. Please retry.')
     return res.json()
   }
-  let toastTimer
+  let toastTimer, noteTimer
   function coinToast() {
     let el = document.getElementById('toast')
     if (!el) {
@@ -143,6 +153,7 @@
   root?.addEventListener('click',async event=>{
     const b = event.target.closest('button')
     if (!b || b.disabled) return
+    if (b.hasAttribute('data-pet-close')) { activeTab = null; applyTab(); return }
     b.disabled=true
     const {type,target,from} = b.dataset
     await dispatch({type,id:id(),target,from:Number(from)})

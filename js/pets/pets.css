@@ -365,3 +365,63 @@ body[data-page="pets"] .pet-screen[data-pet-screen="collection"] .pet-section-ti
   body[data-page="pets"] .pet-grid-mine .pet-art img{width:56px}
 }
 @media(prefers-reduced-motion:reduce){body[data-page="pets"] .pet-stage .pet-art{animation:none}}
+
+/* ---- Scene only (Boss 2026-12-24): pet on the meadow + bottom 3 buttons.
+   Everything else removed from the scene; My Pets / Egg Shop / Collection
+   open as panels over the scene when their tab is tapped. ---- */
+body[data-page="pets"] .pet-hud-title{display:none!important}
+body[data-page="pets"] #pet-note[hidden]{display:none}
+body[data-page="pets"] #sanctuary{position:relative}
+body[data-page="pets"] .pet-stage{
+  position:absolute;inset:0;min-height:0;margin:0;padding:0;
+  background:transparent;border:0;box-shadow:none;overflow:visible;
+}
+/* pet standing center on the meadow ground, feet ~76% of viewport height */
+body[data-page="pets"] .pet-stage-art{
+  position:absolute;left:50%;bottom:24dvh;transform:translateX(-50%);
+  display:grid;place-items:end center;
+}
+body[data-page="pets"] .pet-stage .pet-art img{
+  width:auto;height:min(42dvh,380px);max-width:80vw;object-fit:contain;
+}
+body[data-page="pets"] .pet-stage .pet-art sup{display:none}
+body[data-page="pets"] .pet-pedestal{bottom:-2%;width:64%;height:36px}
+/* tab panels over the scene */
+body[data-page="pets"] .pet-panel{
+  position:fixed;left:50%;transform:translateX(-50%);z-index:45;
+  bottom:calc(94px + env(safe-area-inset-bottom));
+  width:min(880px,94vw);max-height:calc(100dvh - 196px - env(safe-area-inset-top));
+  overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;
+  padding:16px 16px 20px;border-radius:26px;color:#fff;
+  background:linear-gradient(180deg,#2a1850e6,#1d0f3df2);
+  border:2px solid #ffd97288;box-shadow:0 22px 50px #14082eb3,inset 0 0 0 2px #ffffff1a;
+  backdrop-filter:blur(8px);
+}
+body[data-page="pets"] .pet-panel::-webkit-scrollbar{display:none}
+body[data-page="pets"] .pet-panel[hidden]{display:none}
+body[data-page="pets"] .pet-panel-head{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:12px;
+}
+body[data-page="pets"] .pet-panel-head .pet-section-title{margin:0;font-size:1.3rem}
+body[data-page="pets"] .pet-panel-close{
+  flex:none;width:38px;height:38px;border-radius:50%;cursor:pointer;
+  background:#241543cc;border:2px solid #ffd97299;color:#ffe9a8;
+  font-size:1rem;font-weight:800;line-height:1;
+}
+body[data-page="pets"] .pet-panel .pet-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));
+  gap:12px;overflow:visible;padding:0;
+}
+body[data-page="pets"] .pet-panel article.pet-card{width:auto;padding:16px 12px 18px}
+body[data-page="pets"] .pet-panel .pet-art img{width:clamp(105px,26vw,140px)}
+@media(max-width:620px){
+  body[data-page="pets"] .pet-stage-art{bottom:23dvh}
+  body[data-page="pets"] .pet-stage .pet-art img{height:min(38dvh,320px);max-width:86vw}
+  body[data-page="pets"] .pet-panel{bottom:calc(100px + env(safe-area-inset-bottom));max-height:calc(100dvh - 206px - env(safe-area-inset-top))}
+  body[data-page="pets"] .pet-panel .pet-grid-collection,
+  body[data-page="pets"] .pet-panel .pet-grid-shop{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-height:560px){
+  body[data-page="pets"] .pet-stage-art{bottom:26dvh}
+  body[data-page="pets"] .pet-stage .pet-art img{height:min(40dvh,240px)}
+}
