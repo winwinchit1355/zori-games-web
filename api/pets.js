@@ -13,7 +13,10 @@ CREATE TABLE IF NOT EXISTS pet_sessions (
 CREATE TABLE IF NOT EXISTS pet_events (
  id text PRIMARY KEY, player text NOT NULL, kind text NOT NULL, delta integer NOT NULL,
  created timestamptz DEFAULT now(), seq bigserial);
-CREATE INDEX IF NOT EXISTS pet_player_events ON pet_events(player,created);`
+CREATE INDEX IF NOT EXISTS pet_player_events ON pet_events(player,created);
+CREATE TABLE IF NOT EXISTS google_users (
+ sub text PRIMARY KEY, name text, email text, picture text,
+ first_seen timestamptz DEFAULT now(), last_seen timestamptz DEFAULT now());`
 let ready
 function check(ok, status=400) {
   if (!ok) throw Object.assign(Error('Rejected'),{status})
@@ -83,6 +86,10 @@ module.exports = async (req,res) => {
       await db.query('DELETE FROM pet_sessions WHERE digest=$1 OR expires<now()',[hash(token||'')])
       const value = profile ? randomBytes(32).toString('hex') : ''
       if (profile) await db.query("INSERT INTO pet_sessions VALUES($1,$2,now()+interval '7 days')",[hash(value),profile.sub])
+      // Persist Google profile for the admin Google Users list.
+      if (profile) await db.query(`INSERT INTO google_users(sub,name,email,picture) VALUES($1,$2,$3,$4)
+        ON CONFLICT(sub) DO UPDATE SET name=EXCLUDED.name,email=EXCLUDED.email,
+        picture=EXCLUDED.picture,last_seen=now()`,[profile.sub,profile.name,profile.email||null,profile.picture||null])
       await db.query('COMMIT')
       cookie(value)
       return res.json({profile})

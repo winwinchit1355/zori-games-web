@@ -421,3 +421,8 @@ Standalone pets.html, home feature and shared wallet connect embedded Fruit Catc
   needs login_uri endpoint + Google Console redirect URI + profile
   fetch after redirect. Bundles rebuilt, node --check OK, npm test
   13 pass / 1 pre-existing pets.test.js pglite fail. Boss retest needed.
+
+## 2026-12-24 - Persist Google profile for admin
+- api/pets.js login now upserts google_users(sub,name,email,picture,
+  first_seen,last_seen) so Admin > Google Users can list sign-in users.
+  Existing users get profile rows on next login. node --check OK.
