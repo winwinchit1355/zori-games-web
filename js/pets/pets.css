@@ -281,3 +281,87 @@ body[data-page="pets"] .toast{z-index:70}
   body[data-page="pets"] .pet-pedestal{animation:none}
   body[data-page="pets"] .pet-sparkle{opacity:.8}
 }
+
+/* ---- No-scroll scene (Boss 2026-12-24): pet stands IN the sanctuary,
+   everything fits one fixed screen, tabs switch inside the viewport ---- */
+html:has(body[data-page="pets"]){height:100dvh;overflow:hidden;overscroll-behavior:none}
+body[data-page="pets"]{position:fixed;inset:0;height:100dvh;overflow:hidden;overscroll-behavior:none;touch-action:manipulation}
+body[data-page="pets"] .pet-main{height:100dvh;overflow:hidden}
+body[data-page="pets"] #sanctuary{height:100dvh;overflow:hidden}
+/* background anchored so the meadow ground sits lower-center */
+body[data-page="pets"]::before{background-position:center 58%}
+body[data-page="pets"] .pet-screen{
+  height:100dvh;overflow:hidden;display:flex;flex-direction:column;
+  padding:calc(72px + env(safe-area-inset-top)) 14px calc(98px + env(safe-area-inset-bottom));
+}
+body[data-page="pets"] .pet-screen[hidden]{display:none}
+/* My Pets: scene fills the screen, roster is a compact dock at the bottom */
+body[data-page="pets"] .pet-screen[data-pet-screen="mine"]{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+body[data-page="pets"] .pet-stage{
+  flex:1 1 auto;min-height:0;margin:0;padding:0;position:relative;display:block;
+}
+/* pet standing on the meadow ground in the background scene */
+body[data-page="pets"] .pet-stage-art{
+  position:absolute;left:50%;bottom:6%;transform:translateX(-50%);
+  display:grid;place-items:end center;
+}
+body[data-page="pets"] .pet-stage .pet-art{animation:pet-idle-bob 3.2s ease-in-out infinite alternate}
+body[data-page="pets"] .pet-stage .pet-art img{
+  width:auto;height:min(44dvh,380px);max-width:72vw;object-fit:contain;
+  filter:drop-shadow(0 6px 10px #14082e66);
+}
+@keyframes pet-idle-bob{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+/* soft contact shadow under the feet, like standing on the grass */
+body[data-page="pets"] .pet-pedestal{
+  bottom:-1.5%;width:62%;height:34px;filter:blur(5px);
+  background:radial-gradient(ellipse,#0d0524b8 0%,#0d052466 48%,transparent 72%);
+  animation:none;opacity:.9;
+}
+body[data-page="pets"] .pet-stage .pet-art::before{display:none}
+/* compact floating nameplate, bottom-left of the scene (not a website card) */
+body[data-page="pets"] .pet-nameplate{
+  position:absolute;left:2px;bottom:4%;margin:0;max-width:min(340px,62vw);
+  padding:.55rem .95rem .65rem;border-radius:18px;text-align:left;
+}
+body[data-page="pets"] .pet-nameplate small{display:none}
+body[data-page="pets"] .pet-nameplate h1{font-size:clamp(1.25rem,4.5vw,1.8rem);margin:0}
+body[data-page="pets"] .pet-nameplate strong{font-size:.95rem}
+body[data-page="pets"] .pet-nameplate p{font-size:.82rem;margin:.15rem 0 0}
+body[data-page="pets"] .pet-play-links{justify-content:flex-start;margin-top:.45rem!important}
+body[data-page="pets"] .pet-play-links a{padding:.38rem .8rem;font-size:.88rem}
+/* roster dock: horizontal strip, internal x-scroll only */
+body[data-page="pets"] .pet-screen[data-pet-screen="mine"] .pet-section-title{margin:6px 2px 8px;font-size:1.1rem}
+body[data-page="pets"] .pet-grid-mine{
+  display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 6px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+body[data-page="pets"] .pet-grid-mine::-webkit-scrollbar{display:none}
+body[data-page="pets"] .pet-grid-mine article.pet-card{
+  flex:0 0 auto;width:168px;padding:10px 10px 12px;gap:4px;border-radius:20px;
+}
+body[data-page="pets"] .pet-grid-mine .pet-art img{width:76px}
+body[data-page="pets"] .pet-grid-mine .pet-art sup{font-size:18px}
+body[data-page="pets"] .pet-grid-mine article.pet-card h3{font-size:.95rem;padding:.18rem .7rem;margin:.15rem 0}
+body[data-page="pets"] .pet-grid-mine progress{height:10px;margin:.2rem 0}
+body[data-page="pets"] .pet-grid-mine article.pet-card button{padding:.42rem .8rem;font-size:.85rem;border-bottom-width:3px}
+body[data-page="pets"] .pet-grid-mine .pet-empty{flex:1}
+/* Egg Shop / Collection: panel scrolls inside, page stays fixed */
+body[data-page="pets"] .pet-screen[data-pet-screen="shop"],
+body[data-page="pets"] .pet-screen[data-pet-screen="collection"]{overflow-y:auto;scrollbar-width:none}
+body[data-page="pets"] .pet-screen[data-pet-screen="shop"]::-webkit-scrollbar,
+body[data-page="pets"] .pet-screen[data-pet-screen="collection"]::-webkit-scrollbar{display:none}
+body[data-page="pets"] .pet-screen[data-pet-screen="shop"] .pet-section-title,
+body[data-page="pets"] .pet-screen[data-pet-screen="collection"] .pet-section-title{margin:4px 2px 10px}
+@media(max-width:620px){
+  body[data-page="pets"] .pet-stage .pet-art img{height:min(40dvh,320px);max-width:84vw}
+  body[data-page="pets"] .pet-stage-art{bottom:16%}
+  body[data-page="pets"] .pet-nameplate{left:50%;transform:translateX(-50%);bottom:1%;max-width:94vw;text-align:center}
+  body[data-page="pets"] .pet-play-links{justify-content:center}
+  body[data-page="pets"] .pet-grid-mine article.pet-card{width:148px}
+}
+@media(max-height:560px){
+  body[data-page="pets"] .pet-stage .pet-art img{height:min(38dvh,260px)}
+  body[data-page="pets"] .pet-nameplate p{display:none}
+  body[data-page="pets"] .pet-grid-mine .pet-art img{width:56px}
+}
+@media(prefers-reduced-motion:reduce){body[data-page="pets"] .pet-stage .pet-art{animation:none}}

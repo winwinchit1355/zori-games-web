@@ -441,3 +441,15 @@ Standalone pets.html, home feature and shared wallet connect embedded Fruit Catc
 - Tests: node --check portal.js OK, local serve pets/assets 200,
   npm test 13 pass / 1 pre-existing pets.test.js pglite fail.
   Real-browser screenshot not available here; Boss to check on phone.
+
+## 2026-12-24 - Zori Pets no-scroll scene
+- Boss: no scrolling on Pets; keep My Pets / Egg Shop / Collection tabs;
+  pet should look placed IN the background scene.
+- pets.css: page locked to 100dvh (fixed body, overflow hidden), screens
+  fit one viewport; favorite pet stands on the meadow ground lower-center
+  with soft contact shadow + subtle idle bob; nameplate is a compact
+  floating plate bottom-left (centered on mobile); My Pets roster is a
+  horizontal dock strip (internal x-scroll only); Egg Shop/Collection
+  panels scroll internally, page never scrolls.
+- Functionality/IDs/hooks unchanged. Tests: local serve 200, npm test
+  13 pass / 1 pre-existing pets.test.js pglite fail.
