@@ -18,6 +18,12 @@
   badge.className = 'pet-coins'
   document.querySelector('.header-actions')?.prepend(badge)
   let state, queue = Promise.resolve()
+  let activeTab = 'mine'
+  function applyTab() {
+    document.querySelectorAll('[data-pet-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.petTab===activeTab)))
+    root?.querySelectorAll('[data-pet-screen]').forEach(el=>el.hidden = el.dataset.petScreen!==activeTab)
+  }
+  document.querySelectorAll('[data-pet-tab]').forEach(b=>b.addEventListener('click',()=>{ activeTab=b.dataset.petTab; applyTab() }))
   const icons = {egg:'🥚',dragon:'🐲',fox:'🦊',cat:'🐱',wolf:'🐺',phoenix:'🐦‍🔥'}
   const marks = ['','🌱','🍃','🌼','🌟','🔥','💎','⚡','🌈','🌙','👑']
   const art = (name,level=0) => {
@@ -38,24 +44,33 @@
       `<button data-type="${type}" data-target="${target}" data-from="${from}" ${disabled?'disabled':''}>${label}</button>`
     const collected = new Set(pets.map(p=>p.species))
     root.innerHTML = `
-      <section class="pet-hero">
-        <div><small>ZORI PETS · SANCTUARY</small>
+      <div class="pet-screen" data-pet-screen="mine">
+      <section class="pet-hero pet-stage">
+        <i class="pet-sparkle s1"></i><i class="pet-sparkle s2"></i><i class="pet-sparkle s3"></i><i class="pet-sparkle s4"></i><i class="pet-sparkle s5"></i><i class="pet-sparkle s6"></i>
+        <div class="pet-stage-art">${favorite ? art(favorite.species,favorite.level) : art('egg')}<span class="pet-pedestal"></span></div>
+        <div class="pet-nameplate"><small>ZORI PETS · SANCTUARY</small>
         <h1>${favorite ? favorite.species+' · Lv '+favorite.level : 'Your first companion'}</h1>
         <strong>🪙 ${coins} coins</strong>
-        <p>Earn one coin per level-up in <a href="${play('perfect-pour')}">Perfect Pour</a> or <a href="${play('mango-catcher')}">Fruit Catcher</a>.</p></div>
-        ${favorite ? art(favorite.species,favorite.level) : art('egg')}
+        <p>Earn one coin per level-up</p>
+        <p class="pet-play-links"><a href="${play('perfect-pour')}">▶ Perfect Pour</a><a href="${play('mango-catcher')}">▶ Fruit Catcher</a></p></div>
       </section>
-      <h2 class="pet-section-title">Egg Shop</h2><div class="pet-grid pet-grid-shop">
-      <article class="pet-card pet-card-egg">${art('egg')}<h3>Mystery Egg</h3><p>Five species · 20% each</p>
-      ${button('buy','Buy · '+rules.eggPrice(state)+' coins','',coins<rules.eggPrice(state))}</article>
-      ${eggs.map(e=>`<article class="pet-card pet-card-egg">${art('egg')}<h3>Ready to hatch</h3>${button('hatch','Hatch for free',e)}</article>`).join('')}</div>
       <h2 class="pet-section-title">My Pets · ${pets.length}</h2><div class="pet-grid pet-grid-mine">
       ${pets.map(p=>`<article class="pet-card pet-card-${p.species}">${art(p.species,p.level)}<h3>${p.species} · Lv ${p.level}</h3>
         <progress max="10" value="${p.level}"></progress>
         ${p.level===10?'<strong>Legendary</strong>':button('upgrade','Upgrade · '+rules.costs[p.level]+' coins',p.id,coins<rules.costs[p.level],p.level)}
-        ${button('favorite',p===favorite?'★ Favorite':'☆ Set favorite',p.id,p===favorite)}</article>`).join('') || '<p>Hatch an egg to meet your first pet.</p>'}</div>
+        ${button('favorite',p===favorite?'★ Favorite':'☆ Set favorite',p.id,p===favorite)}</article>`).join('') || '<p class="pet-empty">Hatch an egg to meet your first pet.</p>'}</div>
+      </div>
+      <div class="pet-screen" data-pet-screen="shop" hidden>
+      <h2 class="pet-section-title">Egg Shop</h2><div class="pet-grid pet-grid-shop">
+      <article class="pet-card pet-card-egg">${art('egg')}<h3>Mystery Egg</h3><p>Five species · 20% each</p>
+      ${button('buy','Buy · '+rules.eggPrice(state)+' coins','',coins<rules.eggPrice(state))}</article>
+      ${eggs.map(e=>`<article class="pet-card pet-card-egg">${art('egg')}<h3>Ready to hatch</h3>${button('hatch','Hatch for free',e)}</article>`).join('')}</div>
+      </div>
+      <div class="pet-screen" data-pet-screen="collection" hidden>
       <h2 class="pet-section-title">Collection · ${collected.size}/5</h2><div class="pet-grid pet-grid-collection">
-      ${rules.species.map(s=>`<article class="pet-card pet-card-${s} ${collected.has(s)?'':'pet-locked'}">${art(s,Math.max(1,...pets.filter(p=>p.species===s).map(p=>p.level)))}<h3>${s}</h3>${collected.has(s)?'Discovered':'Undiscovered'}</article>`).join('')}</div>`
+      ${rules.species.map(s=>`<article class="pet-card pet-card-${s} ${collected.has(s)?'':'pet-locked'}">${art(s,Math.max(1,...pets.filter(p=>p.species===s).map(p=>p.level)))}<h3>${s}</h3>${collected.has(s)?'Discovered':'Undiscovered'}</article>`).join('')}</div>
+      </div>`
+    applyTab()
     root.querySelectorAll('img').forEach(img=>img.onerror=()=>img.replaceWith(icons[img.alt]))
   }
   async function api(body) {

@@ -426,3 +426,18 @@ Standalone pets.html, home feature and shared wallet connect embedded Fruit Catc
 - api/pets.js login now upserts google_users(sub,name,email,picture,
   first_seen,last_seen) so Admin > Google Users can list sign-in users.
   Existing users get profile rows on next login. node --check OK.
+
+## 2026-12-24 - Zori Pets immersive game portal
+- Boss: entering Zori Pets should feel like a game portal, not a website.
+  pets.html now full-screen sanctuary scene (fixed bg + twinkling stars),
+  website chrome hidden (footer/bottom nav/main nav/search/favorites),
+  header restyled as slim game HUD (back button, title, coins, avatar),
+  bottom game tab bar (My Pets / Egg Shop / Collection) switching screens
+  inside the scene instead of long website scroll. Favorite pet is center
+  stage with pedestal glow, sparkles, nameplate, play links. Glass panels
+  over scene; mobile-first, desktop framed at 1120px.
+- All functionality/IDs/hooks preserved (buy/hatch/upgrade/favorite,
+  egg prices, coin toast, guest/Google chip in HUD).
+- Tests: node --check portal.js OK, local serve pets/assets 200,
+  npm test 13 pass / 1 pre-existing pets.test.js pglite fail.
+  Real-browser screenshot not available here; Boss to check on phone.

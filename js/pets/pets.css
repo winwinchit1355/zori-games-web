@@ -123,3 +123,161 @@
   #sanctuary .pet-grid-shop button{padding:.6rem .7rem;font-size:.92rem}
   .pet-hero{min-height:200px}
 }
+
+/* ---- Immersive game portal (Boss 2026-12-24): full-screen sanctuary scene,
+   slim game HUD, bottom game tab bar, screens instead of website scroll ---- */
+.pet-back,.pet-hud-title,.pet-tabbar{display:none}
+body[data-page="pets"]{height:100dvh;overflow:hidden;background:#1d0f3d;color:#fff}
+body[data-page="pets"]::before{
+  content:"";position:fixed;inset:0;z-index:-2;
+  background:linear-gradient(180deg,#14082e66,transparent 34%,#14082eb3 92%),
+    url("../../assets/pets/sanctuary-bg.webp") center 62%/cover no-repeat;
+}
+body[data-page="pets"]::after{
+  content:"";position:fixed;inset:-40px;z-index:-1;pointer-events:none;opacity:.85;
+  background:
+    radial-gradient(2px 2px at 12% 22%,#ffe9a8,transparent 60%),
+    radial-gradient(2.5px 2.5px at 84% 16%,#fff,transparent 60%),
+    radial-gradient(2px 2px at 66% 38%,#ffd972,transparent 60%),
+    radial-gradient(1.8px 1.8px at 28% 52%,#cbb8f5,transparent 60%),
+    radial-gradient(2.2px 2.2px at 92% 58%,#ffe9a8,transparent 60%),
+    radial-gradient(1.6px 1.6px at 6% 70%,#fff,transparent 60%),
+    radial-gradient(2px 2px at 46% 12%,#fff,transparent 60%),
+    radial-gradient(1.8px 1.8px at 74% 78%,#ffd972,transparent 60%);
+  animation:pet-twinkle 3.4s ease-in-out infinite alternate;
+}
+@keyframes pet-twinkle{from{opacity:.45;transform:translateY(0)}to{opacity:.95;transform:translateY(-14px)}}
+/* hide website chrome, header becomes game HUD */
+body[data-page="pets"] .site-footer,
+body[data-page="pets"] .bottom-nav,
+body[data-page="pets"] .main-nav,
+body[data-page="pets"] .brand,
+body[data-page="pets"] .header-actions [data-open-search],
+body[data-page="pets"] .header-actions .fav-link,
+body[data-page="pets"] .header-actions .menu-btn,
+body[data-page="pets"] .mobile-menu{display:none!important}
+body[data-page="pets"] .site-header{
+  position:fixed;top:0;left:0;right:0;z-index:50;border:0;box-shadow:none;
+  background:linear-gradient(180deg,#14082ed9,#14082e00);
+}
+body[data-page="pets"] .header-inner{
+  width:min(1120px,100%);margin:0 auto;padding:calc(.55rem + env(safe-area-inset-top)) .8rem .8rem;
+  display:flex;align-items:center;gap:.6rem;
+}
+body[data-page="pets"] .pet-back{
+  display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;flex:none;
+  border-radius:50%;background:#241543cc;border:2px solid #ffd97299;color:#ffe9a8;
+  font-size:1.25rem;font-weight:800;text-decoration:none;box-shadow:0 6px 16px #14082e88;
+}
+body[data-page="pets"] .pet-hud-title{
+  display:block;font-family:Fredoka,sans-serif;font-size:1.18rem;font-weight:600;color:#fff;
+  text-shadow:0 2px 10px #14082e;white-space:nowrap;
+}
+body[data-page="pets"] .header-actions{margin-left:auto;display:flex;align-items:center;gap:.45rem}
+body[data-page="pets"] .pet-coins{
+  background:linear-gradient(180deg,#ffe082,#ffb300);border:2px solid #fff3c4;
+  box-shadow:0 6px 16px #14082e88;font-size:.95rem;padding:.42rem .8rem;
+}
+body[data-page="pets"] .guest-chip{background:#241543cc;border:1.5px solid #ffd97277}
+/* full-screen stage area; each screen scrolls inside like a game menu */
+body[data-page="pets"] .pet-main{position:fixed;inset:0;padding:0}
+body[data-page="pets"] #pet-note{
+  position:fixed;top:calc(64px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:45;
+  margin:0;padding:.32rem .95rem;border-radius:999px;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;
+  background:#14082eb8;border:1px solid #ffd97266;color:#ffe9a8;font-size:.82rem;font-weight:700;
+}
+body[data-page="pets"] #sanctuary{height:100%}
+body[data-page="pets"] .pet-screen{
+  height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  width:min(1120px,100%);margin:0 auto;
+  padding:calc(104px + env(safe-area-inset-top)) 14px calc(112px + env(safe-area-inset-bottom));
+  scrollbar-width:none;
+}
+body[data-page="pets"] .pet-screen::-webkit-scrollbar{display:none}
+body[data-page="pets"] .pet-screen[hidden]{display:none}
+/* center stage: favorite pet as main character */
+body[data-page="pets"] .pet-stage{
+  flex-direction:column;justify-content:flex-end;text-align:center;gap:.2rem;
+  min-height:min(58dvh,560px);margin:0 0 8px;padding:18px 14px 22px;
+  background:transparent;border:0;box-shadow:none;overflow:visible;
+}
+body[data-page="pets"] .pet-stage::before{display:none}
+body[data-page="pets"] .pet-stage-art{position:relative;display:grid;place-items:center}
+body[data-page="pets"] .pet-stage .pet-art img{width:clamp(215px,58vw,330px);filter:drop-shadow(0 20px 26px #14082eb3)}
+body[data-page="pets"] .pet-pedestal{
+  position:absolute;left:50%;bottom:-4%;width:76%;height:52px;transform:translateX(-50%);
+  border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse,#ffe9a8d9 0%,#ffb30066 42%,transparent 72%);filter:blur(4px);
+  animation:pet-pedestal-pulse 2.6s ease-in-out infinite alternate;
+}
+@keyframes pet-pedestal-pulse{from{opacity:.65;scale:.94}to{opacity:1;scale:1.05}}
+body[data-page="pets"] .pet-sparkle{
+  position:absolute;width:9px;height:9px;pointer-events:none;opacity:0;
+  background:#ffe9a8;clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%);
+  animation:pet-sparkle-float 3.6s ease-in-out infinite;
+}
+body[data-page="pets"] .pet-sparkle.s1{left:14%;top:26%}
+body[data-page="pets"] .pet-sparkle.s2{left:82%;top:20%;animation-delay:.7s}
+body[data-page="pets"] .pet-sparkle.s3{left:24%;top:58%;animation-delay:1.3s}
+body[data-page="pets"] .pet-sparkle.s4{left:74%;top:54%;animation-delay:1.9s}
+body[data-page="pets"] .pet-sparkle.s5{left:50%;top:10%;animation-delay:2.4s}
+body[data-page="pets"] .pet-sparkle.s6{left:90%;top:42%;animation-delay:.4s}
+@keyframes pet-sparkle-float{0%,100%{opacity:0;transform:translateY(10px) scale(.6) rotate(0)}45%{opacity:1;transform:translateY(-14px) scale(1.15) rotate(40deg)}}
+body[data-page="pets"] .pet-nameplate{
+  margin-top:10px;padding:.7rem 1.3rem .85rem;border-radius:22px;max-width:min(520px,94vw);
+  background:#1d0f3dc9;border:2px solid #ffd97288;box-shadow:0 14px 34px #14082e99,inset 0 0 0 2px #ffffff1a;
+  backdrop-filter:blur(6px);
+}
+body[data-page="pets"] .pet-nameplate small{letter-spacing:.14em;font-size:.72rem}
+body[data-page="pets"] .pet-nameplate h1{margin:.15rem 0;font-size:clamp(1.55rem,6vw,2.3rem);text-transform:capitalize}
+body[data-page="pets"] .pet-nameplate strong{font-size:1.05rem}
+body[data-page="pets"] .pet-nameplate p{margin:.3rem 0 0;color:#f3ecff}
+body[data-page="pets"] .pet-play-links{display:flex;gap:.55rem;justify-content:center;flex-wrap:wrap}
+body[data-page="pets"] .pet-play-links a{
+  padding:.5rem 1rem;border-radius:999px;text-decoration:none;color:#04382a;
+  background:linear-gradient(180deg,#8ff0d2,#1fae86);border:2px solid #d9fff2;border-bottom:4px solid #0f7a5c;
+  box-shadow:0 8px 18px #14082e88;font-weight:800;
+}
+body[data-page="pets"] .pet-play-links a:active{transform:translateY(2px);border-bottom-width:2px}
+/* glass game panels over the scene */
+body[data-page="pets"] #sanctuary .pet-section-title{
+  color:#fff;font-size:1.35rem;text-shadow:0 2px 12px #14082e;margin:20px 2px 12px;
+}
+body[data-page="pets"] #sanctuary article.pet-card{
+  background:linear-gradient(180deg,#2a1850b8,#1d0f3dd9);
+  backdrop-filter:blur(7px);border-color:#ffd97277;
+}
+body[data-page="pets"] .pet-empty{
+  grid-column:1/-1;text-align:center;padding:1.1rem;border-radius:20px;color:#ffe9a8;font-weight:700;
+  background:#1d0f3db8;border:1.5px dashed #ffd97277;
+}
+/* bottom game tab bar */
+body[data-page="pets"] .pet-tabbar{
+  position:fixed;left:50%;transform:translateX(-50%);z-index:50;
+  bottom:calc(12px + env(safe-area-inset-bottom));
+  display:flex;gap:6px;padding:7px;border-radius:999px;width:min(520px,94vw);
+  background:#1d0f3dd9;border:2px solid #ffd97288;box-shadow:0 16px 38px #14082eb3,inset 0 0 0 2px #ffffff1a;
+  backdrop-filter:blur(8px);
+}
+body[data-page="pets"] .pet-tabbar button{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:.5rem .3rem;
+  border:0;border-radius:999px;background:transparent;color:#cbb8f5;cursor:pointer;
+  font-family:Fredoka,sans-serif;font-size:.86rem;font-weight:600;transition:background .15s,color .15s,transform .1s;
+}
+body[data-page="pets"] .pet-tabbar button span{font-size:1.3rem;line-height:1.15}
+body[data-page="pets"] .pet-tabbar button[aria-selected="true"]{
+  background:linear-gradient(180deg,#ffe082,#ffb300);color:#3a1c00;
+  box-shadow:0 6px 16px #14082e88,inset 0 0 0 2px #fff3c4;
+}
+body[data-page="pets"] .pet-tabbar button:active{transform:scale(.96)}
+body[data-page="pets"] .toast{z-index:70}
+@media(min-width:900px){
+  body[data-page="pets"] .pet-stage{min-height:min(62dvh,620px)}
+  body[data-page="pets"] .pet-stage .pet-art img{width:clamp(280px,30vw,360px)}
+  body[data-page="pets"] .pet-tabbar button{flex-direction:row;justify-content:center;gap:.45rem;font-size:.98rem}
+}
+@media(prefers-reduced-motion:reduce){
+  body[data-page="pets"]::after,body[data-page="pets"] .pet-sparkle,
+  body[data-page="pets"] .pet-pedestal{animation:none}
+  body[data-page="pets"] .pet-sparkle{opacity:.8}
+}

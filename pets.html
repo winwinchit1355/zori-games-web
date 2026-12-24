@@ -20,7 +20,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="nav-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="container header-inner">
+    <div class="container header-inner"><a class="pet-back" href="index.html" aria-label="Back to games">←</a><span class="pet-hud-title">🐾 Zori Pets</span>
       <a class="brand" href="index.html" aria-label="Zori Games home">
         <img src="assets/branding/zori-logo-circle.png" alt="" width="42" height="42">
         <span><span data-studio-name>Zori Game Studio</span></span>
@@ -42,10 +42,15 @@
       <a href="privacy.html">Privacy Policy</a>
     </nav>
   </header>
-  <main class="container" id="main">
+  <main class="pet-main" id="main">
     <p id="pet-note" role="status">Opening sanctuary…</p>
     <div id="sanctuary"></div>
   </main>
+  <nav class="pet-tabbar" aria-label="Zori Pets menu">
+    <button type="button" data-pet-tab="mine" aria-selected="true"><span>🐾</span>My Pets</button>
+    <button type="button" data-pet-tab="shop" aria-selected="false"><span>🥚</span>Egg Shop</button>
+    <button type="button" data-pet-tab="collection" aria-selected="false"><span>📖</span>Collection</button>
+  </nav>
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
