@@ -469,3 +469,7 @@ Standalone pets.html, home feature and shared wallet connect embedded Fruit Catc
   layout math desktop 1920x1080 (pet top 441px, feet 821px) and mobile
   390x844 (top 330px, feet 650px), npm test 13 pass / 1 pre-existing
   pets.test.js pglite fail. Real-browser screenshot not available here.
+
+## 2026-12-24 — Egg Shop tab icon
+- Replaced plain 🥚 emoji in Egg Shop tab button with purple mystery egg
+  asset (assets/pets/egg/mystery.webp), sized to match tab icons.

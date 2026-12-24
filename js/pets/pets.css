@@ -265,6 +265,7 @@ body[data-page="pets"] .pet-tabbar button{
   font-family:Fredoka,sans-serif;font-size:.86rem;font-weight:600;transition:background .15s,color .15s,transform .1s;
 }
 body[data-page="pets"] .pet-tabbar button span{font-size:1.3rem;line-height:1.15}
+body[data-page="pets"] .pet-tab-egg{width:1.45rem;height:1.45rem;object-fit:contain;display:block;filter:drop-shadow(0 2px 5px #7b2ff766)}
 body[data-page="pets"] .pet-tabbar button[aria-selected="true"]{
   background:linear-gradient(180deg,#ffe082,#ffb300);color:#3a1c00;
   box-shadow:0 6px 16px #14082e88,inset 0 0 0 2px #fff3c4;
