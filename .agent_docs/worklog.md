@@ -480,3 +480,12 @@ Standalone pets.html, home feature and shared wallet connect embedded Fruit Catc
   in js/pets/portal.js. Searched all surfaces: only one occurrence.
 - Tests: node --check portal.js + bundles OK, bundles rebuilt (no diff),
   npm test 13 pass / 1 pre-existing pets.test.js pglite fail.
+
+## 2026-12-24 — Pet on the ground (Boss: pet ကို မြေကြီးပေါ်တင်)
+- Stage pet was floating above the meadow (feet ~76% viewport height).
+  Lowered stage art: bottom 24dvh -> 17dvh desktop (feet ~83%),
+  23dvh -> 16.5dvh mobile (feet ~83.5%), contact shadow directly under
+  feet, idle bob reduced 7px -> 3px so feet stay planted.
+- Layout math: desktop 1920x1080 pet top 443px / feet 896px, tab bar
+  top ~982px (86px gap); mobile 390x844 top 384px / feet 705px, tab
+  bar top ~746px (41px gap). No tab bar overlap.
