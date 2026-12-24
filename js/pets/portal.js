@@ -71,7 +71,7 @@
       <div class="pet-panel" data-pet-screen="shop" hidden>
       <div class="pet-panel-head"><h2 class="pet-section-title">Egg Shop</h2><button type="button" class="pet-panel-close" data-pet-close aria-label="Close">✕</button></div>
       <div class="pet-grid pet-grid-shop">
-      <article class="pet-card pet-card-egg">${art('egg')}<h3>Mystery Egg</h3><p>Five species · 20% each</p>
+      <article class="pet-card pet-card-egg">${art('egg')}<h3>Mystery Egg</h3><p>ဘာကောင်လေးပေါက်မလဲဆိုတာစိတ်လှုပ်ရှားနေပြီလား</p>
       ${button('buy','Buy · '+rules.eggPrice(state)+' coins','',coins<rules.eggPrice(state))}</article>
       ${eggs.map(e=>`<article class="pet-card pet-card-egg">${art('egg')}<h3>Ready to hatch</h3>${button('hatch','Hatch for free',e)}</article>`).join('')}</div>
       </div>

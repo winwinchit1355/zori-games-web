@@ -473,3 +473,10 @@ Standalone pets.html, home feature and shared wallet connect embedded Fruit Catc
 ## 2026-12-24 — Egg Shop tab icon
 - Replaced plain 🥚 emoji in Egg Shop tab button with purple mystery egg
   asset (assets/pets/egg/mystery.webp), sized to match tab icons.
+
+## 2026-12-24 — Egg Shop wording (Boss exact text)
+- Mystery Egg card text changed from "Five species · 20% each" to Boss's
+  Burmese wording "ဘာကောင်လေးပေါက်မလဲဆိုတာစိတ်လှုပ်ရှားနေပြီလား" verbatim
+  in js/pets/portal.js. Searched all surfaces: only one occurrence.
+- Tests: node --check portal.js + bundles OK, bundles rebuilt (no diff),
+  npm test 13 pass / 1 pre-existing pets.test.js pglite fail.
