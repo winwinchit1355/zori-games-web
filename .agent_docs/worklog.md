@@ -403,3 +403,11 @@ Standalone pets.html, home feature and shared wallet connect embedded Fruit Catc
   disables when coins < price. Test added in tests/pets.test.js;
   inline node check: prices 10,50,100,150,200,250, hatch does not
   reset, overspend blocked.
+- 2026-12-24: Fix unclickable Google Sign-In button (Boss report).
+  renderLogin cleared the inline-flex slot before measuring
+  clientWidth, so GSI got width 0. Now width derives from profile
+  menu width (200-280px), slot is full-width flex with 44px
+  min-height, GSI script onerror shows a guest-play fallback note.
+  Bundles rebuilt, node --check OK, npm test 13 pass / 1 pre-existing
+  pets.test.js fail (missing @electric-sql/pglite). Real-browser
+  click not verified here; Boss to confirm on phone.

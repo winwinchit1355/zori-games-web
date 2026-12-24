@@ -420,6 +420,10 @@ function initGuestHeader() {
         renderLogin();
       } catch { /* GIS unavailable: guest play continues */ }
     };
+    script.onerror = () => {
+      const slot = document.querySelector(".google-login");
+      if (slot) slot.textContent = "Google Sign In မရသေးဘူး — Guest အနေနဲ့ ဆော့လို့ရတယ်";
+    };
     document.head.append(script);
   }
 }
@@ -440,10 +444,15 @@ const GAME_NAMES = {
 function renderLogin() {
   const slot = document.querySelector(".google-login");
   if (!slot || !window.zoriLoginReady) return;
+  /* Measure before clearing: the slot is inline-flex, so emptying it
+     first collapses clientWidth to 0 and GSI renders a 0-width,
+     unclickable button (Boss report 2026-12-24). */
+  const menuWidth = slot.closest(".profile-menu")?.clientWidth || 320;
+  const width = Math.max(200, Math.min(280, menuWidth - 32));
   slot.textContent = "";
   google.accounts.id.renderButton(slot, {
     type:"standard", theme:"filled_blue", size:"large", shape:"pill",
-    width:Math.min(280, slot.clientWidth)
+    width
   });
 }
 function toggleProfileMenu(chip, guest) {
